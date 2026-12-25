@@ -295,8 +295,9 @@ export function InvoicePage({
   const [number, setNumber] = useState("");
   const [numberEdited, setNumberEdited] = useState(false);
   const [reference, setReference] = useState("");
-  const [issueDate, setIssueDate] = useState(today || new Date().toISOString().slice(0, 10));
-  const [dueDate, setDueDate] = useState(isoOffset(today || new Date().toISOString().slice(0, 10), 30));
+  const realToday = new Date().toISOString().slice(0, 10);
+  const [issueDate, setIssueDate] = useState(isNew ? realToday : (today || realToday));
+  const [dueDate, setDueDate] = useState(isoOffset(isNew ? realToday : (today || realToday), 30));
   const [memo, setMemo] = useState("");
   const [lines, setLines] = useState<InvoiceLineState[]>([]);
   const [showDiscount, setShowDiscount] = useState(false);

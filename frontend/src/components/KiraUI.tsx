@@ -232,17 +232,35 @@ export function ToggleButtons<T extends string>({
         setThumbStyle((prev) => (prev.width === 0 ? prev : { ...prev, width: 0 }));
         return;
       }
+      const rect = activeEl.getBoundingClientRect();
       setThumbStyle({
-        width: activeEl.offsetWidth,
+        width: Math.ceil(rect.width || activeEl.offsetWidth),
         x: activeEl.offsetLeft,
         ready: true,
       });
     };
     sync();
-    if (typeof ResizeObserver === "undefined") return;
+    const raf = requestAnimationFrame(sync);
+    let cancelled = false;
+    if (typeof document !== "undefined" && (document as any).fonts?.ready) {
+      (document as any).fonts.ready.then(() => {
+        if (!cancelled) sync();
+      });
+    }
+    if (typeof ResizeObserver === "undefined") {
+      return () => {
+        cancelled = true;
+        cancelAnimationFrame(raf);
+      };
+    }
     const observer = new ResizeObserver(sync);
     observer.observe(root);
-    return () => observer.disconnect();
+    root.querySelectorAll<HTMLElement>("button").forEach((b) => observer.observe(b));
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+    };
   }, [value, options]);
 
   return (

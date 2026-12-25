@@ -11,3 +11,5 @@ pymupdf
 reportlab>=4.0
 strawberry-graphql>=0.250
 websockets>=12
+google-auth>=2.0
+requests>=2.31

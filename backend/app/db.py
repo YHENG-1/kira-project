@@ -60,6 +60,8 @@ def memory_map(engine: Engine) -> Engine:
     def _mmap(dbapi_conn, _record):  # noqa: ANN001
         cur = dbapi_conn.cursor()
         cur.execute(f"PRAGMA mmap_size={max(0, MMAP_BYTES)}")
+        cur.execute("PRAGMA journal_mode=WAL")
+        cur.execute("PRAGMA busy_timeout=15000")
         cur.close()
 
     return engine

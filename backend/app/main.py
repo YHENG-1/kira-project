@@ -233,8 +233,11 @@ app = FastAPI(
 
 # The browser app and this API share an origin, so no cross-origin access is
 # allowed. In development, Vite proxies /api to keep that true.
+from fastapi.middleware.gzip import GZipMiddleware  # noqa: E402
 from . import closed_period as _closed_period  # noqa: E402
 
+# Compress JS/CSS/JSON responses (~3-4x smaller on Render free tier).
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 # Runs after require_login (added first = inner): an approver's confirmed change in a locked period.
 app.middleware("http")(_closed_period.approver_override)
 app.middleware("http")(auth.require_login)

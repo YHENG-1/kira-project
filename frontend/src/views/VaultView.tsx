@@ -372,8 +372,20 @@ export const VaultView: React.FC<{
         <div className="vlt-grid">
           {visibleDocs.map((doc) => (
             <div key={doc.id} className={`vlt-card ${selectedIds.has(doc.id) ? "selected" : ""}`}>
-              <div className="vlt-card-preview">
-                <div className="vlt-card-check">
+              <div
+                className="vlt-card-preview cursor-pointer"
+                role="button"
+                tabIndex={0}
+                aria-label={`Preview ${doc.filename}`}
+                onClick={() => openInspector(doc)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openInspector(doc);
+                  }
+                }}
+              >
+                <div className="vlt-card-check" onClick={(e) => e.stopPropagation()}>
                   <KiraCheckbox
                     checked={selectedIds.has(doc.id)}
                     aria-label={`Select ${doc.filename}`}
@@ -384,9 +396,14 @@ export const VaultView: React.FC<{
                 {fileIcon(doc.filename)}
               </div>
               <div className="vlt-card-body">
-                <div className="vlt-card-title" title={doc.filename}>
+                <button
+                  type="button"
+                  className="vlt-card-title text-left w-full hover:underline cursor-pointer bg-transparent border-0 p-0"
+                  title={doc.filename}
+                  onClick={() => openInspector(doc)}
+                >
                   {doc.filename}
-                </div>
+                </button>
                 <div className="vlt-card-meta">
                   {sizeText(doc.size)} · {uploadedOn(doc.uploaded_at)}
                 </div>
@@ -463,7 +480,13 @@ export const VaultView: React.FC<{
                 />
                 <FileCheck className="w-4 h-4 text-[#2490CE] shrink-0" />
                 <div className="min-w-0">
-                  <div className="font-bold text-[#223358] break-all">{doc.filename}</div>
+                  <button
+                    type="button"
+                    className="font-bold text-[#223358] break-all text-left hover:underline cursor-pointer bg-transparent border-0 p-0"
+                    onClick={() => openInspector(doc)}
+                  >
+                    {doc.filename}
+                  </button>
                   <div className="text-[11px] text-[#7080A5]">
                     {doc.kind === "statement" ? "Statement" : "Document"} · {sizeText(doc.size)} · Uploaded {uploadedOn(doc.uploaded_at)}
                     {doc.uploaded_by ? ` by ${doc.uploaded_by}` : ""}
@@ -527,9 +550,39 @@ export const VaultView: React.FC<{
         </div>
       )}
       {inspecting && (
-        <div role="dialog" aria-label="Vault Document Details" className="fixed inset-0 z-50 bg-[#040911]/40 flex items-center justify-center p-4">
-          <form onSubmit={saveInspector} className="w-full max-w-md rounded-2xl bg-white border border-[#E4EBF2] shadow-2xl p-6 space-y-4">
-            <h3 className="text-sm font-extrabold text-[#223358]">Document Details & Links</h3>
+        <div
+          role="dialog"
+          aria-label="Vault Document Details"
+          className="fixed inset-0 z-50 bg-[#040911]/40 flex items-center justify-center p-4"
+          onClick={() => setInspecting(null)}
+        >
+          <form
+            onSubmit={saveInspector}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-[#E4EBF2] shadow-2xl p-6 space-y-4"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-extrabold text-[#223358]">Document Preview & Details</h3>
+              <a
+                href={`/api/vault/${inspecting.id}/file`}
+                download
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#2490CE] hover:underline"
+              >
+                <Download className="w-3.5 h-3.5" /> Download
+              </a>
+            </div>
+            {/\.(pdf|png|jpe?g|webp|gif)$/i.test(inspecting.filename || "") && (
+              <div className="rounded-xl border border-[#E4EBF2] bg-[#F5F6F9] overflow-hidden flex items-center justify-center max-h-64">
+                <img
+                  src={`/api/vault/${inspecting.id}/page/1`}
+                  alt={`Preview of ${inspecting.filename}`}
+                  className="max-h-64 w-auto object-contain"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = "none";
+                  }}
+                />
+              </div>
+            )}
             <div>
               <label className="block text-xs font-semibold text-[#32497f] mb-1">Filename</label>
               <input

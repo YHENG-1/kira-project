@@ -1752,15 +1752,15 @@ export const PartiesView: React.FC<PartiesProps> = ({
                                 <SvgBank />
                               </span>
                               <div>
-                                <b>Bank Transfer</b>
-                                <p>ACH transfer to {singularLabel.toLowerCase()}’s bank account.</p>
+                                <b>Bank Transfer (DuitNow / IBG)</b>
+                                <p>Interbank transfer to {singularLabel.toLowerCase()}’s Malaysian bank account.</p>
                               </div>
                             </div>
                             <div className="pt-pay-meta">
                               <span className="pt-pay-fee">RM 0.50 Fee</span>
                               <span className="pt-pay-days">
                                 <SvgClock />
-                                <span>2-4 days</span>
+                                <span>1-2 days</span>
                               </span>
                             </div>
                           </button>
@@ -1775,8 +1775,8 @@ export const PartiesView: React.FC<PartiesProps> = ({
                                 <SvgMail01 />
                               </span>
                               <div>
-                                <b>Check</b>
-                                <p>Mail a check to {singularLabel.toLowerCase()} via USPS.</p>
+                                <b>Cheque</b>
+                                <p>Mail a cheque to {singularLabel.toLowerCase()} via Pos Malaysia or courier.</p>
                               </div>
                             </div>
                             <div className="pt-pay-meta">
@@ -1815,12 +1815,12 @@ export const PartiesView: React.FC<PartiesProps> = ({
                         {paymentDest === "ach" && (
                           <div className="pt-grid-2">
                             <label className="pt-field">
-                              <span>Routing Number</span>
+                              <span>Bank / SWIFT Code</span>
                               <input
                                 type="text"
                                 value={routingNumber}
                                 onChange={(e) => setRoutingNumber(e.target.value)}
-                                placeholder="9-digit ABA routing number"
+                                placeholder="e.g. MBBEMYKL (Maybank)"
                               />
                             </label>
                             <label className="pt-field">
@@ -1855,10 +1855,10 @@ export const PartiesView: React.FC<PartiesProps> = ({
                             <button
                               type="button"
                               className="pt-btn-request-w9"
-                              aria-label="Request W-9…"
+                              aria-label="Request Tax ID (TIN)…"
                               onClick={() => setTaxActionMode("request")}
                             >
-                              Request W-9…
+                              Request Tax ID (TIN)…
                             </button>
                             <button
                               type="button"
@@ -1876,10 +1876,9 @@ export const PartiesView: React.FC<PartiesProps> = ({
                         <div className="pt-tax-callout">
                           <SvgInfoCircle />
                           <p>
-                            Tax Identity determines annual tax reporting eligibility. If you expect to pay this{" "}
-                            {singularLabel.toLowerCase()} <strong>RM 2,000+</strong> this year, collect
-                            it now so you’re ready to file, or skip it and request a W-9 from the{" "}
-                            {singularLabel.toLowerCase()} later.
+                            Tax Identity is used for LHDN e-Invoicing and annual tax reporting. Collect this{" "}
+                            {singularLabel.toLowerCase()}’s <strong>Tax Identification Number (TIN)</strong> now
+                            so you’re ready to file, or skip it and request their TIN later.
                           </p>
                           <button
                             type="button"
@@ -1887,25 +1886,25 @@ export const PartiesView: React.FC<PartiesProps> = ({
                             style={{ alignSelf: "center" }}
                             onClick={() => setTaxActionMode("upload")}
                           >
-                            Learn more
+                            Enter TIN
                           </button>
                         </div>
 
                         {taxActionMode !== "none" && (
                           <div className="pt-grid-2">
                             <label className="pt-field">
-                              <span>Tax Classification</span>
+                              <span>Entity Classification</span>
                               <select
                                 value={taxClassification}
                                 onChange={(e) => setTaxClassification(e.target.value)}
                               >
+                                <option value="Sdn Bhd">Sdn Bhd (Private Limited)</option>
+                                <option value="Bhd">Bhd (Public Limited)</option>
                                 <option value="Individual / Sole Proprietor">
-                                  Individual / Sole Proprietor
+                                  Enterprise / Sole Proprietor
                                 </option>
-                                <option value="C-Corp">C Corporation</option>
-                                <option value="S-Corp">S Corporation</option>
                                 <option value="Partnership">Partnership</option>
-                                <option value="LLC">Limited Liability Company (LLC)</option>
+                                <option value="LLP">LLP (Limited Liability Partnership)</option>
                               </select>
                             </label>
                             <label className="pt-field">
@@ -1914,7 +1913,7 @@ export const PartiesView: React.FC<PartiesProps> = ({
                                 type="text"
                                 value={taxTin}
                                 onChange={(e) => setTaxTin(e.target.value)}
-                                placeholder="XX-XXXXXXX"
+                                placeholder="e.g. C 12345678090"
                               />
                             </label>
                           </div>
@@ -2129,7 +2128,7 @@ export const PartiesView: React.FC<PartiesProps> = ({
                               onClick={() => handleRequestW9(r.partyId)}
                               className="pt-btn-subtle"
                             >
-                              <Mail size={13} /> Request W-9
+                              <Mail size={13} /> Request TIN
                             </button>
                           ) : (
                             <span
@@ -2992,7 +2991,7 @@ export const PartiesView: React.FC<PartiesProps> = ({
                       className="pt-btn-subtle"
                       onClick={handleBulkW9Request}
                     >
-                      <Mail size={13} /> Request W-9
+                      <Mail size={13} /> Request TIN
                     </button>
                   )}
                   <button
