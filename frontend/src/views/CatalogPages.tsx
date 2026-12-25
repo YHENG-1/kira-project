@@ -1131,8 +1131,8 @@ export function DiscountPage({
                           <button type="button" role="radio" aria-checked={kind === "percentage"} aria-label="Percentage" className={kind === "percentage" ? "on" : ""} onClick={() => setKind("percentage")}>
                             <DSvgPercent02 size={16} />
                           </button>
-                          <button type="button" role="radio" aria-checked={kind === "fixed"} aria-label="Fixed amount" className={kind === "fixed" ? "on" : ""} onClick={() => setKind("fixed")}>
-                            <DSvgCurrencyDollar size={16} />
+                          <button type="button" role="radio" aria-checked={kind === "fixed"} aria-label="Fixed amount (MYR)" className={kind === "fixed" ? "on" : ""} onClick={() => setKind("fixed")}>
+                            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "-0.02em" }}>RM</span>
                           </button>
                         </div>
                       </div>

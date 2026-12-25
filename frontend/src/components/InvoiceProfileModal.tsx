@@ -3,9 +3,25 @@ import { SvgBank, SvgBuilding02, SvgMarkerPin01, SvgPlus, SvgUpload01, SvgXClose
 import { getInvoiceProfile, saveInvoiceProfile, type InvoiceProfile } from "../graphql/settings";
 import { AddConnectionDialog } from "./AddConnectionDialog";
 
-// Kira' State list on the Invoice Profile, in its order.
-const US_STATES =
-  "AL AK AS AZ AR AA AE AP CA CO CT DE DC FM FL GA GU HI ID IL IN IA KS KY LA ME MH MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND MP OH OK OR PW PA PR RI SC SD TN TX UT VT VI VA WA WV WI WY".split(" ");
+// Malaysian states and Federal Territories for the Invoice Profile.
+const MY_STATES = [
+  "Johor",
+  "Kedah",
+  "Kelantan",
+  "Melaka",
+  "Negeri Sembilan",
+  "Pahang",
+  "Perak",
+  "Perlis",
+  "Pulau Pinang",
+  "Sabah",
+  "Sarawak",
+  "Selangor",
+  "Terengganu",
+  "W.P. Kuala Lumpur",
+  "W.P. Labuan",
+  "W.P. Putrajaya",
+];
 
 const BLANK: InvoiceProfile = {
   company_name: "",
@@ -219,7 +235,7 @@ export function InvoiceProfileModal({
                   <span>State</span>
                   <select value={form.state} onChange={set("state")} disabled={!loaded}>
                     <option value="" />
-                    {US_STATES.map((s) => (
+                    {MY_STATES.map((s) => (
                       <option key={s} value={s}>
                         {s}
                       </option>
@@ -227,8 +243,8 @@ export function InvoiceProfileModal({
                   </select>
                 </label>
                 <label className="kip-field">
-                  <span>Zip Code</span>
-                  <input value={form.zip_code} onChange={set("zip_code")} disabled={!loaded} />
+                  <span>Postcode</span>
+                  <input placeholder="e.g. 81310" value={form.zip_code} onChange={set("zip_code")} disabled={!loaded} />
                 </label>
               </div>
             </div>

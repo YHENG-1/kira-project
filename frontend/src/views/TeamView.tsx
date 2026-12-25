@@ -10,8 +10,8 @@ export const TeamView: React.FC<{ user: CurrentUser; onChanged: (msg?: string) =
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("member");
-  const [temporary, setTemporary] = useState("");
   const [addError, setAddError] = useState<string | null>(null);
+  const [outboxId, setOutboxId] = useState<number | null>(null);
 
   function load() {
     if (isAdmin) api("/api/users").then(setUsers);
@@ -21,12 +21,13 @@ export const TeamView: React.FC<{ user: CurrentUser; onChanged: (msg?: string) =
   async function addUser(e: React.FormEvent) {
     e.preventDefault();
     setAddError(null);
+    setOutboxId(null);
     try {
-      await api("/api/users", { method: "POST", body: JSON.stringify({ name, email, role, password: temporary }) });
-      onChanged(`Added ${name}. Share their temporary password with them directly.`);
+      const res = await api("/api/users", { method: "POST", body: JSON.stringify({ name, email, role }) });
+      if (res?.outbox_id) setOutboxId(res.outbox_id);
+      onChanged(res?.email_sent ? `Added ${name} and emailed them a sign-in link.` : `Added ${name}. Open the sign-in link below to share with them.`);
       setName("");
       setEmail("");
-      setTemporary("");
       setRole("member");
       load();
     } catch (err) {
@@ -81,7 +82,7 @@ export const TeamView: React.FC<{ user: CurrentUser; onChanged: (msg?: string) =
           <form className="kd-card tm-card au-form" onSubmit={addUser}>
             <div className="kd-head">
               <div className="kd-title">Add Team Member</div>
-              <div className="kd-sub">Set a temporary password and share it with them directly. They can change it here.</div>
+              <div className="kd-sub">Add a teammate to this entity. Kira will generate a passwordless sign-in link for them.</div>
             </div>
             <div className="tm-fields">
               <label>
@@ -99,12 +100,16 @@ export const TeamView: React.FC<{ user: CurrentUser; onChanged: (msg?: string) =
                   <option value="admin">Admin</option>
                 </select>
               </label>
-              <label>
-                Temporary password
-                <input type="password" required minLength={10} autoComplete="new-password" value={temporary} onChange={(e) => setTemporary(e.target.value)} />
-              </label>
             </div>
             {addError && <div className="au-error" role="alert">{addError}</div>}
+            {outboxId && (
+              <div className="kd-sub" style={{ marginBottom: 10 }}>
+                Demo Outbox sign-in link ready:{" "}
+                <a href={`/api/auth/outbox/${outboxId}`} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>
+                  Open sign-in email
+                </a>
+              </div>
+            )}
             <button type="submit" className="au-primary tm-submit">
               Add Team Member
             </button>

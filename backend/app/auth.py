@@ -462,6 +462,8 @@ def add_member(body: NewMemberBody, request: Request, pdb: Session = Depends(get
     record = send_link(pdb, request, email, "login")
     out = _member_public(user)
     out["email_sent"] = record.sent
+    if not record.sent and _is_local(request):
+        out["outbox_id"] = record.id
     return out
 
 

@@ -472,7 +472,7 @@ def add_entity(slug: str, body: NewEntity, request: Request, pdb: Session = Depe
     if body.icon and not body.icon.startswith("data:image/"):
         raise HTTPException(422, "Use a PNG, JPEG, GIF or WebP logo.")
     legal_entity = platform.create_legal_entity(pdb, identity, name, website=body.website, organization=org, country=body.country,
-                                        currency=CURRENCY.get(body.country, "USD"))
+                                        currency=CURRENCY.get(body.country, "MYR"))
     if body.icon:
         try:
             with books.use_legal_entity(legal_entity.slug), books.session_for(legal_entity.slug) as bdb:

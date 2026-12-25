@@ -202,9 +202,15 @@ def _image(value: str) -> str:
     return value
 
 
-# Kira' State list on the Invoice Profile (US states, DC and territories / military codes, in its order).
+# Malaysian states and Federal Territories for the Invoice Profile (also accepts legacy US state codes).
+MY_STATES = (
+    "Johor", "Kedah", "Kelantan", "Melaka", "Negeri Sembilan", "Pahang",
+    "Perak", "Perlis", "Pulau Pinang", "Sabah", "Sarawak", "Selangor",
+    "Terengganu", "W.P. Kuala Lumpur", "W.P. Labuan", "W.P. Putrajaya",
+)
 US_STATES = ("AL AK AS AZ AR AA AE AP CA CO CT DE DC FM FL GA GU HI ID IL IN IA KS KY LA ME MH MD MA MI MN MS MO MT "
              "NE NV NH NJ NM NY NC ND MP OH OK OR PW PA PR RI SC SD TN TX UT VT VI VA WA WV WI WY").split()
+ALLOWED_STATES = set(MY_STATES) | set(US_STATES)
 
 
 def invoice_profile(db: Session) -> dict:
@@ -226,10 +232,10 @@ def save_invoice_profile(db: Session, given: dict) -> dict:
         raise SettingRefused("The company name is too long.")
     if not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", profile["email"]):
         raise SettingRefused("Enter a valid email address.")
-    if profile["state"] and profile["state"] not in US_STATES:
+    if profile["state"] and profile["state"] not in ALLOWED_STATES:
         raise SettingRefused("Choose a state from the list.")
     if profile["zip_code"] and not re.match(r"^[0-9A-Za-z -]{3,10}$", profile["zip_code"]):
-        raise SettingRefused("Enter a valid zip code.")
+        raise SettingRefused("Enter a valid postcode.")
     profile["logo"] = _image(profile["logo"])
     _write(db, "invoice_profile", profile)
     db.commit()

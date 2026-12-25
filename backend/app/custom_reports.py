@@ -496,17 +496,27 @@ def _render_fallback_pdf(db: Session, company: str, p: ReportPackage) -> bytes:
     bs_data = fin_reports.balance_sheet(db, p.period_end)
     cf_data = fin_reports.cash_flow(db, p.period_start, p.period_end)
 
+    def _block_total(data: dict, title: str, point_in_time: bool = False) -> float:
+        for blk in data.get("blocks") or []:
+            if (blk.get("title") or "").lower() == title.lower():
+                if point_in_time and blk.get("totals"):
+                    return float(blk["totals"][-1] or 0)
+                return float(blk.get("total") or 0)
+        return 0.0
+
     summary_rows = [
         ["Metric", "Amount (MYR)"],
-        ["Total Revenue", rm(pnl_data.get("revenue", 0))],
-        ["Cost of Revenue", rm(pnl_data.get("cogs", 0))],
-        ["Gross Profit", rm(pnl_data.get("gross_profit", 0))],
-        ["Total Operating Expenses", rm(pnl_data.get("expenses", 0))],
-        ["Net Income", rm(pnl_data.get("net_income", 0))],
-        ["Total Assets (as of end)", rm(bs_data.get("total_assets", 0))],
-        ["Total Liabilities (as of end)", rm(bs_data.get("total_liabilities", 0))],
-        ["Total Equity (as of end)", rm(bs_data.get("total_equity", 0))],
-        ["Net Cash Flow", rm(cf_data.get("net_change", 0))],
+        ["Total Revenue", rm(_block_total(pnl_data, "Revenue"))],
+        ["Cost of Revenue", rm(_block_total(pnl_data, "Cost of Revenue"))],
+        ["Gross Profit", rm(_block_total(pnl_data, "Gross Profit"))],
+        ["Total Operating Expenses", rm(_block_total(pnl_data, "Operating Expenses"))],
+        ["Operating Income", rm(_block_total(pnl_data, "Operating Income"))],
+        ["Net Income", rm(_block_total(pnl_data, "Net Income"))],
+        ["Total Assets (as of period end)", rm(_block_total(bs_data, "Assets", point_in_time=True))],
+        ["Total Liabilities (as of period end)", rm(_block_total(bs_data, "Liabilities", point_in_time=True))],
+        ["Total Equity (as of period end)", rm(_block_total(bs_data, "Equity", point_in_time=True))],
+        ["Net Change in Cash", rm(_block_total(cf_data, "Net Change in Cash"))],
+        ["Ending Cash", rm(_block_total(cf_data, "Ending Cash"))],
     ]
     story.append(Paragraph("Executive Financial Summary", h2))
     tbl = Table(summary_rows, colWidths=[4.2 * inch, 2.7 * inch])

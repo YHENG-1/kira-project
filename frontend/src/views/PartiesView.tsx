@@ -1704,10 +1704,11 @@ export const PartiesView: React.FC<PartiesProps> = ({
                               </label>
                               <label className="pt-field">
                                 <span>
-                                  Zip Code <i>*</i>
+                                  Postcode <i>*</i>
                                 </span>
                                 <input
                                   type="text"
+                                  placeholder="e.g. 81310"
                                   value={addressZip}
                                   onChange={(e) => setAddressZip(e.target.value)}
                                 />

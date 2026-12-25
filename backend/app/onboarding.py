@@ -189,7 +189,7 @@ def create_company(body: CompanyBody, request: Request, identity: Identity = Dep
         pdb.commit()
     country = body.country.strip()[:80]
     legal_entity = platform.create_legal_entity(pdb, me, body.company_name, website=body.website, phone=body.phone, business_types=types,
-                                        organization=firm, country=country, currency=CURRENCY.get(country, "USD"))
+                                        organization=firm, country=country, currency=CURRENCY.get(country, "MYR"))
     if software:
         from . import db as books
 
