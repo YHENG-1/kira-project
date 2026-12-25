@@ -2405,7 +2405,7 @@ export function InvoicePage({
                     )}
                     <div className="w-28">
                       <label className="block text-[10px] font-bold uppercase text-[#7080a5] mb-1">
-                        Amount ($)
+                        Amount (RM)
                       </label>
                       <input
                         type="number"

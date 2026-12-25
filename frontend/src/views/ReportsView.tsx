@@ -954,7 +954,7 @@ export const ReportsView: React.FC<ReportsProps> = ({
                       <th className="num">Budget ({periodText})</th>
                       {budgetSubTab === "bva" ? (
                         <>
-                          <th className="num">Variance ($)</th>
+                          <th className="num">Variance (RM)</th>
                           <th className="num">Variance (%)</th>
                         </>
                       ) : (

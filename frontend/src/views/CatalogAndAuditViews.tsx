@@ -131,7 +131,7 @@ export const ProductsServicesView: React.FC = () => {
                   />
                 </label>
                 <label className="pt-field">
-                  <span>Unit Price ($)</span>
+                  <span>Unit Price (RM)</span>
                   <input
                     type="number"
                     step="0.01"
@@ -396,7 +396,7 @@ export const DiscountsView: React.FC = () => {
                     onChange={(e) => setDiscountType(e.target.value as any)}
                   >
                     <option value="percentage">Percentage (%)</option>
-                    <option value="fixed">Fixed Amount ($)</option>
+                    <option value="fixed">Fixed Amount (RM)</option>
                   </select>
                 </label>
                 <label className="pt-field">
