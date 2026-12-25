@@ -320,7 +320,7 @@ def _fmt(v) -> str:
     if v is None:
         return ""
     if isinstance(v, float) or isinstance(v, int) and not isinstance(v, bool):
-        return f"-${abs(v):,.2f}" if v < 0 else f"${v:,.2f}"
+        return f"-RM {abs(v):,.2f}" if v < 0 else f"RM {v:,.2f}"
     return str(v)
 
 
@@ -416,7 +416,7 @@ def _xlsx(sections: list[dict], company: str, label: str) -> bytes:
                '</Relationships>')
     styles = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
               '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-              '<numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0.00;-&quot;$&quot;#,##0.00"/></numFmts>'
+              '<numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;RM &quot;#,##0.00;-&quot;RM &quot;#,##0.00"/></numFmts>'
               '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
               '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>'
               '<borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs>'

@@ -48,7 +48,7 @@ def long_label(key: str) -> str:
 
 
 def _money(cents: int) -> str:
-    return f"{'-' if cents < 0 else ''}${abs(cents) / 100:,.2f}"
+    return f"{'-' if cents < 0 else ''}RM {abs(cents) / 100:,.2f}"
 
 
 def _dollars(cents: int | None) -> float | None:
@@ -381,8 +381,8 @@ def _month_before(month: str) -> str:
 
 
 def _cents(text: str) -> int | None:
-    """Parse "$1,234.50", "-12" or "(12.00)" into cents."""
-    text = (text or "").strip().replace("$", "").replace(",", "")
+    """Parse "RM 1,234.50", "$1,234.50", "-12" or "(12.00)" into cents."""
+    text = (text or "").strip().replace("MYR", "").replace("RM", "").replace("$", "").replace(",", "").strip()
     if not text:
         return None
     negative = text.startswith("(") and text.endswith(")")
