@@ -1,0 +1,1710 @@
+/* The dashboard drawn from its layout, and its Edit page (prefixes kw- and kde-). */
+
+/* ---------------------------------------------------------------- widgets */
+.kd-card.size-s .kd-title {
+  font-size: 16px;
+}
+.kd-card.size-s .kd-value {
+  font-size: 18px;
+}
+.kw-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+}
+.kw-lines > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.kw-lines dt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kw-lines dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.kw-lines dd.neg {
+  color: #e25b45;
+}
+.kw-lines .total {
+  padding-top: 8px;
+  border-top: 1px solid #eaedf2;
+  font-weight: 800;
+}
+.kw-sub {
+  display: block;
+  color: #7080a5;
+  font-size: 11px;
+  font-weight: 400;
+}
+.kw-tag {
+  margin-left: 6px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(0, 255, 190, 0.2);
+  color: #00a69c;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.kw-text p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  white-space: pre-wrap;
+  overflow: auto;
+}
+.kw-text .kw-muted {
+  color: #c1c8d9;
+}
+.kw-text textarea {
+  flex: 1;
+  width: 100%;
+  border: 1px dashed #c1c8d9;
+  border-radius: 8px;
+  padding: 10px;
+  background: #fff;
+  color: #32497f;
+  font: inherit;
+  font-size: 15px;
+  line-height: 22px;
+  resize: none;
+}
+.kw-dimension > div {
+  height: 300px;
+}
+.kw-none {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 72px 16px;
+  border-radius: 8px;
+  background: #fafafa;
+  color: #32497f;
+  text-align: center;
+}
+.kw-none h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.kw-none p {
+  margin: 0;
+  color: #5b6d99;
+  font-size: 14px;
+}
+.kw-none-btn {
+  height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 36px;
+  background: #00ffbe;
+  color: #223358;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- the Edit page */
+.kde-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 6vw;
+}
+.kde-top .kch-back {
+  margin-left: 0;
+}
+.kde-done {
+  height: 44px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 44px;
+  background: #00ffbe;
+  color: #223358 !important;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kde-done:hover {
+  background: #00e8ad;
+}
+.kde-stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  margin-top: 28px;
+  padding: 0 0 40px 2vw;
+}
+.kde-main {
+  flex: 1;
+  min-width: 0;
+  max-width: 1106px;
+  margin-left: auto;
+}
+.kde-row {
+  display: grid;
+  gap: 22px;
+}
+.kde-item {
+  position: relative;
+  min-width: 0;
+  cursor: grab;
+}
+.kde-item.moving {
+  opacity: 0.4;
+}
+.kde-item:active {
+  cursor: grabbing;
+}
+.kde-x {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(34, 51, 88, 0.2);
+  cursor: pointer;
+}
+.kde-x:hover {
+  background: #f1f5fd;
+}
+/* Where a dragged widget can land: between rows, and beside widgets in a row. */
+.kde-gap-row {
+  height: 22px;
+  border-radius: 4px;
+}
+.kde-gap-row.last {
+  height: 40px;
+}
+/* Gaps keep their size while dragging, so nothing moves under the pointer; they only light up. */
+.kde-page.dragging .kde-gap-row.live {
+  outline: 2px dashed rgba(36, 144, 206, 0.35);
+  outline-offset: -6px;
+}
+.kde-gap-row.over,
+.kde-page.dragging .kde-gap-row.over {
+  background: rgba(36, 144, 206, 0.18);
+  outline: 2px solid #2490ce;
+}
+.kde-gap-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 22px;
+  border-radius: 4px;
+}
+.kde-gap-col.before {
+  left: -22px;
+}
+.kde-gap-col.after {
+  right: -22px;
+}
+.kde-gap-col.over {
+  background: rgba(36, 144, 206, 0.25);
+  box-shadow: inset 0 0 0 2px #2490ce;
+}
+.kde-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 300px;
+  border: 2px dashed rgba(50, 73, 127, 0.25);
+  border-radius: 12px;
+  background: rgba(250, 250, 250, 0.6);
+  color: #5b6d99;
+  font-size: 16px;
+  font-weight: 600;
+}
+.kde-empty.over {
+  border-color: #2490ce;
+  background: rgba(36, 144, 206, 0.12);
+}
+
+/* The side panel. */
+.kde-side {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 400px;
+  height: calc(100vh - 120px);
+  margin-right: 2vw;
+  padding: 24px 14px 0;
+  border-radius: 16px;
+  background: #e8edf4;
+  box-shadow: 0 6px 20px rgba(34, 80, 140, 0.18);
+}
+.kde-side.over {
+  box-shadow: 0 0 0 3px #e25b45, 0 6px 20px rgba(34, 80, 140, 0.18);
+}
+.kde-name {
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  font-size: 22px;
+  font-weight: 800;
+}
+.kde-name:hover,
+.kde-name:focus {
+  border-bottom-color: #9eb0d6;
+  outline: none;
+}
+.kde-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 2px 2.2px;
+  border-radius: 99px;
+  background: #eaedf2;
+}
+.kde-tabs button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  height: auto;
+  border: 0;
+  border-radius: 97px;
+  background: transparent;
+  color: #7080a5;
+  cursor: pointer;
+  transition: color 0.3s ease-in-out, background-color 0.3s;
+}
+.kde-tabs button:hover:not(.on) {
+  background: #d6dbe5;
+}
+.kde-tabs button svg {
+  width: 20px;
+  height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+}
+.kde-tabs button svg.kde-tab-ico {
+  margin: 2px 0 0;
+}
+.kde-tabs button svg.kde-tab-dim {
+  padding: 2px 0 0;
+}
+.kde-tabs button.on {
+  background: #fff;
+  color: #32497f;
+  box-shadow: 0 0 4px 0 rgba(50, 73, 127, 0.4);
+  cursor: default;
+}
+.kde-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  margin: 16px 0;
+  padding: 0 16px;
+  border-radius: 24px;
+  background: #fff;
+  color: #98a4bf;
+}
+.kde-filter input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: none;
+  font-size: 16px;
+}
+.kde-cards {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow-y: auto;
+  padding: 2px 2px 20px;
+}
+.kde-card {
+  flex: none;
+  cursor: grab;
+}
+.kde-card > * {
+  pointer-events: none;
+}
+.kde-card .kd-card {
+  height: 280px;
+  background: #fff;
+}
+.kde-none {
+  margin: 20px 4px;
+  color: #5b6d99;
+  font-size: 14px;
+}
+@media (max-width: 1100px) {
+  .kde-stage {
+    flex-direction: column;
+    padding-left: 0;
+  }
+  .kde-side {
+    position: static;
+    width: auto;
+    height: 640px;
+    margin: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- Kira' cards (measured from my.kira.local) */
+.kw-grid {
+  gap: 20px;
+}
+.kw-grid .kd-row {
+  gap: 18px;
+}
+.kw-grid .kd-card {
+  min-height: 342px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #fafafa;
+  box-shadow: none;
+}
+.kw-grid .kd-card:hover {
+  box-shadow: none;
+}
+.kw-head {
+  flex: none;
+  height: 43px;
+  margin-bottom: 16px;
+}
+.kw-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.kw-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: #32497f;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 21px;
+}
+.kw-title-link,
+.kw-title-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.kw-title-text {
+  cursor: default;
+}
+.kw-title .kd-badge {
+  flex: none;
+  margin-left: 4px;
+}
+.kw-chev {
+  flex: none;
+  color: #7080a5;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.kd-card:hover .kw-chev {
+  opacity: 1;
+}
+.kw-value {
+  flex: none;
+  color: #32497f;
+  font-family: 'Avenir', 'Avenir Next', Helvetica, Arial, sans-serif !important;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.kw-head .kd-sub {
+  margin-top: 4px;
+  color: #5b6d99;
+  font-size: 12px;
+  line-height: 15px;
+}
+.kw-chart {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.kd-card.size-s .kw-chart,
+.kd-card.size-m .kw-chart {
+  margin: 0 5px;
+}
+.kw-metric .kd-empty {
+  height: 100%;
+  color: #c1c8d9;
+  font-size: 16px;
+  font-weight: 800;
+}
+.st-analysis .st-sentence {
+  font-size: 14px;
+  font-weight: 350;
+  line-height: 23px;
+}
+
+/* Lists: a row each, icon, name, and the amount with its tag under it. */
+.kw-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0 -10px;
+}
+.kw-list-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 3px 10px;
+  border: 0;
+  border-bottom: 1px solid #eaedf2;
+  background: none;
+  color: #32497f;
+  font: inherit;
+  text-align: left;
+}
+.kw-list-row:last-child {
+  border-bottom: 0;
+}
+button.kw-list-row {
+  cursor: pointer;
+}
+.kw-list-row:hover {
+  background: #eff1f5;
+}
+.kw-list-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+  background: #7080a5;
+  color: #fff;
+  font-family: 'Avenir', 'Avenir Next', Helvetica, Arial, sans-serif !important;
+  font-size: 11px;
+  font-weight: 500;
+  padding-left: 1px;
+}
+.kw-list-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.kw-list-name small {
+  display: block;
+  color: #7080a5;
+  font-size: 10px;
+}
+.kw-list-amount {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.kw-list-amount small {
+  color: #7080a5;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------- charts */
+.dch {
+  position: relative;
+  width: 100%;
+}
+.dch svg {
+  display: block;
+  overflow: visible;
+  font-family: inherit;
+}
+.dch-tip {
+  position: fixed;
+  z-index: 60;
+  min-width: 136px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 7px 21px rgba(0, 0, 0, 0.1);
+  color: #32497f;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: dch-fade-in 0.12s ease-out both;
+}
+.dch rect,
+.kag-chart rect {
+  transition: fill 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
+}
+.dch circle {
+  transition: r 0.16s ease, filter 0.16s ease;
+}
+.dch-bar,
+.kag-bar {
+  animation: dch-bar-grow 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.dch-line-anim {
+  animation: dch-line-wipe 0.52s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.dch-flow-net {
+  animation: dch-line-wipe 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
+}
+.dch-dot-anim {
+  animation: dch-fade-in 0.25s ease-out 0.24s backwards;
+}
+/* Kira' stacked legend (rv spec §2.2): pills 4px 8px 4px 4px, radius 450, ~24px apart; a 20px circle in the series
+   colour and the name 11px/350; the hovered one turns white with a soft glow. */
+.dch-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  padding: 6px 0 0;
+}
+.dch-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px 4px 4px;
+  border: 0.667px solid transparent;
+  border-radius: 450px;
+  background: transparent;
+  color: rgba(50, 73, 127, 0.8);
+  font-size: 11px;
+  font-weight: 350;
+  cursor: pointer;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.dch-legend-pill i {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+.dch-legend-pill span {
+  padding-left: 5px;
+}
+.dch-legend-pill.active,
+.dch-legend-pill:hover {
+  background: #fff;
+  box-shadow: 0 0 20px rgba(60, 122, 157, 0.5);
+}
+@keyframes dch-line-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.25;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+@keyframes dch-bar-grow {
+  from {
+    transform: scaleY(0.08);
+    opacity: 0.45;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+@keyframes dch-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dch-bar,
+  .kag-bar,
+  .dch-line-anim,
+  .dch-flow-net,
+  .dch-dot-anim,
+  .dch-tip {
+    animation: none;
+  }
+  .dch rect,
+  .kag-chart rect,
+  .dch circle {
+    transition: none;
+  }
+}
+.kw-dimension {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 16px;
+  background: #fafafa;
+  box-shadow: none;
+  min-height: 328px;
+}
+.kw-dimension:hover {
+  box-shadow: none;
+}
+.kw-dimension.empty {
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+}
+.kw-dim-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: #32497f;
+}
+.kw-dim-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.kw-dim-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.kd-dim-setup {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #5e5be9;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kd-dim-setup:hover {
+  text-decoration: underline;
+}
+.dch-tip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dch-tip-list.right {
+  align-items: flex-end;
+  text-align: right;
+}
+.dch-tip-list > div {
+  display: flex;
+  flex-direction: column;
+}
+.dch-tip-list.right > div {
+  align-items: flex-end;
+}
+.dch-tip-list b {
+  font-size: 14px;
+  font-weight: 800;
+}
+.dch-tip-list small {
+  color: #32497f;
+  font-size: 11px;
+}
+.dch-tip-list hr {
+  align-self: stretch;
+  margin: 2px 0;
+  border: 0;
+  border-top: 1px solid #eaedf2;
+}
+.dch-tip-account {
+  align-items: flex-end;
+}
+.dch-tip-account span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.dch-tip-account i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* ---------------------------------------------------------------- the Edit page, as Kira lays it out */
+.kde-page {
+  height: 100vh;
+  min-height: 0;
+  padding: 0 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.kde-page .kch-back {
+  height: 32px;
+  background: rgba(255, 255, 255, 0.4);
+}
+.kde-top {
+  flex: none;
+  height: 72px;
+  margin: 0 -16px 0;
+  /* The back pill on Kira' centred 1110px line (x 245 at 1600 wide); the band spans the page's 16px padding. */
+  padding: 0 calc(6vw - 16px) 0 max(16px, calc((100% + 32px - 1110px) / 2));
+  background: rgba(255, 255, 255, 0.25);
+}
+.kde-done {
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 32px;
+  font-size: 14px;
+}
+.kde-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 0;
+  padding: 0;
+  overflow: hidden;
+}
+/* Independent scroll panes: only whichever side the pointer hovers over scrolls. */
+.kde-main {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  max-width: 1080px;
+  height: 100%;
+  margin-left: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 28px 14px 32px 0;
+}
+.kde-row {
+  gap: 12px;
+}
+.kde-gap-row {
+  height: 28px;
+}
+.kde-page .kd-card {
+  min-height: 300px;
+  padding: 20px;
+  border-radius: 8px;
+  background: #fafafa;
+}
+.kde-item .kw-head {
+  margin-right: 10px;
+}
+.kde-x {
+  top: -8px;
+  right: -8px;
+  width: 32px;
+  height: 32px;
+  box-shadow: 0 0 5px #c1c8d9;
+}
+.kde-x svg {
+  width: 20px;
+  height: 20px;
+}
+.kde-gap-col.before {
+  left: -12px;
+  width: 12px;
+}
+.kde-gap-col.after {
+  right: -12px;
+  width: 12px;
+}
+.kde-side {
+  --config-sidebar-padding: 23px;
+  position: static;
+  align-self: flex-start;
+  flex: none;
+  top: auto;
+  width: 360px;
+  height: calc(100% - 33px);
+  max-height: 85vh;
+  margin: 23px 26px 10px 0;
+  padding: 0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 1440px) {
+  .kde-side {
+    --config-sidebar-padding: 14px;
+    width: 340px;
+    margin-right: 16px;
+  }
+}
+@media (max-width: 1370px) {
+  .kde-side {
+    --config-sidebar-padding: 12px;
+    width: 286px;
+    margin-right: 12px;
+  }
+}
+.kde-side-head {
+  flex: none;
+  padding: 20px var(--config-sidebar-padding) 16px;
+  background: rgba(255, 255, 255, 0.7);
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  display: flex;
+  flex-direction: column;
+}
+.kde-name-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+.kde-name-wrap {
+  position: relative;
+  flex: 1;
+  margin: 0 -8px;
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.kde-name-wrap:not(:focus-within):hover {
+  background: rgba(50, 73, 127, 0.05);
+}
+.kde-name-wrap:focus-within {
+  background: #fff;
+  border-color: #7597e8;
+}
+.kde-name-pencil {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 8px;
+  margin: auto;
+  color: #32497f;
+  pointer-events: none;
+  display: none;
+}
+.kde-name-wrap:not(:focus-within):hover .kde-name-pencil {
+  display: block;
+}
+.kde-name {
+  width: 100%;
+  margin: 0;
+  padding: 0 18px 0 0;
+  border: 0;
+  background: transparent;
+  color: #32497f;
+  font-family: 'Avenir', 'Avenir Next', Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 25px;
+}
+.kde-name:hover,
+.kde-name:focus {
+  border-bottom-color: transparent;
+  outline: none;
+}
+.kde-name:focus::placeholder {
+  visibility: hidden;
+}
+.kde-tabs {
+  gap: 2px;
+  padding: 2px;
+  border-radius: 99px;
+  background: #eaedf2;
+}
+.kde-tabs button {
+  height: 30px;
+  border-radius: 97px;
+  color: #7080a5;
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.kde-tabs button svg {
+  width: 20px;
+  height: 20px;
+}
+.kde-tabs button:not(.on):hover {
+  background: #d6dbe5;
+}
+.kde-tabs button.on {
+  background: #fff;
+  color: #32497f;
+  box-shadow: 0 0 4px 0 rgba(50, 73, 127, 0.4);
+}
+.kde-filter {
+  height: 36px;
+  margin: 10px 0 0;
+  padding: 0 10px 0 12px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: #fff;
+  color: #98a4bf;
+  transition: border-color 0.15s;
+}
+.kde-filter:focus-within {
+  border-color: #7597e8;
+}
+.kde-filter input {
+  font-size: 14px;
+  color: #32497f;
+  min-width: 0;
+}
+.kde-filter input::placeholder {
+  color: #98a4bf;
+}
+.kde-filter-clear {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #7080a5;
+  cursor: pointer;
+}
+.kde-filter-clear:hover {
+  background: rgba(50, 73, 127, 0.08);
+  color: #32497f;
+}
+.kde-cards {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 14px var(--config-sidebar-padding) 20px;
+  background: transparent;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+.kde-card {
+  border-radius: 8px;
+  transition: box-shadow 0.15s ease;
+}
+.kde-card:hover {
+  box-shadow: 0 0 0 2px #00fcb8;
+}
+.kde-card .kd-card {
+  height: auto;
+  min-height: 0;
+  padding: 20px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+  overflow: hidden;
+}
+.kde-card .kw-head {
+  height: 43px;
+  margin-bottom: 16px;
+}
+
+.kw-info {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  color: #98a4bf;
+  cursor: help;
+}
+.kw-info:hover,
+.kw-info:focus-visible {
+  color: #5b6d99;
+  outline: none;
+}
+.kw-info-tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  z-index: 40;
+  width: max-content;
+  max-width: 240px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(50, 73, 127, 0.96);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+  color: #fff;
+  font-family: "Avenir", "Avenir Next", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.kw-info:hover .kw-info-tip,
+.kw-info:focus-visible .kw-info-tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.kw-list-glyph {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: #7080a5;
+}
+/* The Edit page's top band, lighter than the page, as on Kira. */
+.kde-top {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ---------------------------------------------------------------- header extras */
+.kw-value-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.kw-sub-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  color: #98a4bf;
+}
+.kw-sub-line > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #98a4bf;
+}
+.kw-change {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-left: auto;
+  font-size: 12px;
+}
+.kw-change-caret {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  align-self: center;
+}
+.kw-change-caret.up {
+  border-bottom: 4px solid currentColor;
+}
+.kw-change-caret.down {
+  border-top: 4px solid currentColor;
+}
+.kw-change b {
+  font-weight: 800;
+}
+.kw-change-vs {
+  color: #98a4bf;
+  font-weight: 400;
+}
+.kw-menu {
+  position: relative;
+  display: inline-flex;
+}
+.kw-gear {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #32497f;
+  cursor: pointer;
+}
+.kw-gear:hover,
+.kw-gear[aria-expanded="true"] {
+  background: rgba(50, 73, 127, 0.1);
+}
+.kw-menu-list {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 210px;
+  padding: 6px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(50, 73, 127, 0.25);
+}
+.kw-menu-head {
+  padding: 6px 10px 8px;
+  color: #7080a5;
+  font-size: 12px;
+}
+.kw-menu-list button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.kw-menu-list button:hover {
+  background: #f1f3f7;
+}
+.kw-menu-list button.on {
+  background: #eaedf2;
+  font-weight: 800;
+}
+
+/* ---------------------------------------------------------------- the small Runway gauge */
+.kw-gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+.kw-gauge-title {
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.kw-gauge-title.none {
+  color: #c1c8d9;
+}
+.kw-gauge-dial {
+  position: relative;
+  width: 80%;
+  max-width: 220px;
+}
+.kw-gauge-dial svg {
+  display: block;
+  width: 100%;
+}
+.kw-gauge-fill {
+  width: 200px;
+  height: 200px;
+}
+.kw-gauge-date {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+}
+.kw-gauge-date.big {
+  font-size: 16px;
+}
+
+/* ---------------------------------------------------------------- analyses (Kira' measurements) */
+.kw-analysis {
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 350;
+  line-height: 23px;
+}
+.kw-analysis p {
+  margin: 0;
+}
+.kw-inflight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px !important;
+  font-weight: 400;
+  font-style: italic;
+  line-height: normal;
+}
+.kw-inflight svg {
+  flex: none;
+}
+.kw-sentence ol {
+  margin: 0;
+  padding-left: 40px;
+  list-style: decimal;
+}
+.kw-amount {
+  font-family: 'Avenir', 'Avenir Next', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.kw-amount.outbound {
+  color: #fb902f;
+}
+.kw-amount.inbound {
+  color: #00a69c;
+}
+.dollar-value,
+.percentage {
+  font-family: 'Avenir', 'Avenir Next', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* A name in the sentence, as Kira lays it out: the link lines its text up on the baseline, and
+   the icon (a 15px square) sits centred in the 23px line. */
+.kw-entity {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  height: 23px;
+  line-height: 23px;
+  margin-right: 2px;
+  color: #32497f;
+  text-decoration: none;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+.kw-entity-inner {
+  display: contents;
+}
+.kw-avatar-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 15px;
+  line-height: 23px;
+  align-self: center;
+  margin: 0;
+}
+.kw-entity-name,
+.kw-entity > span {
+  margin-left: 4px;
+  font-family: 'Avenir', 'Avenir Next', Helvetica, Arial, sans-serif !important;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 23px;
+  white-space: nowrap;
+}
+.kw-analysis.static .kw-entity {
+  pointer-events: none;
+}
+.kw-entity-glyph.is-inline {
+  align-self: center;
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  margin-right: 1px;
+  color: #32497f;
+}
+.kw-entity-glyph.is-inline path,
+.kw-entity-glyph.is-card path {
+  stroke-width: 1.5px;
+}
+/* A vendor's or customer's letter, as Kira' colour icon: a square that never squeezes, the
+   letter centred in capitals with Avenir font. */
+.kw-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  border-radius: 3px;
+  background: #7597e8;
+  color: #fff;
+  font-family: 'Avenir', 'Avenir Next', Helvetica, Arial, sans-serif !important;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 23px;
+  text-transform: uppercase;
+}
+.kw-avatar.is-inline {
+  align-self: center;
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  padding-left: 1px;
+  font-size: 11px;
+  line-height: 23px;
+}
+.kw-avatar.is-card {
+  align-self: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  font-size: 13px;
+  line-height: normal;
+}
+
+/* the card over a name */
+.kw-hovercard {
+  position: fixed;
+  z-index: 60;
+  width: 420px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: rgba(0, 0, 0, 0.5) 0 0 34px;
+  color: #32497f;
+  font-size: 12px;
+  overflow: hidden;
+}
+.kw-hc-head {
+  display: flex;
+  align-items: center;
+  padding: 18px 20px 12px;
+  border-radius: 8px 8px 0 0;
+  background: #f4f4f4;
+}
+.kw-hc-name {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #32497f;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.kw-hc-name:hover {
+  text-decoration: underline;
+}
+.kw-hc-name .kw-avatar,
+.kw-hc-name .kw-entity-glyph {
+  margin-right: 10px;
+}
+.kw-entity-glyph.is-card {
+  width: 15px;
+  min-width: 15px;
+  height: 15px;
+}
+.kw-hc-actions {
+  display: flex;
+  gap: 10px;
+}
+.kw-hc-details {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.275s;
+}
+.kw-hc-details:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.kw-hc-tabs {
+  display: flex;
+  background: #f4f4f4;
+  overflow-x: scroll;
+}
+.kw-hc-tab {
+  position: relative;
+  flex-shrink: 0;
+  min-width: 65px;
+  margin: 0 auto;
+  padding: 7px 10px 8px;
+  color: rgba(50, 73, 127, 0.4);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.kw-hc-tab:not(.active):hover {
+  color: rgba(50, 73, 127, 0.8);
+}
+.kw-hc-tab.active {
+  color: #32497f;
+}
+.kw-hc-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #00fcb8;
+}
+.kw-hc-overview {
+  position: relative;
+  height: 230px;
+  padding: 60px 15px 15px 12px;
+  box-sizing: border-box;
+}
+.kw-hc-summary {
+  position: absolute;
+  top: 14px;
+  left: 10px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 18px;
+}
+.kw-hc-period {
+  color: rgba(50, 73, 127, 0.8);
+}
+.kw-hc-figure {
+  text-align: right;
+}
+.kw-hc-value {
+  font-weight: 800;
+}
+.kw-hc-change {
+  color: #5b6d99;
+  font-size: 12px;
+}
+.kw-hc-parties {
+  padding: 15px 20px;
+}
+.kw-hc-party {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 5px;
+  padding: 7px 0;
+  font-size: 13px;
+}
+.kw-hc-party .kw-avatar {
+  margin-right: 15px;
+}
+.kw-hc-text {
+  min-width: 0;
+}
+.kw-hc-title {
+  overflow: hidden;
+  color: #32497f;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kw-hc-title.black {
+  color: #000;
+}
+.kw-hc-sub {
+  overflow: hidden;
+  color: #606060;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kw-hc-right {
+  text-align: right;
+}
+.kw-hc-amount {
+  display: inline-block;
+  color: #5cbca1;
+  font-size: 13px;
+  font-weight: 500;
+}
+.kw-hc-amount.right {
+  display: block;
+  width: 100px;
+  text-align: right;
+}
+.kw-hc-txns {
+  padding: 15px 0;
+}
+.kw-hc-txn {
+  display: grid;
+  grid-template-columns: 55px 1fr 100px;
+  align-items: center;
+  column-gap: 5px;
+  padding: 5px 15px;
+}
+.kw-hc-txn + .kw-hc-txn {
+  border-top: 1px solid #e6f6f1;
+}
+.kw-hc-txn.link {
+  cursor: pointer;
+}
+.kw-hc-date {
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.kw-hc-who {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding-left: 10px;
+}
+.kw-hc-who .kw-avatar {
+  margin-right: 10px;
+}
+
+/* ---------------------------------------------------------------- empty / zero states (Kira ZeroStateFrame) */
+.dch-zero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.dch-zero-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.dch-zero-shape {
+  fill: #eaedf2;
+  animation: dch-zero-breathe 2.4s ease-in-out infinite;
+}
+.dch-zero-area {
+  fill: url(#dch-zero-area);
+  animation: dch-zero-breathe 2.6s ease-in-out infinite;
+}
+.dch-zero-stroke {
+  animation: dch-zero-breathe 2.6s ease-in-out infinite;
+}
+.dch-zero.is-busy .dch-zero-shape,
+.dch-zero.is-busy .dch-zero-area,
+.dch-zero.is-busy .dch-zero-stroke {
+  animation-duration: 1.35s;
+}
+.dch-zero-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 4px;
+}
+.dch-zero-list-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: dch-zero-breathe 2.2s ease-in-out infinite;
+}
+.dch-zero-dot {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #eaedf2;
+}
+.dch-zero-bar-line {
+  height: 12px;
+  border-radius: 6px;
+  background: #eaedf2;
+}
+.dch-zero-bar-amt {
+  width: 52px;
+  height: 12px;
+  margin-left: auto;
+  border-radius: 6px;
+  background: #eaedf2;
+}
+.dch-zero-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  color: #9ba6bf;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-align: center;
+  pointer-events: none;
+}
+@keyframes dch-zero-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@media (max-width: 767px) {
+  .kw-grid .kd-row.two,
+  .kw-grid .kd-row.three {
+    grid-template-columns: 1fr;
+  }
+  .kw-grid .kd-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .kw-head-row {
+    gap: 8px;
+  }
+  .kw-value {
+    font-size: 18px;
+  }
+}
+
+/* Kira: nothing animates until the chart is on screen; the cash-flow net line (._2ae4dc9[data-animate]) then fades in
+   over 1.5s after .5s. */
+.dch:not(.seen) .dch-line-anim,
+.dch:not(.seen) .dch-dot-anim,
+.dch:not(.seen) .dch-bar {
+  animation-play-state: paused;
+}
+.dch .dch-flow-net {
+  opacity: 0;
+  animation: none;
+}
+.dch.seen .dch-flow-net {
+  animation: dch-net-in 1.5s 0.5s forwards;
+}
+@keyframes dch-net-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dch .dch-flow-net {
+    opacity: 1;
+  }
+}

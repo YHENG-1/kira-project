@@ -1,0 +1,153 @@
+/* Kira' "Did you know?" carousel (rv spec §1.1; measured 2026-11-21 at 1400×900). */
+/* Kira: the card starts 21px under the chart's month labels, and the dots sit 15px above the card's bottom edge. */
+.ic {
+  margin-top: 1px;
+  margin-bottom: -10px;
+}
+.ic-viewport {
+  overflow: hidden;
+}
+.ic-strip {
+  display: flex;
+  /* Kira' slide: ~0.7s, slow start, fast middle, long settle. */
+  transition: transform 700ms cubic-bezier(0.45, 0, 0.15, 1);
+  will-change: transform;
+}
+.ic-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+.ic-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  min-height: 97px;
+  padding: 16px;
+  border-radius: 8px;
+  background: rgb(232, 236, 255);
+  color: #32497f;
+}
+.ic-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #5e5be9;
+  background: #fff;
+}
+.ic-copy {
+  min-width: 0;
+}
+.ic-title {
+  margin-bottom: 2px;
+  background: linear-gradient(84deg, rgb(57, 156, 212) -4.07%, rgb(94, 91, 233) 95.1%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 17px;
+}
+.ic-text {
+  font-size: 14px;
+  font-weight: 350;
+  line-height: 23px;
+}
+.ic-num {
+  font-weight: 700;
+}
+.ic-num.good {
+  color: rgb(0, 166, 156);
+}
+.ic-num.bad {
+  color: rgb(251, 144, 47);
+}
+.ic-chip {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 2px;
+  color: #32497f;
+  vertical-align: top;
+  cursor: pointer;
+}
+.ic-chip.plain {
+  cursor: default;
+}
+.ic-chip b {
+  margin-left: 4px;
+  font-weight: 800;
+}
+.ic-chip:not(.plain):hover b {
+  text-decoration: underline;
+}
+.ic-cat {
+  flex: none;
+  margin-right: 1px;
+}
+.ic-party {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+/* The pager: 50×14 targets 24px apart; a 50×4 track at top 5; the active one fills teal over 10s. */
+.ic-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+.ic-dot {
+  position: relative;
+  width: 50px;
+  height: 14px;
+  margin: 0 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ic-dot::before,
+.ic-dot::after {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: 4px;
+  border-radius: 4px;
+  content: "";
+}
+.ic-dot::before {
+  width: 50px;
+  background: rgba(120, 162, 244, 0.3);
+}
+.ic-dot::after {
+  width: 0;
+  background: rgba(255, 255, 255, 0);
+}
+.ic-dot.on::after {
+  background: rgb(0, 166, 156);
+  animation: ic-fill 10s ease-in-out forwards;
+}
+@keyframes ic-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 50px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ic-strip {
+    transition: none;
+  }
+}

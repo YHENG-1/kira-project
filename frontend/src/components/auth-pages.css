@@ -1,0 +1,999 @@
+/* Kira public auth pages. Prefix ka-. */
+.ka-page {
+  --ink: #32497f;
+  --muted: #8492b2;
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  color: var(--ink);
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  background: #fff;
+}
+.ka-page *,
+.ka-page *::before,
+.ka-page *::after {
+  box-sizing: border-box;
+}
+.ka-page a {
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------- the logo and the top bar */
+.ka-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 33px;
+  color: #32497f;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 33px;
+  letter-spacing: -0.3px;
+  text-decoration: none;
+}
+.ka-logo.light {
+  color: #fff;
+}
+.ka-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 81px;
+  padding: 48px 48px 0;
+}
+.ka-top.panel {
+  height: 72px;
+  padding: 0 48px;
+}
+.ka-top-prompt {
+  font-size: 14px;
+  line-height: 19px;
+}
+.ka-top-prompt a {
+  font-weight: 800;
+  text-decoration: none;
+}
+.ka-top-prompt.light {
+  color: rgba(255, 255, 255, 0.5);
+}
+.ka-assist {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.ka-assist.dark {
+  width: 200px;
+  justify-content: center;
+  background: #36384b;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* ---------------------------------------------------------------- the glass card */
+.ka-stage {
+  display: grid;
+  min-height: calc(100vh - 81px - 116px);
+  place-items: center;
+  padding: 24px 16px;
+}
+.ka-biscuit-wrap {
+  position: relative;
+  width: 390px;
+  max-width: 100%;
+}
+.ka-biscuit-wrap.wide {
+  width: 456px;
+}
+/* Kira' glow: eight coloured circles, blurred 72px, behind the card. */
+.ka-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  filter: blur(72px);
+  pointer-events: none;
+  background:
+    radial-gradient(circle at calc(50% - 100px) calc(50% - 77.5px), rgba(120, 98, 255, 0.45) 128.5px, rgba(255, 255, 255, 0) 128.5px),
+    radial-gradient(circle at calc(50% - 7.5px) calc(50% + 9px), rgba(64, 221, 255, 0.85) 64px, rgba(255, 255, 255, 0) 64px),
+    radial-gradient(circle at calc(50% + 72px) calc(50% - 53px), rgba(120, 98, 255, 0.45) 128.5px, rgba(255, 255, 255, 0) 128.5px),
+    radial-gradient(circle at calc(50% + 164.5px) calc(50% + 33.5px), rgba(64, 221, 255, 0.85) 64px, rgba(255, 255, 255, 0) 64px),
+    radial-gradient(circle at calc(50% + 20px) calc(50% + 24.5px), rgba(78, 255, 170, 0.55) 128.5px, rgba(255, 255, 255, 0) 128.5px),
+    radial-gradient(circle at calc(50% + 112.5px) calc(50% + 111px), rgba(64, 221, 255, 0.85) 64px, rgba(255, 255, 255, 0) 64px),
+    radial-gradient(circle at calc(50% - 77px) calc(50% + 54.5px), rgba(78, 255, 170, 0.55) 128.5px, rgba(255, 255, 255, 0) 128.5px),
+    radial-gradient(circle at calc(50% + 15.5px) calc(50% + 141px), rgba(64, 221, 255, 0.85) 64px, rgba(255, 255, 255, 0) 64px);
+}
+.ka-biscuit-wrap.plain .ka-glow {
+  display: none;
+}
+.ka-biscuit {
+  position: relative;
+  z-index: 1;
+  padding: 16px;
+  border: 1px solid #fff;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 50px rgba(50, 73, 127, 0.25);
+}
+.ka-card {
+  padding: 24px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------------------------------------------------------------- the form */
+.ka-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ka-title {
+  margin: 0;
+  color: #32497f;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 22px;
+}
+.ka-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid #7597e8;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+}
+.ka-input.light {
+  border-color: #c1c8d9;
+  background: rgba(255, 255, 255, 0.5);
+}
+.ka-input::placeholder {
+  color: #8492b2;
+}
+.ka-input:focus {
+  border-color: #7597e8;
+  box-shadow: 0 0 0 3px rgba(117, 151, 232, 0.18);
+}
+.ka-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.ka-btn > .ka-ico {
+  position: absolute;
+  left: 17px;
+}
+.ka-ico {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+}
+.ka-ico.big {
+  width: 28px;
+  height: 28px;
+}
+.ka-btn.email {
+  background: rgba(50, 73, 127, 0.05);
+  color: #8492b2;
+}
+.ka-btn.email.ready {
+  background: #32497f;
+  color: #fff;
+}
+.ka-btn:disabled {
+  cursor: default;
+}
+.ka-btn.google,
+.ka-btn.primary {
+  background: #00ffbe;
+  color: #223358 !important;
+}
+.ka-btn.google:hover,
+.ka-btn.primary:hover:not(:disabled) {
+  background: #75ffdc;
+}
+.ka-btn.secondary {
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+}
+.ka-or {
+  align-self: center;
+  width: 48px;
+  color: #8492b2;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+.ka-page.panel .ka-or,
+.ka-page.split .ka-or {
+  color: #32497f;
+}
+.ka-terms {
+  margin: 0;
+  font-size: 10px;
+  line-height: 13px;
+  text-align: center;
+}
+.ka-terms a {
+  font-weight: 800;
+  text-decoration: none;
+}
+.ka-problem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(240, 85, 85, 0.08);
+  color: #b3263e;
+  font-size: 13px;
+  line-height: 18px;
+}
+.ka-problem span {
+  color: #32497f;
+}
+.ka-link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ka-small-note,
+.ka-note,
+.ka-copy {
+  margin: 0;
+  color: #5b6d99;
+  font-size: 13px;
+  line-height: 19px;
+}
+.ka-copy {
+  color: #32497f;
+  font-size: 14px;
+}
+.ka-check {
+  align-items: stretch;
+}
+.ka-check-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(117, 151, 232, 0.15);
+  color: #32497f;
+}
+.ka-outbox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(50, 73, 127, 0.05);
+  font-size: 13px;
+  line-height: 18px;
+}
+.ka-check-actions {
+  display: flex;
+  justify-content: space-between;
+}
+.ka-loading {
+  align-items: center;
+  padding: 16px 0;
+}
+
+/* ---------------------------------------------------------------- footer */
+.ka-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 32px 16px 32px;
+  color: #8492b2;
+  font-size: 12px;
+  line-height: 15px;
+}
+.ka-footer a {
+  margin: 0 4px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------- /start: the framed blue panel */
+.ka-page.panel {
+  display: flex;
+  flex-direction: column;
+  padding: 0 32px 32px;
+}
+.ka-page.panel .ka-top {
+  padding: 0 16px;
+}
+.ka-panel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-height: 600px;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #c3dbe6 0%, #b3cdec 55%, #9db8ee 100%);
+  overflow: hidden;
+}
+.ka-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 45%, rgba(230, 230, 220, 0.6), rgba(230, 230, 220, 0) 55%);
+  pointer-events: none;
+}
+.ka-panel-stage {
+  position: relative;
+  display: grid;
+  flex: 1;
+  width: 100%;
+  place-items: center;
+  padding: 24px 16px;
+}
+.ka-panel .ka-biscuit {
+  background: rgba(255, 255, 255, 0.3);
+}
+.ka-soc {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 340px;
+  margin: 0 auto 24px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.ka-soc a {
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------- /join/business: Kira' split page */
+.ka-page.split {
+  display: grid;
+  grid-template-columns: minmax(0, 597fr) minmax(0, 1003fr);
+}
+.ka-split-left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 48px 96px;
+  background: #f3f6fe;
+}
+.ka-split-stage {
+  display: grid;
+  flex: 1;
+  align-items: center;
+}
+.ka-split-left .ka-soc {
+  margin: 0;
+}
+.ka-split-right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 48px;
+  background: #2b2d42;
+}
+.ka-pitch {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 426px;
+  max-width: 100%;
+}
+.ka-pitch h2 {
+  margin: 0 -56px 40px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 52px;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+.ka-pitch h2 b {
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 800;
+}
+.ka-pitch-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 72px;
+  padding: 0 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 18px;
+}
+.ka-pitch-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------------------------------------------------------------- /welcome: the chat */
+.ka-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 600px;
+}
+.ka-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ka-msg.you {
+  align-items: flex-end;
+}
+.ka-msg.kira {
+  align-items: flex-start;
+  max-width: 100%;
+}
+.ka-bubble {
+  font-size: 14px;
+  line-height: 19px;
+}
+.ka-bubble.you {
+  padding: 12px 16px;
+  border-radius: 16px 16px 0 16px;
+  background: linear-gradient(84.38deg, rgba(44, 146, 190, 0.8) -4.07%, rgba(61, 58, 194, 0.54) 95.1%);
+  color: #fff;
+  font-weight: 800;
+  line-height: 21px;
+}
+.ka-bubble.kira {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 295px;
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: 0 16px 16px 16px;
+  background: #fff;
+}
+.ka-bubble.kira p {
+  margin: 0 0 19px;
+}
+.ka-bubble.kira p:last-of-type {
+  margin-bottom: 19px;
+}
+.ka-bubble.kira:has(.ka-profile) {
+  width: 100%;
+}
+.ka-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 8px;
+  line-height: 10px;
+}
+.ka-meta > span:not(.ka-avatar):not(.ka-kira-dot) {
+  display: flex;
+  flex-direction: column;
+}
+.ka-meta.you > span:first-child {
+  align-items: flex-end;
+}
+.ka-meta b {
+  font-weight: 800;
+}
+.ka-avatar {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 30px;
+  background: #5b6d99;
+}
+.ka-kira-dot {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  border-radius: 50%;
+  background: #00ffbe;
+}
+.ka-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ka-profile h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.ka-profile label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.ka-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ka-types {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ka-types legend {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.ka-types > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ka-chip {
+  padding: 5px 10px;
+  border: 1px solid #c1c8d9;
+  border-radius: 16px;
+  background: #fff;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ka-chip.on {
+  border-color: #32497f;
+  background: #32497f;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .ka-page.split {
+    grid-template-columns: 1fr;
+  }
+  .ka-split-right {
+    display: none;
+  }
+  .ka-split-left {
+    padding: 32px 16px;
+  }
+  .ka-top {
+    padding: 24px 16px 0;
+  }
+}
+
+/* An invitation (Kira' /welcome?t= chat): the terms checkbox, Google / Email buttons, and "my name is [] []". */
+.ka-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 12px;
+  line-height: 16px;
+  cursor: pointer;
+}
+.ka-agree input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #32497f;
+}
+.ka-agree a {
+  color: inherit;
+  text-decoration: underline;
+}
+.ka-chat-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ka-chat-buttons .ka-btn {
+  flex: 1 1 160px;
+}
+.ka-name-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.ka-name-form > label {
+  font-size: 12px;
+  line-height: 16px;
+}
+.ka-name-row {
+  display: flex;
+  gap: 8px;
+}
+.ka-name-row .ka-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ================================================================ An invitation: Kira' StartApp setup screen
+   (Start setup screen layout; shell 860x528). */
+.ka-inv-shell {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 860px;
+  max-width: calc(100% - 32px);
+  padding: 16px;
+  border: none;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.3);
+  background-blend-mode: luminosity;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: inset 0 0 0 1px #fff, 0 0 30px rgba(0, 0, 0, 0.1);
+}
+.ka-inv-card {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+.ka-inv-form {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 24px;
+  min-height: 496px;
+  padding: 24px;
+  color: #32497f;
+}
+.ka-inv-head {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 16px;
+  min-height: 56px;
+}
+.ka-inv-head > div:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 19px;
+}
+.ka-inv-head h1 {
+  margin: 0;
+  color: #32497f;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 33px;
+  overflow-wrap: break-word;
+}
+.ka-inv-tile {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 1px 0;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  background: #00ffbe;
+}
+.ka-inv-tile svg {
+  width: 36px;
+  height: 36px;
+}
+.ka-inv-row {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 16px;
+}
+.ka-inv-fields {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  height: 304px;
+  padding: 12px;
+  border-radius: 8px;
+  background: linear-gradient(84deg, rgba(57, 156, 212, 0.03) -4.07%, rgba(94, 91, 233, 0.03) 95.1%);
+}
+.ka-inv-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: 2px;
+  min-width: 0;
+}
+.ka-inv-field > span {
+  color: #32497f;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.ka-inv-field input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid #c1c8d9;
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.5);
+  color: #32497f;
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  transition: border 0.2s ease-in-out;
+  appearance: none;
+}
+.ka-inv-field input:hover {
+  background: #fff;
+}
+.ka-inv-field input:focus {
+  border: 1px solid #7597e8;
+  outline: 1px solid #7597e8;
+  background: #fff;
+}
+.ka-inv-field.email input,
+.ka-inv-field.email input:hover,
+.ka-inv-field.email input:focus {
+  padding-right: 36px;
+  border: 1px solid #c1c8d9;
+  outline: none;
+  background: #f5f6f9;
+  color: #98a4bf;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.ka-inv-field.email i {
+  position: absolute;
+  right: 8px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00ffbe;
+  pointer-events: none;
+}
+.ka-inv-field.email i svg {
+  width: 12px;
+  height: 12px;
+}
+.ka-inv-preview {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 430px;
+  height: 304px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #d6e9fc 0%, #c8e1fc 100%);
+  color: #32497f;
+}
+.ka-inv-person {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 336px;
+  padding: 24px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.6);
+  background-image: radial-gradient(52.43% 57.5% at 50% 100%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(139deg, rgba(255, 255, 255, 0) 8.06%, rgba(255, 255, 255, 0.1) 70.11%);
+  font-size: 14px;
+}
+.ka-inv-person::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(149deg, rgba(255, 255, 255, 0.7) 4.33%, rgba(255, 255, 255, 0) 34.44% 46.96%, rgba(255, 255, 255, 0.4) 78.54%);
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+}
+.ka-inv-avatar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.ka-inv-person b {
+  margin: -12px 0 -12px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 25px;
+}
+.ka-inv-mail {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 20px;
+}
+.ka-inv-mail svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+.ka-inv-mail span {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ka-inv-foot {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 16px;
+  margin-top: auto;
+}
+.ka-inv-terms {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #32497f;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ka-inv-terms a {
+  color: inherit;
+  font-weight: 800;
+  text-decoration: none;
+}
+.ka-inv-terms a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ka-inv-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  margin: -6px;
+  border-radius: 50%;
+  background: transparent;
+}
+.ka-inv-check:hover {
+  background: #f5f6f9;
+}
+.ka-inv-check input {
+  display: inline-block;
+  margin: 0;
+  padding: 9px;
+  border: 1.5px solid #c1c8d9;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  appearance: none;
+}
+.ka-inv-check:hover input {
+  border-color: #7597e8;
+}
+.ka-inv-check input:checked {
+  border-color: #7597e8;
+  background-color: rgba(255, 255, 255, 0.7);
+}
+.ka-inv-check svg {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  pointer-events: none;
+}
+.ka-inv-check input:checked + svg {
+  opacity: 1;
+}
+.ka-inv-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.ka-inv-confirm {
+  width: 200px;
+  height: 40px;
+}
+/* Kira StartApp frame: 32px all round, a 40px header, the blue panel 16px below it. */
+.ka-page.panel {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 32px;
+}
+.ka-page.panel .ka-top {
+  height: 40px;
+  margin-bottom: 16px;
+}
+.ka-inv-terms > span:last-child {
+  max-width: 352px;
+  line-height: normal;
+}
+.ka-inv-confirm {
+  padding: 0 24px;
+}
+/* Kira centres this card in the window (its modal layer), Kira in the panel: 16px lower lands it on the same pixel. */
+.ka-inv-shell {
+  margin-top: 16px;
+}
+.ka-inv-confirm:disabled {
+  background: rgba(0, 255, 190, 0.4);
+  color: #7080a5;
+  opacity: 1;
+}
+.ka-btn.primary.ka-inv-confirm:disabled {
+  background: rgba(0, 255, 190, 0.4);
+  color: #7080a5;
+}

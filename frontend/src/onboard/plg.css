@@ -1,0 +1,1195 @@
+/* Sign-up (Kira' PLG app). Values from Kira' public stylesheets (PlgSignupApp, PlgCtaButton, Biscuit, Header,
+   Options, Input, Form, checkpointHelpers, MarcomImage, NeedHelp), read 2026-11-15. Prefix kp-. */
+
+/* ---------------------------------------------------------------- the page: a left column and a dark right pane */
+.kp-page {
+  display: flex;
+  min-height: 100vh;
+  background: #f3f6fe;
+}
+.kp-left {
+  display: inline-flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  height: 100vh;
+  padding: 48px 96px;
+  overflow: hidden auto;
+  scrollbar-gutter: stable;
+  color: #32497f;
+}
+.kp-logo-row {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 390px;
+}
+.kp-logo-row .ka-logo {
+  height: 33px;
+}
+.kp-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.kp-stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  width: 390px;
+}
+/* Kira' step motion (animations chunk): in from 30px x size (sm 1, md 2 for the first step) on a spring
+   (stiffness 225+25n, damping 22+n), backwards when going Back. backwards, not both: a filled transform would trap
+   the dialogs (position: fixed) inside the step. */
+.kp-step {
+  --kp-shift: 30px;
+  animation: kp-in 0.42s cubic-bezier(0.3, 1.35, 0.55, 1) backwards;
+}
+.kp-step.md {
+  --kp-shift: 60px;
+  animation-duration: 0.6s;
+}
+.kp-step.back {
+  animation-name: kp-in-back;
+}
+@keyframes kp-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--kp-shift));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes kp-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--kp-shift) * -1));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.kp-soc {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  width: 390px;
+  min-height: 50px;
+  padding: 0 20px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.kp-soc svg {
+  flex-shrink: 0;
+  width: 32px;
+}
+.kp-soc a {
+  font-weight: 800;
+  text-decoration: none;
+}
+.kp-right {
+  position: relative;
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  max-height: 100vh;
+  overflow: hidden;
+  background: #2b2d42;
+}
+.kp-signout {
+  position: fixed;
+  top: 48px;
+  right: 48px;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  cursor: pointer;
+}
+.kp-signout:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+.kp-help.ka-assist.dark {
+  position: fixed;
+  right: 48px;
+  bottom: 48px;
+  height: 50px;
+  border-radius: 32px;
+}
+.kp-help.ka-assist.dark:hover {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* ---------------------------------------------------------------- the card (Biscuit) and its header */
+.kp-biscuit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  width: 390px;
+  max-width: 100%;
+  padding: 16px;
+  border: 1px solid #fff;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 50px rgba(50, 73, 127, 0.25);
+}
+.kp-card {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 16px;
+  padding: 24px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.kp-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  color: #32497f;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 24px;
+}
+.kp-title-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.kp-back {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 16px 0 10px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  cursor: pointer;
+}
+.kp-back:hover:not(:disabled) {
+  background: rgba(50, 73, 127, 0.1);
+}
+.kp-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 19px;
+}
+.kp-hint {
+  margin: -8px 0 0;
+  color: #8492b2;
+  font-size: 12px;
+  line-height: 16px;
+}
+.kp-learn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.kp-problem {
+  margin: 0;
+  color: #dc812d;
+  font-size: 14px;
+  line-height: 19px;
+}
+.kp-import-error {
+  color: #fb902f;
+  font-size: 14px;
+}
+.kp-stack,
+.kp-q {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kp-chosen {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.kp-chosen .kp-back {
+  margin-bottom: -8px;
+}
+
+/* ---------------------------------------------------------------- forms (Form, Input) */
+.kp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.kp-row {
+  display: flex;
+  gap: 8px;
+}
+.kp-row > .kp-field {
+  flex: 1;
+}
+.kp-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.kp-field.full {
+  width: 100%;
+}
+.kp-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #32497f;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.kp-label i {
+  color: #8492b2;
+  font-style: normal;
+}
+.kp-field[data-invalid] .kp-label {
+  color: #dc812d;
+}
+.kp-input {
+  display: block;
+  width: 100%;
+  height: 40px;
+  padding: 8px;
+  border: 1px solid #c1c8d9;
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.5);
+  color: #32497f;
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  transition: border 0.2s ease-in-out;
+}
+.kp-input::placeholder {
+  color: #98a4bf;
+}
+.kp-input:hover {
+  border-color: #98a4bf;
+  background: #fff;
+}
+.kp-input:focus {
+  border-color: #7597e8;
+  outline: 1px solid #7597e8;
+  background: #fff;
+}
+.kp-input[data-invalid] {
+  border-color: #dc812d;
+}
+.kp-legal {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.kp-legal input {
+  margin: 1px 0 0;
+  accent-color: #32497f;
+}
+.kp-legal a {
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* Select / multi-select (Kira' Select: trigger, 18px chevron, menu rows) */
+.kp-select {
+  position: relative;
+  width: 100%;
+}
+.kp-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+}
+.kp-trigger > span {
+  flex: 1;
+  height: 19px;
+  margin-right: 24px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kp-trigger[data-placeholder] {
+  color: #98a4bf;
+}
+.kp-trigger[data-state="open"] {
+  background: #fff;
+  outline: 1px auto #7597e8;
+}
+.kp-trigger svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease-in-out;
+}
+.kp-trigger svg.up {
+  transform: rotate(-180deg);
+}
+.kp-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 20;
+  width: 100%;
+  max-height: 260px;
+  margin: 0;
+  padding: 4px 0;
+  overflow: auto;
+  list-style: none;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(50, 73, 127, 0.18);
+}
+.kp-menu li.pinned-end {
+  border-bottom: 1px solid rgba(50, 73, 127, 0.1);
+}
+.kp-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 0;
+  background: none;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 19px;
+  text-align: left;
+  cursor: pointer;
+}
+.kp-menu button:hover {
+  background: rgba(50, 73, 127, 0.05);
+}
+.kp-menu button > svg {
+  margin-left: auto;
+}
+.kp-check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #c1c8d9;
+  border-radius: 4px;
+  background: #fff;
+}
+.kp-check.on {
+  border-color: #32497f;
+  background: #32497f;
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------- How would you like to get started? */
+.kp-software {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kp-soft-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cae0ff;
+  border-radius: 8px;
+  background: #fff;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  cursor: pointer;
+  transition: box-shadow 0.175s ease-in;
+}
+.kp-soft-btn[data-full-width] {
+  justify-content: center;
+}
+.kp-soft-btn:hover {
+  border-color: #5fa1ff;
+  background: linear-gradient(rgba(255, 255, 255, 0.52) 0 100%), #cae0ff;
+}
+.kp-or {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+.kp-soft {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-weight: 900;
+}
+.kp-soft.sm {
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  font-size: 12px;
+}
+.kp-soft.md {
+  width: 48px;
+  height: 48px;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 22px;
+}
+.kp-soft.kira {
+  background: #00ffbe;
+}
+.kp-soft.bukku {
+  background: #1bb4d9;
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------- Choose your accounting categories (Options) */
+.kp-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.kp-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #cae0ff;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: background-color 0.12s ease-in, border-color 0.12s ease-in;
+}
+.kp-option:hover:not(.selected) {
+  border-color: #5fa1ff;
+  background-color: #e3f1fe;
+}
+.kp-option.selected {
+  border-color: #5fa1ff;
+  background-color: #fff;
+}
+.kp-option:focus-within {
+  outline: 2px solid #7597e8;
+  outline-offset: -2px;
+}
+.kp-option-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kp-option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.kp-option-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  border-radius: 4px;
+  background-color: rgba(50, 73, 127, 0.05);
+}
+.kp-option.selected .kp-option-icon {
+  background-color: #5fa1ff;
+}
+.kp-option-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-size: 14px;
+  line-height: 19px;
+}
+.kp-option-text .option-description {
+  font-size: 12px;
+  line-height: 16px;
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- banks & cards / other systems (checkpointHelpers) */
+.kp-conn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 557px;
+  overflow: auto;
+}
+.kp-conn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #cae0ff;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: border-color 0.275s;
+}
+.kp-conn:not([data-connected]):hover,
+.kp-conn:not([data-connected]):focus-within {
+  border-color: #5fa1ff;
+}
+.kp-conn-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.kp-conn-text {
+  display: flex;
+  flex-direction: column;
+  color: #32497f;
+  font-size: 14px;
+}
+.kp-conn-text small {
+  color: #8492b2;
+  font-size: 12px;
+}
+.kp-conn-text small.bad {
+  color: #dc812d;
+}
+.kp-conn-btn {
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kp-conn:hover .kp-conn-btn:not(:disabled),
+.kp-conn:focus-within .kp-conn-btn:not(:disabled) {
+  background: #00ffbe;
+  color: #223358;
+}
+.kp-conn-btn:hover:not(:disabled) {
+  background: #75ffdc !important;
+}
+.kp-conn-done {
+  display: inline-flex;
+  color: #00c896;
+}
+.kp-skeleton {
+  height: 58px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(50, 73, 127, 0.06), rgba(50, 73, 127, 0.12), rgba(50, 73, 127, 0.06));
+  background-size: 200% 100%;
+  animation: kp-shine 1.2s linear infinite;
+}
+@keyframes kp-shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------------------------------------------------------------- the categories preview */
+.kp-modal-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(34, 51, 88, 0.4);
+}
+.kp-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 640px;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+  color: #32497f;
+  box-shadow: 0 8px 50px rgba(50, 73, 127, 0.25);
+}
+.kp-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kp-modal-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+.kp-icon-btn {
+  display: inline-flex;
+  padding: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  cursor: pointer;
+}
+.kp-preview-list {
+  flex: 1;
+  min-height: 120px;
+  overflow: auto;
+  border: 1px solid rgba(50, 73, 127, 0.1);
+  border-radius: 8px;
+}
+.kp-preview-row {
+  display: grid;
+  grid-template-columns: 32px 90px 1fr 160px;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(50, 73, 127, 0.06);
+  font-size: 13px;
+  cursor: pointer;
+}
+.kp-preview-row.head {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: default;
+}
+.kp-preview-row.child span:nth-child(3) {
+  padding-left: 16px;
+}
+.kp-preview-row input {
+  accent-color: #32497f;
+}
+.kp-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.kp-modal-foot .ka-btn {
+  width: auto;
+  min-width: 120px;
+}
+
+/* ---------------------------------------------------------------- the right pane pictures (Kira's own) */
+.kp-art {
+  display: grid;
+  place-items: center;
+  width: 90%;
+  max-width: 600px;
+  animation: kp-fade 0.275s ease-in both;
+}
+@keyframes kp-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.kp-art-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(440px, 100%);
+  padding: 24px;
+  border-radius: 20px;
+  background: #363850;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+.kp-art-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  color: #00ffbe;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+.kp-art-mark {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(0, 255, 190, 0.12);
+}
+.kp-art-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #4c4e63;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  animation: kp-in 0.4s ease-out both;
+}
+.kp-art-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #00ffbe;
+  box-shadow: 0 0 10px rgba(0, 255, 190, 0.6);
+}
+.kp-art-name {
+  font-weight: 800;
+}
+.kp-art-meta {
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+/* Complete your company profile: the card fills in as you type (Kira shows a live profile card) */
+.kp-pc {
+  width: min(467px, 100%);
+  overflow: hidden;
+  border-radius: 20px;
+  background: #242738;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+.kp-pc-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 28px 24px;
+  background: linear-gradient(#242738 50%, #32344a 50%);
+}
+.kp-pc-top b {
+  display: block;
+  color: #00ffbe;
+  font-size: 20px;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 320px;
+}
+.kp-pc-top div > span {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+}
+.kp-pc-logo {
+  display: inline-grid;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border-radius: 14px;
+  background: #00ffbe;
+  color: #223358;
+  font-size: 28px;
+  font-weight: 900;
+}
+.kp-pc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 28px 28px;
+  background: #32344a;
+}
+.kp-pc-line {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kp-pc-line small {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.kp-pc-line span {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  font-weight: 600;
+}
+.kp-pc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kp-pc-tags i {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #4c4e63;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  font-style: normal;
+}
+
+/* ---------------------------------------------------------------- Good news! Your dashboard is ready! */
+.kp-done {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #06000e;
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+}
+.kp-done::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  mix-blend-mode: screen;
+  width: 100%;
+  height: min(30%, 250px);
+  background: radial-gradient(ellipse at 50% 100%, rgba(0, 255, 190, 0.55), rgba(0, 195, 255, 0.25) 45%, rgba(255, 105, 240, 0) 75%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(100%);
+  -webkit-mask-image: linear-gradient(#fff0 0%, #0006 40%, #000c 70%, #000 100%);
+  mask-image: linear-gradient(#fff0 0%, #0006 40%, #000c 70%, #000 100%);
+}
+.kp-done[data-show-bottom-glow]::before {
+  animation: kp-glow-up 1s ease-out forwards;
+}
+@keyframes kp-glow-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.kp-done-logo {
+  display: grid;
+  width: 50%;
+  max-width: 400px;
+  padding-bottom: 10vh;
+  place-items: center;
+  animation: kp-pulse 2s ease-in-out infinite;
+}
+.kp-done-logo svg {
+  width: 100%;
+  height: auto;
+}
+@keyframes kp-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(0, 255, 190, 0.4));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 15px rgba(0, 255, 190, 0.5));
+    transform: scale(1.03);
+  }
+}
+.kp-done-dialog {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  width: 100vw;
+  pointer-events: none;
+}
+.kp-done-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  animation: kp-rise 0.775s ease-in-out forwards;
+}
+.kp-done-inner a,
+.kp-done-inner button {
+  pointer-events: initial;
+}
+@keyframes kp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-22vh);
+  }
+}
+.kp-done-text {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+}
+.kp-launch {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 32px;
+  background: transparent;
+  color: #223358;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kp-launch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #00ffbe;
+  opacity: 0.9;
+  filter: blur(1px);
+  animation: kp-launch-glow 2s ease-in-out infinite;
+}
+.kp-launch:hover::before {
+  animation: none;
+  box-shadow: 0 0 6px 3px rgba(0, 255, 190, 0.5), 0 0 12px 6px rgba(0, 255, 190, 0.4), 0 0 24px 12px rgba(0, 255, 190, 0.3);
+}
+@keyframes kp-launch-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 4px 2px rgba(0, 255, 190, 0.4), 0 0 8px 4px rgba(0, 255, 190, 0.3), 0 0 16px 8px rgba(0, 255, 190, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 6px 3px rgba(0, 255, 190, 0.5), 0 0 12px 6px rgba(0, 255, 190, 0.4), 0 0 24px 12px rgba(0, 255, 190, 0.3);
+  }
+}
+.kp-view-org {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  margin-bottom: -64px;
+  padding: 0 24px;
+  border-radius: 32px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.kp-view-org:hover {
+  background: #333;
+}
+
+/* ---------------------------------------------------------------- narrow screens (Kira: the right pane goes at 1024px) */
+@media (max-width: 1024px) {
+  .kp-right,
+  .kp-help {
+    display: none !important;
+  }
+  .kp-left {
+    flex-grow: 1;
+    align-items: center;
+    padding: 48px;
+  }
+  .kp-logo-row,
+  .kp-soc {
+    align-self: center;
+  }
+  .kp-signout {
+    color: #32497f;
+  }
+}
+@media (max-width: 500px) {
+  .kp-signout {
+    display: none;
+  }
+  .kp-left {
+    padding: 24px 16px;
+  }
+  .kp-logo-row,
+  .kp-stage,
+  .kp-soc {
+    width: 100%;
+  }
+}
+
+
+/* ---------------------------------------------------------------- Kira' "Product" background (banks, other systems):
+   the picture pane goes and the page shows the app's own gradient */
+.kp-product-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  background-color: #a5cbe7;
+  background-image: radial-gradient(at 38% 45%, #dee3df 0%, rgba(220, 226, 223, 0) 90%), linear-gradient(135deg, #a5cbe7, #9db9f0);
+}
+.kp-page.product .kp-product-bg {
+  opacity: 1;
+}
+/* positioned without a z-index, so they paint over the background by order and dialogs inside stay on top */
+.kp-left,
+.kp-right {
+  position: relative;
+}
+.kp-left {
+  transition: background-color 0.25s;
+  background: #f3f6fe;
+}
+.kp-page.product .kp-left {
+  background: transparent;
+}
+.kp-right {
+  transition: opacity 0.25s;
+}
+.kp-page.product .kp-right {
+  opacity: 0;
+  pointer-events: none;
+}
+.kp-page.product .kp-help {
+  display: none;
+}
+.kp-page.product .kp-signout {
+  color: #32497f;
+}
+.kp-right-art {
+  display: grid;
+  width: 100%;
+  place-items: center;
+  animation: kp-fade 0.275s ease-in both;
+}
+
+/* the profile card's text: a bar until filled, then each value fades in from a 2px blur */
+.kp-live {
+  display: inline-block;
+  animation: kp-blur-in 0.2s ease-out both;
+}
+@keyframes kp-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+.kp-bar {
+  display: inline-block;
+  max-width: 100%;
+  height: 14px;
+  border-radius: 4px;
+  vertical-align: middle;
+  background: linear-gradient(90deg, #4c4e63, #5a5c72, #4c4e63);
+  background-size: 200% 100%;
+  animation: kp-shine 1.4s linear infinite;
+}
+.kp-pc-logo .kp-bar {
+  height: 28px;
+  background: rgba(34, 51, 88, 0.25);
+}
+
+/* ---------------------------------------------------------------- the finish screen's particles */
+.kp-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.kp-particles canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.kp-particles-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.kp-particles-tint::before,
+.kp-particles-tint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+.kp-particles-tint::before {
+  background: linear-gradient(90deg, #00ffe6, #00ffe6, #00c3ff, #ff69f0, #ff69f0);
+}
+.kp-particles-tint::after {
+  opacity: 0;
+  background: #00ffbe;
+}
+.kp-particles-tint.green::before {
+  opacity: 0;
+}
+.kp-particles-tint.green::after {
+  opacity: 1;
+}
+
+/* The file picked with Manual Upload, named on its option. */
+.kp-option-file {
+  font-weight: 800;
+  word-break: break-all;
+}
+
+/* A file dragged over Manual Upload or Upload CSV. */
+.kp-option.kp-drop-over {
+  border: 1px dashed #5fa1ff;
+  background: #eaf3ff;
+  box-shadow: 0 0 0 3px rgba(95, 161, 255, 0.25);
+}
+.ka-btn.kp-drop-over {
+  outline: 2px dashed #fff;
+  outline-offset: -6px;
+  box-shadow: 0 0 0 3px rgba(95, 161, 255, 0.45);
+}
+.kp-drop-hint {
+  margin: -4px 0 0;
+  text-align: center;
+}

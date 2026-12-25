@@ -1,0 +1,531 @@
+/* Kira' Checklist → Locked Periods (cpr spec, 2026-11-21 at 1400×900). Ink #32497f. */
+.lpr-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  overflow-y: auto;
+}
+.lpr-section {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+}
+.lpr-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 800;
+}
+.lpr-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  color: #dc812d;
+  background: #fbe9d9;
+  font-size: 12px;
+  font-weight: 800;
+}
+.lpr-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 16px;
+  border: 0;
+  border-top: 1px solid #eaedf2;
+  color: #32497f;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lpr-row:hover,
+.lpr-row.active {
+  background: rgba(50, 73, 127, 0.05);
+}
+.lpr-row-date {
+  flex: none;
+  width: 44px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.lpr-row-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.lpr-row-name b {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lpr-row-name small {
+  overflow: hidden;
+  color: #7080a5;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lpr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 32px;
+  color: #32497f;
+  background: rgba(50, 73, 127, 0.05);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.lpr-row-amt {
+  width: 90px;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: right;
+}
+.lpr-row-lock,
+.lpr-row-go {
+  flex: none;
+  color: #7080a5;
+}
+.lpr-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #7597e8;
+  font-weight: 500;
+}
+.lpr-logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  color: #fff;
+  background: #2490ce;
+  font-size: 15px;
+  font-weight: 800;
+}
+.lpr-logo.big {
+  width: 58px;
+  height: 58px;
+  border: 2px solid #fff;
+  font-size: 26px;
+}
+.lpr-empty {
+  padding: 16px;
+  border-top: 1px solid #eaedf2;
+  color: #8492b2;
+  font-size: 14px;
+  text-align: center;
+}
+.lpr-empty.big {
+  padding: 60px 16px;
+  border: 0;
+}
+
+/* the detail panel (360 wide) */
+.lpr-right {
+  overflow-y: auto;
+  background: #eef1f6;
+}
+.lpr-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 120px;
+  box-sizing: border-box;
+  padding: 20px 20px 52px;
+  margin-bottom: -36px;
+  color: #fff;
+  background: #ee7672;
+}
+.lpr-detail-head.txn {
+  background: #2490ce;
+}
+.lpr-detail-head .lpr-avatar {
+  border: 2px solid #fff;
+  border-radius: 4px;
+  background: #ee7672;
+}
+.lpr-detail-head span {
+  display: flex;
+  flex-direction: column;
+}
+.lpr-detail-head b {
+  font-size: 18px;
+  font-weight: 800;
+}
+.lpr-detail-head small {
+  font-size: 14px;
+}
+.lpr-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 16px 16px;
+  padding: 16px;
+  border-radius: 16px;
+  color: #32497f;
+  background: #fff;
+}
+.lpr-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+/* "Edit proposal from (K Kira T.)" 14/800; the author pill #F5F6F9, radius 32, padding 4 8 4 4, 18px avatar. */
+.lpr-from {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 19px;
+}
+.lpr-from b {
+  font-weight: 800;
+}
+.lpr-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 4px 4px;
+  border-radius: 32px;
+  background: #f5f6f9;
+  font-weight: 800;
+}
+.lpr-when {
+  margin-top: 0;
+  font-size: 12px;
+  line-height: 16px;
+}
+.lpr-assigned {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  color: #8492b2;
+  font-size: 12px;
+  line-height: 16px;
+}
+/* "Preview Changes": a 32px white round button with the eye. */
+.lpr-eye {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #32497f;
+  background: #fff;
+  cursor: pointer;
+}
+.lpr-eye:hover {
+  background: rgba(50, 73, 127, 0.05);
+}
+.lpr-reason {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(50, 73, 127, 0.05);
+  font-size: 13px;
+}
+.lpr-compare {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.lpr-compare > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+.lpr-compare small {
+  font-size: 12px;
+  font-weight: 800;
+}
+.lpr-box {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border: 1px solid #eaedf2;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.lpr-box i {
+  color: #7080a5;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 800;
+}
+/* Edit proposal (Kira, measured 2026-11-21): the transaction's description (12px), then one card per field —
+   bg rgba(50,73,127,.03), 0.67px border, radius 6, padding 8 12, 8px apart: "PROPOSED MEMO" 10/800 #7080A5, the new
+   value 12px, the original 12px #7080A5 struck through; a 24px vertical-dots button top-right, shown on hover. */
+.lpr-diffs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.lpr-diffs h4 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.lpr-diff {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border: 0.67px solid rgba(50, 73, 127, 0.1);
+  border-radius: 6px;
+  background: rgba(50, 73, 127, 0.03);
+  font-size: 12px;
+  line-height: 16px;
+}
+.lpr-diff.off .lpr-diff-new {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.lpr-diff-label {
+  padding-right: 28px;
+  color: #7080a5;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+.lpr-diff-old s {
+  color: #7080a5;
+}
+.lpr-diff-note {
+  margin-top: 4px;
+  color: #7080a5;
+  font-style: italic;
+}
+.lpr-diff-act {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+.lpr-diff:hover .lpr-diff-act,
+.lpr-diff-act.open,
+.lpr-diff-act:focus-within {
+  opacity: 1;
+}
+.lpr-diff-act > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #32497f;
+  background: rgba(255, 255, 255, 0);
+  cursor: pointer;
+}
+.lpr-diff-act > button:hover {
+  background: #fff;
+}
+/* The field menu: 152 wide, white, radius 8, shadow 0 0 12px rgba(50,73,127,.2); items 32px, 12/500. */
+.lpr-menu {
+  position: absolute;
+  z-index: 30;
+  top: 28px;
+  right: -4px;
+  display: flex;
+  flex-direction: column;
+  width: 152px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.2);
+}
+.lpr-menu button {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  color: #32497f;
+  background: none;
+  font: 500 12px Avenir, Helvetica, Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.lpr-menu button:hover {
+  background: rgba(50, 73, 127, 0.05);
+}
+.lpr-field-note {
+  padding: 10px 12px;
+  border: 1px solid #c1c8d9;
+  border-radius: 8px;
+  color: #7080a5;
+  font-size: 13px;
+}
+.lpr-reject input[type="text"],
+.lpr-reject input[type="number"],
+.lpr-reject input[type="date"] {
+  height: 39px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid #c1c8d9;
+  border-radius: 8px;
+  color: #32497f;
+  font: 400 14px Avenir, Helvetica, Arial, sans-serif;
+}
+.lpr-reject em {
+  color: #7080a5;
+  font-style: normal;
+}
+.lpr-muted,
+.lpr-preview {
+  margin: 0;
+  color: #7080a5;
+  font-size: 13px;
+}
+.lpr-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+.lpr-btn {
+  flex: 1;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  font: 800 14px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.lpr-btn.grey {
+  background: rgba(50, 73, 127, 0.05);
+}
+.lpr-btn.teal {
+  color: #223358;
+  background: #00ffbe;
+}
+.lpr-btn.orange {
+  color: #fff;
+  background: #fb902f;
+}
+.lpr-btn.danger {
+  color: #fff;
+  background: #ee5a5a;
+}
+.lpr-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.lpr-link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  color: #2490ce;
+  background: none;
+  font: 800 12px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+
+/* Reject Changes (480 wide, radius 16) */
+.lpr-reject {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 480px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+  border-radius: 16px;
+  color: #32497f;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(50, 73, 127, 0.25);
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+}
+.lpr-reject-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+}
+.lpr-reject p {
+  margin: 0;
+  font-size: 14px;
+}
+.lpr-reject label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.lpr-reject textarea {
+  min-height: 70px;
+  padding: 8px 10px;
+  border: 1px solid #c1c8d9;
+  border-radius: 8px;
+  color: #32497f;
+  font: 400 14px Avenir, Helvetica, Arial, sans-serif;
+  resize: vertical;
+}
+.lpr-reject-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 12px -24px -8px;
+  padding: 16px 16px 0;
+  border-top: 1px solid #eaedf2;
+}
+.lpr-reject-foot .lpr-btn {
+  flex: none;
+  height: 40px;
+  padding: 0 24px;
+}
+
+/* Kira: the field menu opens instantly (no animation); the dots button's hover background eases over 0.275s. */
+.lpr-diff-act > button {
+  transition: background 0.275s;
+}
+/* The business's logo on lock-date proposals (Kira: a red square with its initial). */
+.lpr-logo.biz {
+  background: #ee7672;
+}
+.lpr-pick-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  color: #fff;
+  background: #7597e8;
+  font-size: 11px;
+  font-weight: 500;
+}

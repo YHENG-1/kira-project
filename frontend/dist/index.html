@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Kira</title>
+    <script>
+      // If opened directly from File Explorer (file://) or VS Code Live Server, redirect to the running Kira server on port 8000
+      if (
+        window.location.protocol === "file:" ||
+        (window.location.port && window.location.port !== "8000" && window.location.port !== "5173")
+      ) {
+        window.location.replace("http://127.0.0.1:8000/");
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" href="/fonts/b290e775-e0f9-4980-914b-a4c32a5e3e36-Bh7sE038.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/17b90ef5-b63f-457b-a981-503bb7afe3c0-Pns9tNQ9.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/d513e15e-8f35-4129-ad05-481815e52625-DfVdq_5o.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,700;6..12,800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-5612peJ_.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-B8WKoCzg.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DyK5Z33q.css">
+  </head>
+  <body class="antialiased selection:bg-[#00A69C] selection:text-white">
+    <div id="root"></div>
+  </body>
+</html>

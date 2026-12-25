@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+
+# Node (keep frontend/dist/ committed so Render deploys fast without running npm build)
+frontend/node_modules/
+
+# Local auth/session DB (contains local user emails, sessions, outbox; Render bootstraps a clean one)
+backend/kira_platform.db
+backend/kira_platform.db-*
+
+# Local runtime uploads / scratch / Windows PowerShell cache
+Microsoft/
+backend/uploads/mc/*
+!backend/uploads/mc/.gitkeep
+*.log
+.DS_Store
+Thumbs.db

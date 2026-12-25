@@ -1,0 +1,600 @@
+/* Kira' comments panel, measured on a transaction's Comments tab (demo client, 2026-11-20; a made-up thread was fed
+   into the page so nothing was posted): 16px in from the card; "Collaborate with Comments" 18px with a 48px icon;
+   comments as chat bubbles (14px/500, padding 9px 15px, radius 16 with the corner nearest the avatar square; theirs grey
+   rgba(50,73,127,.05) beside a 32px avatar with "Kira T." 12/800 and "2 hours ago" 11px under it; yours blue #7597e8
+   with white text on the right); a centred "Resolve Thread" pill (24px, 12/800); a 42px reply box inset 15px (white,
+   radius 8, teal outline; 14px/22px text, 32px round paperclip, 28px send); "Assign to" 12px with a 20px checkbox and a
+   #eaedf2 radius-4 pill (12/800). */
+.th-panel {
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+  color: #32497f;
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+}
+.th-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 165px;
+  box-sizing: border-box;
+  padding-top: 30px;
+  color: #8492b2;
+  font-size: 18px;
+  text-align: center;
+}
+.th-empty > svg {
+  margin-bottom: 12px;
+  color: #98a4bf;
+}
+.th-empty p {
+  margin: 0;
+  color: #32497f;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 22px;
+}
+.th-empty p b {
+  font-weight: 700;
+}
+.th-empty small {
+  color: rgb(132, 146, 178);
+  font-size: 12px;
+  line-height: 14.67px;
+}
+.th-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* the conversation */
+.th-threads {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.th-thread.resolved {
+  opacity: 0.6;
+}
+.th-object {
+  margin: 0 15px 10px;
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 800;
+}
+.th-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.th-comment {
+  display: flex;
+  gap: 6px;
+  padding: 0 15px;
+}
+.th-comment > .th-avatar {
+  font-size: 15px;
+}
+.th-avatar-slot {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 100%;
+  background: rgba(255, 255, 255, 0.2);
+}
+.th-col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.th-bubble-row {
+  display: flex;
+}
+.th-bubble-row.mine {
+  justify-content: flex-end;
+}
+.th-bubble {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 9px 15px;
+  border-radius: 0 16px 16px;
+  color: #32497f;
+  background: rgba(50, 73, 127, 0.05);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.016);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17.33px;
+  overflow-wrap: anywhere;
+}
+.th-bubble.mine {
+  border-radius: 16px 16px 0;
+  color: #fff;
+  background: rgb(117, 151, 232);
+}
+.th-bubble.deleted {
+  color: #98a4bf;
+  font-style: italic;
+}
+.th-text {
+  white-space: pre-wrap;
+}
+.th-mention {
+  font-weight: 800;
+}
+.th-bubble:not(.mine) .th-mention {
+  color: #0b709d;
+}
+.th-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.th-meta b {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 14.67px;
+}
+.th-meta small {
+  color: rgb(152, 164, 191);
+  font-size: 11px;
+  line-height: 13.33px;
+}
+.th-tools {
+  position: absolute;
+  top: -12px;
+  right: 6px;
+  display: none;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(50, 73, 127, 0.18);
+}
+.th-bubble:hover .th-tools {
+  display: inline-flex;
+}
+.th-tools button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #5b6d99;
+  background: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+.th-tools button:hover {
+  background: #f5f6f9;
+}
+.th-reactions,
+.th-react-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.th-reactions.mine,
+.th-react-pick.mine {
+  justify-content: flex-end;
+}
+.th-reactions button,
+.th-react-pick button {
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid #eaedf2;
+  border-radius: 12px;
+  color: #32497f;
+  background: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+.th-reactions button.mine {
+  border-color: #7597e8;
+  background: rgba(117, 151, 232, 0.12);
+}
+.th-resolve-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 0 15px;
+}
+.th-resolve {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  background: rgba(50, 73, 127, 0.05);
+  font: 800 12px/16px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.th-resolve:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.th-show-resolved {
+  align-self: center;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  color: #8492b2;
+  background: none;
+  font: 500 12px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.th-show-resolved:hover {
+  color: #32497f;
+  text-decoration: underline;
+}
+.th-edit textarea {
+  width: 100%;
+  min-width: 200px;
+  min-height: 60px;
+  padding: 6px 8px;
+  border: 1px solid #c1c8d9;
+  border-radius: 8px;
+  color: #32497f;
+  font: 500 14px Avenir, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+.th-edit div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 4px;
+}
+.th-edit button {
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  background: rgba(50, 73, 127, 0.08);
+  font: 800 12px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.th-edit button.primary {
+  color: #223358;
+  background: #00ffbe;
+}
+
+/* the box at the bottom */
+.th-composer {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+}
+.th-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 42px;
+  box-sizing: border-box;
+  margin: 0 15px;
+  padding: 3px 7px 3px 0;
+  border-radius: 8px;
+  background: #fff;
+  outline: 1px solid rgb(0, 166, 156);
+}
+.th-input textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  max-height: 160px;
+  box-sizing: border-box;
+  padding: 7px 14px;
+  border: 0;
+  color: #32497f;
+  background: transparent;
+  font: 400 14px/22px Avenir, Helvetica, Arial, sans-serif;
+  resize: none;
+  outline: none;
+  field-sizing: content;
+}
+.th-input textarea::placeholder {
+  color: #8492b2;
+}
+.th-input-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+.th-attach {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: rgb(112, 128, 165);
+  background: transparent;
+  cursor: pointer;
+}
+.th-attach:not(:disabled):hover {
+  background: rgba(50, 73, 127, 0.05);
+}
+.th-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: rgb(112, 128, 165);
+  background: transparent;
+  cursor: pointer;
+}
+.th-send:not(:disabled):hover {
+  color: #00a69c;
+}
+.th-send:disabled,
+.th-attach:disabled {
+  cursor: default;
+}
+.th-pending-atts,
+.th-atts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.th-pending-atts {
+  margin: 6px 15px 0;
+}
+.th-atts {
+  margin-top: 6px;
+}
+.th-att-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 12px;
+  color: #32497f;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.th-att-name {
+  overflow: hidden;
+  max-width: 150px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.th-att-chip small {
+  color: #8492b2;
+  font-size: 11px;
+}
+.th-att-chip button {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  color: #8492b2;
+  background: none;
+  cursor: pointer;
+}
+.th-suggest {
+  position: absolute;
+  z-index: 40;
+  bottom: calc(100% + 4px);
+  left: 0;
+  min-width: 240px;
+  padding: 6px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(50, 73, 127, 0.25);
+}
+.th-suggest button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  color: #32497f;
+  background: none;
+  font: 500 13px Avenir, Helvetica, Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.th-suggest button:hover {
+  background: #f5f6f9;
+}
+.th-suggest small {
+  margin-left: auto;
+  color: #8492b2;
+}
+.th-assign {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 15px 0;
+  padding: 3px 0 4px;
+  font-size: 12px;
+}
+.th-assign-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgb(132, 146, 178);
+  cursor: pointer;
+}
+.th-assign-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: rgb(117, 151, 232);
+}
+.th-assign-pick {
+  max-width: 200px;
+  height: 24px;
+  padding: 2px 20px 2px 6px;
+  border: 0;
+  border-radius: 4px;
+  color: #32497f;
+  background: rgb(234, 237, 242) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2332497f' fill='none' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 5px center;
+  font: 800 12px Avenir, Helvetica, Arial, sans-serif;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Checklist → Comments: one thread with its reply box */
+.th-card {
+  display: flex;
+  flex-direction: column;
+}
+
+/* notification cards, above the Ask bar */
+.th-alerts {
+  position: fixed;
+  z-index: 1000;
+  bottom: 96px;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(420px, calc(100vw - 32px));
+  transform: translateX(-50%);
+}
+.th-alert {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 8px 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(34, 51, 88, 0.2);
+  animation: th-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes th-pop {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+}
+.th-alert-body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.th-alert-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.th-alert-text b {
+  overflow: hidden;
+  color: #32497f;
+  font: 500 13px/18px Avenir, Helvetica, Arial, sans-serif;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.th-alert-text small {
+  color: #8492b2;
+  font-size: 11px;
+}
+.th-alert-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #8492b2;
+  background: none;
+  cursor: pointer;
+}
+.th-alert-x:hover {
+  background: #f5f6f9;
+}
+.th-assigned-view {
+  padding: 12px 16px;
+}
+.th-open {
+  align-self: flex-start;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  background: rgba(50, 73, 127, 0.05);
+  font: 800 13px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.th-open:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.th-gone {
+  padding: 16px;
+  color: #8492b2;
+}
+
+/* Kira' "Assign to" checkbox: 20px, white .7, a 1.33px #7597e8 border, radius 3, faded, a 12px tick when on. */
+.th-assign-check input {
+  position: relative;
+  box-sizing: border-box;
+  border: 1.33px solid rgb(117, 151, 232);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.7);
+  opacity: 0.5;
+  appearance: none;
+  cursor: pointer;
+}
+.th-assign-check input:checked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237597e8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center;
+}
+.th-assign-check input:hover {
+  opacity: 0.8;
+}
+
+/* Kira' conversation scrolls in its own list, which keeps a 15px gutter on the right (bubbles 244px in a 360px panel). */
+.th-threads,
+.th-card > .th-thread {
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 15px;
+  scrollbar-width: thin;
+}
+
+/* Kira' bubbles fill the column (244px in the 360px panel) whatever the text's length. */
+.th-bubble-row > .th-bubble {
+  flex: 1;
+}

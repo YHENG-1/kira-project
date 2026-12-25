@@ -1,0 +1,321 @@
+/* Kira' Lock Period dialog (2026-11-20 at 1400×900): 456px, a blue head (18/800 white, lock 20px), white cards
+   radius 16, the business 52px avatar, a 32px teal lock beside the date field, Unlock All Periods / Cancel / Save. */
+.lp-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(234, 237, 242, 0.55);
+  /* Kira (measured 2026-11-21): blur(30px), and the whole overlay — dialog included — fades from 50% to full
+     opacity over 0.3s ease-in-out; the dialog itself doesn't move. */
+  backdrop-filter: blur(30px);
+  animation: lp-overlay-in 0.3s ease-in-out forwards;
+}
+@keyframes lp-overlay-in {
+  0% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.lp-modal {
+  display: flex;
+  flex-direction: column;
+  width: 456px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  color: #32497f;
+  background: #eef1f6;
+  box-shadow: 0 20px 60px rgba(50, 73, 127, 0.25);
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+}
+.lp-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 102px;
+  box-sizing: border-box;
+  padding: 0 26px 32px;
+  margin-bottom: -32px;
+  color: #fff;
+  background: rgb(38, 144, 206);
+}
+.lp-head b {
+  font-size: 18px;
+  font-weight: 800;
+}
+.lp-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 24px 16px;
+}
+.lp-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 100px;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(50, 73, 127, 0.06);
+}
+.lp-business span:last-child {
+  font-size: 18px;
+}
+.lp-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 2px;
+  color: #fff;
+  background: #ee7672;
+  font-size: 24px;
+  font-weight: 500;
+}
+.lp-lock {
+  flex: none;
+  margin: 0 10px;
+  color: #00a69c;
+}
+.lp-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 260px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 1px solid #c1c8d9;
+  border-radius: 6px;
+  background: #fff;
+}
+.lp-input input {
+  width: 100%;
+  height: 100%;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  outline: none;
+  color: #32497f;
+  background: none;
+  font: 400 14px Avenir, Helvetica, Arial, sans-serif;
+}
+.lp-input.empty input {
+  color: transparent;
+}
+.lp-input.empty input:focus {
+  color: #32497f;
+}
+.lp-input.empty input:focus + .lp-placeholder {
+  display: none;
+}
+.lp-placeholder {
+  position: absolute;
+  left: 8px;
+  color: #98a4bf;
+  font-size: 14px;
+  pointer-events: none;
+}
+.lp-note {
+  margin: -6px 4px 0;
+  color: #7080a5;
+  font-size: 12px;
+}
+.lp-confirm {
+  min-height: 0;
+  font-size: 13px;
+}
+.lp-confirm span {
+  flex: 1;
+}
+.lp-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #fff;
+}
+.lp-foot > span {
+  flex: 1;
+}
+.lp-link {
+  padding: 0 16px;
+  border: 0;
+  color: #32497f;
+  background: none;
+  font: 800 14px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.lp-link:disabled {
+  color: #98a4bf;
+  cursor: default;
+}
+.lp-btn {
+  height: 40px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  font: 800 14px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.lp-btn.grey {
+  background: rgba(50, 73, 127, 0.05);
+}
+.lp-btn.teal {
+  color: #223358;
+  background: #00ffbe;
+}
+.lp-btn.teal:disabled {
+  color: rgb(112, 128, 165);
+  background: rgba(0, 255, 190, 0.4);
+  cursor: default;
+}
+
+/* The Ledger's pill strip (ld2 spec): a 5-pill viewport over a track that slides .18s ease-out. */
+.lg-strip {
+  flex: none;
+  overflow: hidden;
+}
+.lg-strip-track {
+  display: flex;
+  gap: 8px;
+  transition: transform 0.18s ease-out;
+}
+.lg-pill.ledger {
+  flex: none;
+  padding-right: 0;
+}
+.lg-pill.ledger > span {
+  padding-right: 8px;
+}
+.lg-pill.ledger .lg-pill-tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 38px;
+  padding: 4px;
+  border-radius: 0 100px 100px 0;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  font-style: normal;
+}
+
+/* The hover card under a pill (after 1s): white, 126px, padding 8, radius 8, shadow 0 0 12px; no arrow. */
+.lg-lockpop {
+  position: fixed;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 126.3px;
+  padding: 8px;
+  border-radius: 8px;
+  color: #32497f;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.2);
+  font: 400 12px/16px Avenir, Helvetica, Arial, sans-serif;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.lg-lockpop button {
+  width: 110px;
+  height: 24px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  background: rgba(50, 73, 127, 0.05);
+  font: 800 12px Avenir, Helvetica, Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lg-lockpop button:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.lg-lockpop-label {
+  margin-bottom: -8px;
+  font-size: 10px;
+  line-height: 14px;
+}
+.lg-lockpop-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lg-lockpop-who i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #fff;
+  background: #7597e8;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* Locked-period confirmations (Kira' ClosedPeriodEditNotice): the warning block and the proposer's note. */
+.lpc-card {
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+}
+.lpc-warn {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  color: #a35a12;
+  background: #fbe9d9;
+  font-size: 14px;
+  line-height: 19px;
+}
+.lpc-warn svg {
+  flex: none;
+  color: #dc812d;
+}
+.lpc-warn b {
+  display: block;
+  color: #223358;
+  font-weight: 800;
+}
+.lpc-copy {
+  margin: 0;
+  font-size: 14px;
+  line-height: 19px;
+}
+.lpc-reason {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.lpc-reason textarea {
+  padding: 8px 10px;
+  border: 1px solid #c1c8d9;
+  border-radius: 8px;
+  color: #32497f;
+  font: 400 14px Avenir, Helvetica, Arial, sans-serif;
+  resize: vertical;
+}
+.lp-btn.danger {
+  color: #fff;
+  background: #fb902f;
+}

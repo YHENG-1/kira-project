@@ -1,0 +1,135 @@
+/* Banks & Cards as Kira draws it (recorded 2026-11-15 at 1600x1000 in the user's account). */
+
+/* Left pane: a heading per kind (Bank Accounts, Credit Cards) and a card per account. */
+.kbk-pane {
+  padding: 4px 0 16px;
+  overflow-y: auto;
+}
+.kbk-group + .kbk-group {
+  margin-top: 8px;
+}
+.kbk-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 56px;
+  padding: 0 16px;
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+}
+.kbk-head svg {
+  flex: none;
+}
+.kbk-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% - 32px);
+  height: 56px;
+  margin: 0 16px 8px;
+  padding: 6px 12px;
+  box-sizing: border-box;
+  border: 0.667px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #32497f;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.kbk-card:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+.kbk-card.active {
+  border-color: #7597e8;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.3);
+}
+.kbk-card svg {
+  flex: none;
+}
+.kbk-card-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kbk-card-count {
+  flex: none;
+  color: #7080a5;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* An account's header: group, name + number + arrow link, balance over "N Transactions", then its menu. */
+.kbk-sec-head {
+  gap: 8px;
+  padding-right: 16px;
+}
+.kbk-sec-head .ld-sec-name {
+  margin-left: 8px;
+}
+.kbk-acct-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+  line-height: 14px;
+  cursor: pointer;
+}
+.kbk-acct-link:disabled {
+  cursor: default;
+}
+.kbk-acct-link b {
+  overflow: hidden;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kbk-acct-link i {
+  margin: 0;
+  color: #5b6d99;
+  font-style: normal;
+}
+.kbk-acct-link svg {
+  flex: none;
+  color: #98a4bf;
+}
+.kbk-acct-link:hover:not(:disabled) b {
+  text-decoration: underline;
+}
+.kbk-more-wrap {
+  position: relative;
+  flex: none;
+}
+.kbk-more {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #32497f;
+  cursor: pointer;
+}
+.kbk-more:hover,
+.kbk-more[aria-expanded="true"] {
+  background: rgba(50, 73, 127, 0.05);
+}
+.lg-dmenu.kbk-menu {
+  width: 183px;
+}

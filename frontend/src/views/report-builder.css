@@ -1,0 +1,1256 @@
+/* Kira' report page and builder, measured on a live draft (my.kira.local, 1400px wide, 2026-11-20):
+   top bar 58 tall with 80px sides; pages 816 wide from x 72.33, the side panel 390 wide at the right edge less 80,
+   both from y 88. Cover 816x650 r16; a page head 72 tall (padding 16 30, title 24px 800 + 300, pills 40 tall). */
+.rb-shell {
+  /* Kira' page scroller: an always-on scrollbar inside the right gutter (which gives up its width, --kira-sb). */
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  overflow-x: clip;
+  overflow-y: scroll;
+  box-sizing: border-box;
+  color: #32497f;
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  background: #e8ecf4;
+}
+
+/* ---------------------------------------------------------------- top bar */
+.rb-top {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  height: 58px;
+  margin: 0 max(0px, calc(80px - var(--kira-sb, 15px))) 0 80px;
+}
+.rb-shell .rb-top::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -80px 0 -80px;
+  background: rgba(232, 236, 244, 0.85);
+  backdrop-filter: blur(8px);
+}
+.rb-back svg {
+  margin-left: -3px;
+}
+.rb-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  background: rgba(255, 255, 255, 0.4);
+  font: 800 14px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.rb-back:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+.rb-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.rb-icon-btn,
+.rb-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #32497f;
+  background: rgba(50, 73, 127, 0.05);
+  cursor: pointer;
+}
+.rb-icon-btn:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.rb-save {
+  cursor: default;
+}
+.rb-save.saving,
+.rb-save.pending {
+  color: #8492b2;
+}
+.rb-save.error {
+  color: #fb902f;
+}
+.rb-top .cr-split .cr-btn.primary.split {
+  width: 139.07px;
+  padding: 0 12px 0 24px;
+}
+.rb-top .cr-split .cr-btn.primary.split-more {
+  width: 38.67px;
+  padding: 0 12px 0 6px;
+}
+
+/* ---------------------------------------------------------------- body: pages and the side panel */
+.rb-body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 41.67px;
+  padding: 30px max(0px, calc(80px - var(--kira-sb, 15px))) 80px 72.33px;
+}
+.rb-canvas {
+  display: flex;
+  flex: 0 0 816px;
+  flex-direction: column;
+  width: 816px;
+}
+.rb-page {
+  position: relative;
+  box-sizing: border-box;
+  width: 816px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 6px 24px -10px rgba(50, 73, 127, 0.25);
+}
+.rb-section {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.rb-section.focused {
+  outline: 2px solid rgba(0, 166, 156, 0.5);
+}
+
+/* the cover */
+.rb-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  height: 650px;
+  padding: 0 30px;
+  color: #fff;
+  background-size: cover;
+}
+.rb-cover-box {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--rb-cover-box, rgba(148, 76, 44, 0.4));
+  backdrop-filter: blur(8px);
+}
+.rb-cover-entity {
+  padding-left: 2px;
+  font-size: 24px;
+  font-weight: 350;
+  line-height: 29.33px;
+}
+.rb-cover-title {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 70px;
+}
+.rb-cover-period {
+  padding-left: 2px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 30px;
+}
+.rb-cover-by {
+  margin-top: 10px;
+  padding-left: 2px;
+  font-size: 12px;
+  font-weight: 350;
+  line-height: 14.67px;
+}
+.rb-draft {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 46px;
+  left: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 236px;
+  font-weight: 900;
+  line-height: 190px;
+  letter-spacing: 4px;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.rb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  background: rgba(50, 73, 127, 0.05);
+  font: 800 14px Avenir, Helvetica, Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rb-pill > svg,
+.rb-done > svg {
+  margin-left: -8px;
+}
+.rb-pill:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.rb-pill.on {
+  background: rgba(50, 73, 127, 0.2);
+}
+.rb-cover-options {
+  position: absolute;
+  z-index: 3;
+  top: 20px;
+  right: 30px;
+  background: rgba(255, 255, 255, 0.8);
+}
+.rb-cover-options:hover,
+.rb-cover-options.on {
+  background: #fff;
+}
+
+/* Kira's covers (drawn here, in the spirit of Kira' five: Abstract, Industry, Cityscape, Scenic, Pink & Sparkly) */
+.cover-abstract {
+  --rb-cover-box: rgba(20, 70, 160, 0.4);
+  background:
+    repeating-radial-gradient(ellipse at 20% 120%, rgba(255, 255, 255, 0.12) 0 1px, transparent 2px 14px),
+    linear-gradient(150deg, #3f6fe0 0%, #2d8fd5 50%, #4bc7c9 100%);
+}
+.cover-industry {
+  --rb-cover-box: rgba(30, 34, 44, 0.45);
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.05) 0 3px, transparent 3px 9px),
+    linear-gradient(180deg, #5d6574 0%, #3a4050 55%, #262a33 100%);
+}
+.cover-cityscape {
+  --rb-cover-box: rgba(40, 30, 90, 0.4);
+  background:
+    linear-gradient(0deg, #1d1a3d 0 18%, transparent 18%),
+    linear-gradient(90deg, transparent 0 6%, #2a2552 6% 13%, transparent 13% 17%, #2a2552 17% 21%, transparent 21% 30%, #2a2552 30% 38%, transparent 38% 46%, #2a2552 46% 51%, transparent 51% 60%, #2a2552 60% 70%, transparent 70% 76%, #2a2552 76% 82%, transparent 82% 90%, #2a2552 90% 96%, transparent 96%) bottom / 100% 44% no-repeat,
+    linear-gradient(180deg, #ef8a62 0%, #b05f8f 45%, #4b3f86 80%);
+}
+.cover-scenic {
+  --rb-cover-box: rgba(148, 76, 44, 0.4);
+  background:
+    radial-gradient(120% 40% at 25% 100%, #8a4a2c 0 60%, transparent 61%),
+    radial-gradient(90% 30% at 85% 92%, #9f5a35 0 60%, transparent 61%),
+    radial-gradient(140% 36% at 50% 82%, #b8754a 0 60%, transparent 61%),
+    linear-gradient(180deg, #b49c88 0%, #c5a286 40%, #c98d63 70%, #8f4e2f 100%);
+}
+.cover-pink {
+  --rb-cover-box: rgba(150, 40, 120, 0.35);
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2.5px) 0 0 / 61px 53px,
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.7) 0 1px, transparent 2px) 0 0 / 37px 41px,
+    linear-gradient(140deg, #ff8fc8 0%, #e85fb5 45%, #a058e0 100%);
+}
+
+/* the footer every page has */
+.rb-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 16px;
+  font-size: 11px;
+}
+.rb-cover .rb-footer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  color: #fff;
+  background: rgba(60, 25, 10, 0.18);
+}
+.rb-section .rb-footer {
+  color: #5b6d99;
+  background: rgba(255, 255, 255, 0.35);
+}
+.rb-powered {
+  font-size: 11px;
+}
+.rb-powered b {
+  font-weight: 800;
+}
+.rb-confidential {
+  font-size: 10px;
+  font-weight: 500;
+  text-align: right;
+  text-transform: uppercase;
+}
+.rb-confidential div + div {
+  margin-top: 2px;
+  opacity: 0.6;
+  font-size: 7.5px;
+}
+
+/* a page */
+.rb-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 72px;
+  padding: 16px 30px;
+}
+.rb-page-head h2 {
+  margin: 0;
+  overflow: hidden;
+  color: #32497f;
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 28.67px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  word-spacing: 4px;
+}
+.rb-page-head h2 b {
+  font-weight: 800;
+  word-spacing: normal;
+}
+.rb-page-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rb-collapse {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding: 0 6px;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+}
+.rb-collapse button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #32497f;
+  background: none;
+  cursor: pointer;
+}
+.rb-collapse button.on {
+  background: #fff;
+}
+.rb-dl {
+  position: relative;
+}
+.rb-dl .cr-menu,
+.rb-plus-menu {
+  right: 0;
+  left: auto;
+}
+.rb-page-body {
+  min-height: 120px;
+  padding: 28px 20px 28px;
+  border-radius: 16px 16px 0 0;
+  background: rgba(255, 255, 255, 0.4);
+}
+.rb-row-grid {
+  display: grid;
+  gap: 24px;
+  padding: 0 14px;
+}
+.rb-row-grid + .rb-row-grid {
+  margin-top: 28px;
+}
+.rb-widget {
+  position: relative;
+  min-width: 0;
+}
+.rb-widget > .kd-card {
+  height: 100%;
+}
+.rb-widget-title {
+  margin: 0 0 8px;
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 800;
+}
+.rb-x {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0.5px solid rgba(50, 73, 127, 0.2);
+  border-radius: 50%;
+  color: #32497f;
+  background: #fff;
+  cursor: pointer;
+}
+.rb-x:hover {
+  background: #f1f3f8;
+}
+.rb-empty {
+  padding: 40px 14px;
+  color: #8492b2;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* the "+" between pages */
+.rb-plus-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 78px;
+}
+.rb-plus-row::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100px;
+  left: 100px;
+  height: 0.5px;
+  background: rgba(50, 73, 127, 0.25);
+}
+.rb-plus {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 8px solid #e8ecf4;
+  border-radius: 50%;
+  box-sizing: content-box;
+  color: #fff;
+  background: #8492b2;
+  cursor: pointer;
+}
+.rb-plus:hover {
+  background: #32497f;
+}
+.rb-plus-menu {
+  position: absolute;
+  z-index: 10;
+  top: 58px;
+  right: auto;
+  left: calc(50% - 90px);
+  width: 180px;
+}
+
+/* a statement page */
+.rb-statement {
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: 8px;
+  background: #fafafa;
+}
+.rb-statement {
+  overflow-x: auto;
+}
+/* many columns (a monthly breakdown with comparisons): smaller type so the page still holds them */
+.rb-table.dense {
+  font-size: 9.5px;
+}
+.rb-table.dense th {
+  padding: 24px 4px 10px;
+  font-size: 8.5px;
+}
+.rb-table.dense td {
+  padding: 2px 4px;
+}
+.rb-table.dense .rb-row .rb-name {
+  padding-left: 10px;
+}
+.rb-statement.rb-loading {
+  min-height: 240px;
+}
+.rb-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #32497f;
+  font-size: 12px;
+}
+.rb-table th {
+  padding: 30px 10px 12px;
+  color: #5b6d99;
+  font-size: 10px;
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+.rb-table td {
+  padding: 3px 10px;
+  text-align: right;
+  white-space: nowrap;
+}
+.rb-table td:first-child {
+  text-align: left;
+  white-space: normal;
+}
+.rb-sec td {
+  padding-top: 18px;
+}
+.rb-sec-toggle {
+  padding: 0;
+  border: 0;
+  color: #32497f;
+  background: none;
+  font: 500 12px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.rb-row .rb-name {
+  padding-left: 20px;
+}
+.rb-code {
+  margin-right: 6px;
+  color: #8492b2;
+}
+.rb-total td,
+.rb-summary td {
+  border-top: 0.5px solid rgba(50, 73, 127, 0.3);
+  text-transform: none;
+}
+.rb-summary td {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.rb-summary.strong td {
+  font-weight: 800;
+}
+.rb-trend {
+  width: 64px;
+  color: #2490ce;
+}
+.rb-spark {
+  display: block;
+}
+
+/* KPI (Kira' Custom tab) */
+.rb-kpi {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 140px;
+  padding: 20px;
+}
+.rb-kpi-value {
+  color: #32497f;
+  font-size: 40px;
+  font-weight: 800;
+}
+.rb-kpi-label {
+  color: #5b6d99;
+  font-size: 14px;
+}
+.rb-kpi input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  border-bottom: 1px dashed rgba(50, 73, 127, 0.2);
+  background: transparent;
+  font-family: inherit;
+  outline: none;
+}
+
+/* ---------------------------------------------------------------- the side panel (390 wide, r16) */
+.rb-panel {
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex: 0 0 390px;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 390px;
+  max-height: calc(100vh - 118px);
+  overflow-y: auto;
+  padding: 0 23px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  scrollbar-width: thin;
+}
+.rb-panel-head {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  margin: 0 -23px 0;
+  padding: 0 23px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  font-size: 19px;
+  font-weight: 500;
+}
+.rb-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  background: rgba(50, 73, 127, 0.05);
+  font: 800 14px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.rb-done:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.rb-field {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+.rb-field > span {
+  padding: 2px 0 4px;
+  color: rgba(50, 73, 127, 0.8);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.rb-field > span.strong {
+  color: #32497f;
+  font-weight: 800;
+}
+.rb-field input,
+.rb-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0.5px solid #c1c8d9;
+  border-radius: 8px;
+  color: #32497f;
+  background: rgba(255, 255, 255, 0.5);
+  font: 500 14px Avenir, Helvetica, Arial, sans-serif;
+  outline: none;
+}
+.rb-field input::placeholder,
+.rb-field textarea::placeholder {
+  color: #8492b2;
+}
+.rb-field input:focus,
+.rb-field textarea:focus {
+  border-color: #7597e8;
+}
+.rb-field textarea {
+  height: 50px;
+  resize: vertical;
+}
+.rb-uselect {
+  box-sizing: border-box;
+  height: 27.33px;
+  padding: 4px 25px 4px 2px;
+  border: 0;
+  border-bottom: 2px solid #c1c8d9;
+  border-radius: 0;
+  color: #32497f;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2332497f'/%3E%3C/svg%3E") no-repeat right 10px center;
+  font: 500 13px Avenir, Helvetica, Arial, sans-serif;
+  appearance: none;
+  cursor: pointer;
+  outline: none;
+}
+.rb-uselect.wide {
+  width: 100%;
+}
+.rb-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 30px;
+  color: rgba(50, 73, 127, 0.8);
+  font-size: 13px;
+  font-weight: 500;
+}
+.rb-toggle-row.disabled > span {
+  opacity: 0.5;
+}
+.rb-drill {
+  margin: 10px 0 6px;
+}
+.rb-drill-more {
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 2px solid rgba(50, 73, 127, 0.1);
+}
+.rb-check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(50, 73, 127, 0.8);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.rb-check input {
+  width: 16.67px;
+  height: 16.67px;
+  margin: 0;
+  accent-color: #00a69c;
+}
+.rb-period {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+}
+.rb-custom {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 16px;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  font-size: 12px;
+  font-weight: 800;
+}
+.rb-period-text {
+  color: rgba(50, 73, 127, 0.8);
+  font-size: 13px;
+  font-weight: 500;
+}
+.rb-period-text b {
+  font-weight: 500;
+  color: #32497f;
+}
+.rb-opt-block {
+  margin-top: 15px;
+}
+.rb-opt-name,
+.rb-covers-head {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 39px;
+  margin: 15px -23px 0;
+  padding: 10px 23px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 800;
+}
+.rb-covers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+.rb-cover-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  color: #32497f;
+  background: none;
+  font: 500 14px Avenir, Helvetica, Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.rb-cover-art {
+  display: block;
+  height: 150px;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.rb-cover-tile.on .rb-cover-art {
+  border-color: #00a69c;
+}
+.rb-delete-page {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 6px;
+  height: 40px;
+  margin-top: 45px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  color: #fb902f;
+  background: transparent;
+  font: 800 14px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.rb-delete-page:hover {
+  background: rgba(251, 144, 47, 0.08);
+}
+
+/* Add Graphs */
+.rb-tabs {
+  margin: 0 0 12px;
+}
+.rb-filter input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  margin-bottom: 12px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  background: rgba(255, 255, 255, 0.9);
+  font: 500 14px Avenir, Helvetica, Arial, sans-serif;
+  outline: none;
+}
+.rb-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.rb-card {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.rb-card > * {
+  pointer-events: none;
+}
+.rb-card:hover {
+  outline: 2px solid rgba(0, 166, 156, 0.5);
+}
+.rb-card-plain {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border-radius: 8px;
+  color: #32497f;
+  background: #fafafa;
+}
+.rb-card-plain b {
+  font-size: 18px;
+  font-weight: 800;
+}
+.rb-card-plain small {
+  color: #5b6d99;
+  font-size: 12px;
+}
+
+/* the Activity Log */
+.rb-act {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+.rb-act-who {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.rb-act-who b {
+  font-weight: 800;
+}
+.rb-act-who small {
+  color: #5b6d99;
+  font-size: 12px;
+}
+
+@media print {
+  .rb-top,
+  .rb-panel,
+  .rb-plus-row,
+  .rb-page-actions,
+  .rb-x,
+  .rb-cover-options {
+    display: none !important;
+  }
+  .rb-body {
+    padding: 0;
+  }
+  .rb-page {
+    break-after: page;
+    box-shadow: none;
+  }
+}
+
+/* the Executive Summary's text */
+.rb-text {
+  position: relative;
+  color: #32497f;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.rb-text.editing textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 190px;
+  padding: 20px 10px;
+  border: 0;
+  border-radius: 8px;
+  color: #32497f;
+  background: transparent;
+  font: 400 14px/1.6 Avenir, Helvetica, Arial, sans-serif;
+  resize: vertical;
+  outline: none;
+}
+.rb-text.editing textarea:focus {
+  background: rgba(255, 255, 255, 0.6);
+}
+.rb-text.editing textarea::placeholder {
+  color: #98a4bf;
+}
+.rb-text-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #c1c8d9;
+  font-size: 12px;
+  transform: translate(-50%, -40%);
+  pointer-events: none;
+}
+
+/* Add Graphs keeps its tabs and Filter with the heading, as on Kira (only the cards scroll) */
+.rb-panel-top {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  margin: 0 -23px 0;
+  padding: 0 23px 1px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+}
+.rb-panel-top > .rb-panel-head {
+  position: static;
+  margin: 0 -23px;
+  background: none;
+  backdrop-filter: none;
+}
+
+/* Download Report PDF (Kira: "PDF" + Download) */
+.rb-pdf-btn .rb-pdf-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  padding: 0 3px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+/* the Time Period menu behind the pill (Kira: white, a bar on the chosen one, rules between groups) */
+.rb-period {
+  position: relative;
+}
+button.rb-custom {
+  border: 0;
+  color: #32497f;
+  font-family: inherit;
+  cursor: pointer;
+}
+button.rb-custom:hover,
+button.rb-custom[aria-expanded="true"] {
+  background: rgba(50, 73, 127, 0.1);
+}
+.rb-pmenu {
+  position: absolute;
+  z-index: 30;
+  top: 30px;
+  left: 0;
+  width: 160px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(50, 73, 127, 0.25);
+}
+.rb-pmenu-group + .rb-pmenu-group {
+  border-top: 1px solid #eaedf2;
+}
+.rb-pmenu button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 41.5px;
+  justify-content: center;
+  padding: 0 16px;
+  border: 0;
+  color: #32497f;
+  background: #fff;
+  font: 500 14px Avenir, Helvetica, Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.rb-pmenu button:hover {
+  background: #f5f6f9;
+}
+.rb-pmenu button.on::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: #32497f;
+}
+.rb-pmenu-sub {
+  color: #8492b2;
+  font-size: 11px;
+}
+
+/* the department / location chooser */
+.rb-chooser {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rb-chooser-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 37.33px;
+  margin-top: 4px;
+  padding: 7px 10px;
+  border: 0.5px solid #c1c8d9;
+  border-radius: 8px;
+  color: #32497f;
+  background: transparent;
+  font: 400 14px Avenir, Helvetica, Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.rb-chooser-box[aria-expanded="true"] {
+  border-color: #7597e8;
+}
+.rb-chooser-box > span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rb-caret {
+  flex: none;
+}
+.rb-chooser-pop {
+  position: absolute;
+  z-index: 30;
+  top: 46px;
+  right: 18px;
+  left: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(50, 73, 127, 0.25);
+}
+.rb-find {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+  border: 0.5px solid #c1c8d9;
+  border-radius: 8px;
+  color: #8492b2;
+}
+.rb-find input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  color: #32497f;
+  background: none;
+  font: 500 14px Avenir, Helvetica, Arial, sans-serif;
+  outline: none;
+}
+.rb-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 6px 0 6px;
+  border-radius: 6px;
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.rb-opt:hover {
+  background: #f5f6f9;
+}
+.rb-opt.all {
+  font-weight: 800;
+}
+.rb-opt input,
+.rb-chooser .rb-check input {
+  width: 16.67px;
+  height: 16.67px;
+  margin: 0;
+  accent-color: #00c4b8;
+}
+.rb-opt-empty {
+  padding: 10px 6px;
+  color: #8492b2;
+  font-size: 13px;
+}
+.rb-chooser .rb-check input:disabled + span {
+  opacity: 0.5;
+}
+
+/* the page Kira prints for Download Report PDF (?pdf=1): pages only, one per sheet */
+body.rb-pdf * {
+  visibility: hidden;
+}
+body.rb-pdf .rb-shell,
+body.rb-pdf .rb-shell * {
+  visibility: visible;
+}
+.rb-print {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 816px;
+  overflow: visible;
+  background: #e8ecf4;
+}
+.rb-print .rb-top,
+.rb-print .rb-panel,
+.rb-print .rb-plus-row,
+.rb-print .rb-page-actions,
+.rb-print .rb-x,
+.rb-print .rb-cover-options {
+  display: none !important;
+}
+.rb-print .rb-body {
+  display: block;
+  padding: 0;
+}
+.rb-print .rb-page {
+  border-radius: 0;
+  box-shadow: none;
+  break-after: page;
+}
+.rb-print .rb-section {
+  background: #f4f6fa;
+}
+.rb-print .rb-statement {
+  overflow: visible;
+  padding: 12px 8px;
+}
+.rb-print .rb-table.dense {
+  font-size: 8px;
+}
+.rb-print .rb-table.dense th {
+  font-size: 7.5px;
+}
+.rb-print .rb-table.dense td,
+.rb-print .rb-table.dense th {
+  padding-right: 3px;
+  padding-left: 3px;
+}
+.rb-print .rb-cover {
+  height: 1056px;
+}
+.rb-print .rb-section {
+  overflow: visible;
+}
+.rb-print tr,
+.rb-print .rb-widget > .kd-card {
+  break-inside: avoid;
+}
+.rb-print .rb-page-head {
+  break-after: avoid;
+}
+@page {
+  margin: 0;
+}
+
+/* Kira' report aside (measured: 390 wide r16; blue head rgb(36,144,206) with 80x35 r20 tabs, the active one
+   rgba(255,255,255,.2); a light body rgb(228,235,246) holding a white r8 card that overlaps the head by 27px) */
+.rb-panel.rb-aside {
+  padding: 0;
+  overflow: hidden;
+  background: rgb(228, 235, 246);
+}
+.rb-aside-head {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  height: 99px;
+  padding: 16px 8px 0;
+  box-sizing: border-box;
+  border-radius: 16px 16px 0 0;
+  background: rgb(36, 144, 206);
+}
+.rb-aside-head button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 35px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+.rb-aside-head button.on,
+.rb-aside-head button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.rb-aside-body {
+  margin-top: -27px;
+  padding: 0 16px 16px;
+}
+.rb-aside-card {
+  padding: 16px;
+  border-radius: 8px;
+  background: #fff;
+}
+.rb-aside-title {
+  padding-bottom: 12px;
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 800;
+}

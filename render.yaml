@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: kira-accounting
+    runtime: python
+    plan: free
+    buildCommand: pip install --no-cache-dir -r backend/requirements-render.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --workers 1 --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /api/auth/status
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: KIRA_DEMO_OUTBOX
+        value: "1"
+      - key: KIRA_AI_KEYRING
+        value: "off"
+      - key: WEB_CONCURRENCY
+        value: "1"

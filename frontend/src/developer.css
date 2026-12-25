@@ -1,0 +1,457 @@
+/* The Developer Dashboard. The create page reuses the Settings shell (settings.css). */
+
+/* ---------------------------------------------------------------- the strip under the page title */
+.kdev-band {
+  position: relative;
+  z-index: 4;
+  padding: 12px 16px 16px;
+  background-color: #2490ce;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1));
+}
+.kdev-band-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.kdev-turned {
+  transform: rotate(-90deg);
+}
+.kdev-create {
+  position: relative;
+}
+.kdev-create [role="menu"] {
+  position: absolute;
+  top: 40px;
+  right: 0;
+  z-index: 5;
+  width: 250px;
+  padding: 8px 0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(34, 51, 88, 0.25);
+}
+.kdev-create [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  background: none;
+  color: #32497f;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.kdev-create [role="menuitem"]:hover {
+  background: #f4f6fa;
+}
+.kdev-create [role="menuitem"] b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.kdev-create [role="menuitem"] small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: #5b6d99;
+}
+.kdev-guides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+}
+.kdev-guides > * {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: 1 1 200px;
+  max-width: 260px;
+  height: 112px;
+  padding: 16px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 800;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.kdev-guides > *:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+.kdev-guides svg {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  opacity: 0.45;
+}
+
+/* ---------------------------------------------------------------- nothing yet */
+.kdev-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 400px;
+  max-width: 100%;
+  margin: 72px auto 0;
+  padding: 32px 32px 28px;
+  border-radius: 12px;
+  background: #fff;
+  color: #32497f;
+  text-align: center;
+}
+.kdev-mark {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #e6ecfa;
+  color: #5e8be8;
+}
+.kdev-empty h2 {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+.kdev-empty p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #5b6d99;
+}
+.kdev-empty small {
+  font-size: 12.5px;
+  color: #7080a5;
+}
+.kdev-empty a {
+  color: #205dfc;
+}
+
+/* ---------------------------------------------------------------- the service accounts */
+.kdev-list {
+  padding: 20px 24px 24px;
+  border-radius: 12px;
+  background: #fff;
+  color: #32497f;
+}
+.kdev-list h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.kdev-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.kdev-list th {
+  padding: 8px 12px 8px 0;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #7080a5;
+  text-align: left;
+}
+.kdev-list td {
+  padding: 14px 12px 14px 0;
+  border-top: 1px solid #eaedf2;
+  font-size: 13.5px;
+  vertical-align: top;
+}
+.kdev-list td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+.kdev-list td b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.kdev-list td small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #7080a5;
+}
+.kdev-list code,
+.kdev-dialog code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12.5px;
+}
+.kdev-chip {
+  display: inline-block;
+  margin: 0 6px 4px 0;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #eef1f6;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.kset-pill.danger {
+  background: #da576e;
+  color: #fff;
+}
+.kset-pill.danger:hover {
+  background: #c9455d;
+}
+
+/* ---------------------------------------------------------------- dialogs */
+.kdev-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(4, 9, 17, 0.35);
+}
+.kdev-dialog {
+  width: 420px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: #fff;
+  color: #32497f;
+  box-shadow: 0 16px 60px rgba(20, 40, 90, 0.35);
+}
+.kdev-dialog.wide {
+  width: 720px;
+}
+.kdev-dialog a {
+  color: #205dfc;
+}
+.kdev-snippets {
+  margin-top: 10px;
+}
+.kdev-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.kdev-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border: 1px solid #d7dfee;
+  border-radius: 999px;
+  background: #f5f7fb;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.kdev-tab:hover {
+  background: #e9eef8;
+}
+.kdev-tab.on {
+  border-color: #205dfc;
+  background: #205dfc;
+  color: #fff;
+}
+.kdev-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.kdev-code-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #32497f;
+}
+.kdev-snippet-pane .kdev-pre {
+  margin-top: 0;
+}
+.kdev-note {
+  margin: 10px 0 0 !important;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  color: #5b6d99 !important;
+}
+.kdev-dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+.kdev-dialog header button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.kdev-dialog header button:hover {
+  background: #eef1f6;
+}
+.kdev-dialog p,
+.kdev-dialog li {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #5b6d99;
+}
+.kdev-dialog p b,
+.kdev-dialog li b {
+  color: #32497f;
+}
+.kdev-dialog ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.kdev-dialog li {
+  margin-bottom: 10px;
+}
+.kdev-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+.kdev-dialog pre,
+.kdev-pre {
+  margin: 10px 0 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #223358;
+  color: #e6ecfa;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------------- the create page */
+.kdev-title {
+  margin: 4px 0 6px !important;
+}
+.kdev-sub {
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  color: #5b6d99;
+}
+.kdev-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.kdev-two .kset-card {
+  margin: 0;
+  padding: 18px;
+}
+.kdev-two .kset-fields label:first-child {
+  margin-top: 0;
+}
+.kset-fields textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #c8d0e0;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+  resize: vertical;
+}
+.kset-fields textarea:focus {
+  outline: 2px solid #7597e8;
+  outline-offset: 1px;
+}
+.kdev-scope {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+  cursor: pointer;
+}
+.kdev-scope input {
+  width: 18px;
+  height: 18px;
+  accent-color: #5e8be8;
+}
+.kdev-scope b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.kdev-scope small {
+  display: block;
+  font-size: 12.5px;
+  color: #5b6d99;
+}
+.kdev-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+.kdev-key {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fff;
+}
+.kdev-key code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.kdev-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 32px;
+  background: #e6ebf3;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kdev-copy:hover {
+  background: #d9e0ec;
+}
+
+@media (max-width: 900px) {
+  .kdev-two {
+    grid-template-columns: 1fr;
+  }
+  .kdev-guides {
+    flex-direction: column;
+  }
+  .kdev-list {
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,109 @@
+/* Kira' category chart (._f97dd25 svg: width 100%, margin-bottom 15px, overflow visible). */
+.tc-box {
+  width: 100%;
+}
+.tc-svg {
+  display: block;
+  margin-bottom: 15px;
+  overflow: visible;
+  transform: translateZ(0);
+}
+.tc-y {
+  fill: #32497f;
+  font: 500 10px Avenir, Helvetica, Arial, sans-serif;
+}
+.tc-x {
+  fill: #32497f;
+  font: 800 10px Avenir, Helvetica, Arial, sans-serif;
+}
+.tc-year {
+  fill: #32497f;
+  font: 350 10px Avenir, Helvetica, Arial, sans-serif;
+}
+.tc-cover {
+  transition: y 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tc-line {
+  opacity: 0;
+  animation: tc-fade 0.4s 0.55s forwards;
+}
+.tc-dot {
+  opacity: 0;
+  animation: tc-fade 0.25s 0.55s forwards;
+}
+@keyframes tc-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The heading's change: "▲9% vs Oct '26" */
+.tc-change {
+  color: #5b6d99;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.tc-change .good {
+  color: #00a69c;
+}
+.tc-change .bad {
+  color: #f2994a;
+}
+.tc-change i {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin: 0 3px 1px 0;
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+  vertical-align: middle;
+}
+.tc-change i.up {
+  border-bottom: 5px solid currentColor;
+}
+.tc-change i.down {
+  border-top: 5px solid currentColor;
+}
+
+/* Side panel chart card heading (Kira: 18/800 title and value, 12px month in #5b6d99). */
+.tc-card.side {
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff;
+}
+.tc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #32497f;
+}
+.tc-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.tc-title b,
+.tc-value {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 25px;
+  white-space: nowrap;
+}
+.tc-sub {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: rgb(91, 109, 153);
+  font-size: 12px;
+  line-height: 16px;
+}
+.tc-bar {
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}

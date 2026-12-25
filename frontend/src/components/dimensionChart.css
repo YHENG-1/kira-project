@@ -1,0 +1,141 @@
+/* Department / location page charts (Kira' TimeseriesBreakdownChart and TimeseriesStackedChartComponent CSS,
+   read 2026-11-26). */
+.dc-box {
+  position: relative;
+}
+.dc-svg {
+  display: block;
+  overflow: visible;
+}
+.dc-grid {
+  stroke: #d6dbe5;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.dc-y {
+  fill: #32497f;
+  font: 500 10px Avenir, Helvetica, Arial, sans-serif;
+}
+.dc-x {
+  fill: #32497f;
+  font: 800 10px Avenir, Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+}
+.dc-x.year {
+  font-weight: 500;
+}
+/* Bars grow from the zero line (Kira: a spring from 10% after 120ms); the total line fades in 1.5s after .5s. */
+.dc-grow {
+  animation: dc-grow 0.7s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes dc-grow {
+  from {
+    transform: scaleY(0.1);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.dc-line {
+  opacity: 0;
+  animation: dc-fade 1.5s 0.5s forwards;
+}
+@keyframes dc-fade {
+  to {
+    opacity: 1;
+  }
+}
+/* The hover tooltip: frosted white .8, blur 8, radius 8, 12px 16px, shadow 0 7px 21px rgba(0,0,0,.1). */
+.dc-tip {
+  position: fixed;
+  /* Kira portals it to the top layer; Kira's pages sit in overlays, so it goes above them. */
+  z-index: 10000;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 7px 21px rgba(0, 0, 0, 0.1);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #32497f;
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  pointer-events: none;
+}
+.dc-tip-row {
+  display: grid;
+  justify-items: end;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+.dc-tip-row:not(:first-child) {
+  margin-top: 4px;
+}
+.dc-tip-row span:first-child {
+  font-size: 12px;
+  font-weight: 800;
+}
+.dc-tip-row span:last-child {
+  font-size: 10px;
+}
+.dc-tip-sep {
+  height: 100%;
+  margin-top: 4px;
+  border-top: 1px solid #eaedf2;
+}
+.dc-tip.stacked {
+  transform: translate(12px);
+}
+.dc-tip.stacked.align-right {
+  transform: translate(calc(-100% - 30px));
+}
+.dc-tip-srow {
+  padding: 0 4px;
+  text-align: right;
+  white-space: nowrap;
+}
+.dc-tip-srow > div {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 11px;
+}
+.dc-tip-srow > div i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+}
+.dc-tip-srow > span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+/* Kira' mini legend: centred, 11px/300 at .8, an 8px dot. */
+.dc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  place-content: center;
+  gap: 2px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 6px 0;
+}
+.dc-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 50vh;
+  color: rgba(50, 73, 127, 0.8);
+  font-size: 11px;
+  font-weight: 300;
+}
+.dc-legend-item[data-selected] {
+  border-color: rgba(73, 144, 158, 0.4);
+  box-shadow: 0 0 20px rgba(60, 122, 157, 0.5);
+}
+/* Kira puts the location's "Did you know?" card inside the chart card, under the chart. */
+.dc-insight {
+  margin-top: 16px;
+}

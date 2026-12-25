@@ -1,0 +1,319 @@
+/* Kira' accounting settings cards (accountingSettingsStyles, SubscriptionHeader, Toggle, ToggleButtons, Pill,
+   NativeSelect CSS, 2026-11-20). */
+.rs-card {
+  display: flex; /* ._ae32bf3 on Kira' card */
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #32497f;
+}
+.rs-head {
+  display: flex; /* ._5f76a66 */
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.rs-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: normal;
+}
+.rs-desc {
+  color: #475b8c; /* ._9e7b3dc */
+  font-size: 14px;
+  line-height: normal;
+}
+.rs-fields {
+  display: flex; /* ._6205aef */
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.rs-row {
+  display: flex; /* ._72a0489 */
+  align-items: center;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  line-height: normal;
+}
+.rs-schedule .rs-row {
+  flex-wrap: wrap; /* ._162d547 */
+}
+.rs-text {
+  flex: 1; /* ._784ba1b */
+}
+.rs-label {
+  display: flex; /* ._71f1c52 */
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  line-height: normal;
+}
+.rs-help {
+  margin-top: 6px; /* ._3d587cf */
+  color: #475b8c;
+  font-weight: 400;
+}
+.rs-alert {
+  color: #dc812d;
+  font-size: 14px;
+}
+
+/* NativeSelect (40px), min-width 260 (._d306539) */
+.rs-select {
+  box-sizing: border-box;
+  display: block;
+  min-width: 260px;
+  height: 40px;
+  padding: 6px 8px;
+  border: 1px solid #c1c8d9;
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.5)
+    url("data:image/svg+xml;utf8,%3Csvg%20width%3D'18'%20height%3D'10'%20viewBox%3D'0%200%2018%2010'%20fill%3D'none'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%3E%3Cpath%20d%3D'M0.998047%201L8.99805%209L16.998%201'%20stroke%3D'%2332497f'%20stroke-width%3D'1.3702'%2F%3E%3C%2Fsvg%3E")
+    no-repeat calc(100% - 8px) / 12px 8px;
+  color: #32497f;
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  appearance: none;
+  transition: border 0.2s ease-in-out;
+}
+.rs-select:hover:not(:disabled) {
+  border-color: #98a4bf;
+  background-color: #fff;
+}
+.rs-select:focus {
+  border-color: #7597e8;
+  outline: 1px solid #7597e8;
+  background-color: #fff;
+}
+.rs-select:disabled {
+  color: #98a4bf;
+  background-color: #f5f6f9;
+  pointer-events: none;
+}
+
+/* Toggle, small */
+.rs-toggle {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  width: 48px;
+  min-width: 48px;
+  height: 24px;
+  margin: 0;
+  padding: 0 0 0 3px;
+  border: 0;
+  border-radius: 24px;
+  outline: 4px solid rgba(255, 255, 255, 0);
+  background: #adb6cc;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+.rs-toggle > span {
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(50, 73, 127, 0.4);
+}
+.rs-toggle[data-on] {
+  padding-left: 27px;
+  background: #7597e8;
+}
+.rs-toggle:hover {
+  outline: 4px solid rgba(50, 73, 127, 0.05);
+}
+.rs-toggle[data-disabled] {
+  background: #eaedf2;
+  pointer-events: none;
+}
+.rs-toggle[data-disabled] > span {
+  box-shadow: 0 0 4px rgba(50, 73, 127, 0.1);
+}
+.rs-toggle[data-disabled][data-on] {
+  background: #bacbf3;
+}
+
+/* ToggleButtons: Monthly / Quarterly */
+.rs-tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: flex-start; /* ._09f1d2b */
+  gap: 2px;
+  padding: 2px 2.2px;
+  border-radius: 99px;
+  background: #eaedf2;
+}
+.rs-tabs button {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 97px;
+  background: none;
+  color: #7080a5;
+  font-family: inherit;
+  font-size: 13.3333px;
+  font-weight: 800;
+  line-height: 19px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s ease-in-out, background-color 0.3s;
+}
+.rs-tabs button[data-state="on"] {
+  background: #fff;
+  box-shadow: 0 0 4px 0 rgba(50, 73, 127, 0.4);
+  color: #32497f;
+  cursor: default;
+}
+.rs-tabs button[data-state="off"]:hover {
+  background-color: #d6dbe5;
+}
+.rs-tabs button > span {
+  margin-left: 4px; /* ._6f82a05 */
+  color: #7080a5;
+  font-weight: 400;
+}
+
+/* Pill, outline-secondary */
+.rs-pill {
+  display: inline-block;
+  padding: 2px 8px 1px;
+  border: 1px solid #8492b2;
+  border-radius: 12px;
+  background: transparent;
+  color: #32497f;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* the day button and its "Day of the Month" picker */
+.rs-day-wrap {
+  position: relative; /* ._cc1eaf0 */
+}
+.rs-day {
+  display: inline-flex; /* ._be7de4e */
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid #c1c8d9;
+  border-radius: 8px;
+  background: #fff;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: normal;
+  cursor: pointer;
+  user-select: none;
+}
+.rs-day:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.rs-day svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+}
+.rs-cal {
+  position: absolute; /* ._3a5d9f1 */
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 10;
+  padding: 24px;
+  border-radius: 16px;
+  background: #f5f6f9;
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.3);
+  color: #32497f;
+}
+.rs-cal-caption {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.rs-cal-grid {
+  border-collapse: collapse; /* react-day-picker month grid: 7 x 44px */
+}
+.rs-cal-grid td {
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 1px;
+  text-align: center;
+}
+.rs-cal-grid button {
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 100%;
+  background: none;
+  color: inherit;
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rs-cal-grid button.on,
+.rs-cal-grid button:hover:not(:disabled):not(.on) {
+  background-color: #00a69c;
+  color: #fff;
+}
+.rs-cal-grid button.on {
+  border: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.rs-cal-grid button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Kira' Button, secondary-dark, medium (Firm schedule settings) */
+.rs-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* a client's Settings → Accounting: the cards one under another, 12px apart (Kira' settings column) */
+.rs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

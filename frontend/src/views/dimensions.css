@@ -1,0 +1,121 @@
+/* Departments / Locations manager: the category manager's layout (categories.css) with what Kira' dimension manager
+   does differently, measured 2026-11-26 on the sandbox client at 1280×537:
+   - a single "New Location" pill (156×40, icon 20 at 16px in, 14px/800) instead of the split button and kebab;
+   - columns: name | Source (50px, its badge centred, 16px gaps) | actions (140px); "Source" header centred;
+   - a deactivated row: grey (#98A4BF) icon and name at full opacity, and a "Deactivated" tag (#EAEDF2, 2px 6px,
+     radius 4, a 14px bar-chart-slash icon, 10px/14px italic 500 #475B8C);
+   - the card on the right: name centred beside the 32px icon, the description (14px) under it. */
+
+.dm-page .cm-split-main.dm-new {
+  gap: 6px;
+  padding: 0 24px 0 16px;
+  border-radius: 32px;
+}
+
+.dm-page .cm-row-main {
+  grid-template-columns: minmax(0, 1fr) 50px;
+  column-gap: 16px;
+}
+.dm-page .cm-row-text {
+  max-width: none;
+}
+.dm-page .cm-row-conn {
+  display: flex;
+  justify-content: center;
+}
+.dm-page .cm-colhead-conn {
+  text-align: center;
+}
+.dm-page .cm-conn-mark {
+  width: 25px;
+  height: 25px;
+}
+
+.dm-page .cm-row.off .cm-name,
+.dm-page .cm-row.off .cm-icon {
+  opacity: 1;
+}
+.dm-page .cm-row.off .cm-name {
+  color: #98a4bf;
+}
+.dm-page .cm-row-title {
+  align-items: center;
+}
+.dm-tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #eaedf2;
+  color: #32497f;
+}
+.dm-tag svg {
+  width: 14px;
+  height: 14px;
+}
+.dm-tag span {
+  color: #475b8c;
+  font-size: 10px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 14px;
+}
+
+/* The one being created, shown under its parent while the form is open. */
+.dm-placeholder {
+  cursor: default;
+}
+
+.dm-search-icon {
+  flex: none;
+}
+.dm-filters .dm-filter-title {
+  cursor: default;
+}
+
+.dm-detail .cm-detail-title {
+  min-height: 32px;
+  align-items: center;
+}
+.dm-detail p {
+  margin-top: 4px;
+}
+
+/* A department's / location's page: the Hierarchy line above Subdepartments / Sublocations. */
+.cp-dim-crumbs {
+  margin: 0 0 12px;
+}
+
+/* Kira' status dots here: Active #00D3C7, Inactive #ADB6CC. */
+.dm-page .cm-dot.active {
+  background: #00d3c7;
+}
+.dm-page .cm-dot.deactivated {
+  background: #adb6cc;
+}
+
+/* Parent picker: the chosen one shows the kind's filled 32px icon (Kira: 50px tall, 8px padding, 6px gap). */
+.dm-page .cm-picker-btn.tall {
+  min-height: 50px;
+  padding: 8px;
+}
+.dm-page .cm-picker-btn.tall .cm-pick-value {
+  gap: 6px;
+}
+
+/* The card's add-child / edit icons sit in its top-right corner (Kira: 24px buttons 8px in, 4px apart), so the
+   description runs the card's full width. */
+.dm-detail {
+  position: relative;
+  grid-template-columns: 32px minmax(0, 1fr);
+}
+.dm-detail .cm-detail-tools {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.dm-detail .cm-detail-title {
+  padding-right: 48px;
+}

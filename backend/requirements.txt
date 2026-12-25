@@ -1,0 +1,17 @@
+fastapi>=0.115
+uvicorn>=0.30
+sqlalchemy>=2.0.36
+python-multipart>=0.0.9
+httpx>=0.23
+numpy>=1.26
+scipy>=1.13
+scikit-learn>=1.5
+pillow>=10.0
+pymupdf
+strawberry-graphql>=0.250
+# Ask Kira streams over a WebSocket; uvicorn needs this to accept one.
+websockets>=12
+# Testing & optional PDF report export
+pytest>=8.0
+# Optional for Custom Reports PDF export & RHB bank sync:
+# playwright>=1.48  (then run: playwright install chromium)

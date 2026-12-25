@@ -1,0 +1,3811 @@
+/* Invoices Dashboard (/invoices) and Invoice Builder (/invoice/new, /invoice/:id) matching Kira. Prefixes: kiv- and kib-. */
+
+/* ============================================================================
+   1. Invoices Kanban Dashboard (/invoices)
+   ============================================================================ */
+.kiv-root {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #32497f;
+}
+
+.kiv-search-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kiv-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  border-radius: 32px;
+  background: #dfe5ee;
+  padding: 0 14px 0 38px;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.kiv-search-wrap:focus-within {
+  background: #fff;
+  box-shadow: 0 0 0 1.5px #7597e8;
+}
+
+.kiv-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7080a5;
+  pointer-events: none;
+  display: flex;
+}
+
+.kiv-search-input {
+  width: 100%;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+}
+
+.kiv-search-input::placeholder {
+  color: #7080a5;
+}
+
+.kiv-filter-btn {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #32497f;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.kiv-filter-btn:hover,
+.kiv-filter-btn.active {
+  background: #dfe5ee;
+}
+
+.kiv-filter-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5e8be8;
+}
+
+/* Filters Popover matching Kira 264px accordion popover */
+.kiv-filter-pop {
+  position: absolute;
+  right: 0;
+  top: 40px;
+  z-index: 40;
+  width: 264px;
+  max-height: 440px;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: #fff;
+  color: #32497f;
+  box-shadow: 0 12px 36px rgba(34, 51, 88, 0.24);
+}
+
+.kiv-filter-pop-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 42px;
+  padding: 0 12px 0 16px;
+  background: #fff;
+  border-bottom: 1px solid #eaedf2;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.kiv-filter-pop-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kiv-filter-clear {
+  border: 0;
+  background: none;
+  color: #5e8be8;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.kiv-filter-clear:hover {
+  background: rgba(94, 139, 232, 0.1);
+}
+
+.kiv-filter-close {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #32497f;
+  cursor: pointer;
+}
+
+.kiv-filter-close:hover {
+  background: rgba(50, 73, 127, 0.08);
+}
+
+.kiv-acc-sec + .kiv-acc-sec {
+  border-top: 1px solid #eaedf2;
+}
+
+.kiv-acc-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border: 0;
+  background: #fff;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.kiv-acc-btn.open {
+  background: #f5f7fb;
+  font-weight: 700;
+}
+
+.kiv-acc-btn:hover {
+  background: #f5f7fb;
+}
+
+.kiv-acc-badge {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: #5e8be8;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.kiv-acc-body {
+  padding: 6px 16px 14px;
+  background: #fff;
+}
+
+.kiv-acc-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 6px;
+  border-bottom: 1px solid #eaedf2;
+  margin-bottom: 8px;
+  color: #7080a5;
+}
+
+.kiv-acc-search-row input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.kiv-acc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.kiv-acc-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kiv-acc-item:hover,
+.kiv-acc-item.selected {
+  background: rgba(94, 139, 232, 0.12);
+  font-weight: 700;
+}
+
+.kiv-acc-empty {
+  padding: 6px 0;
+  font-size: 13px;
+  color: #7080a5;
+}
+
+.kiv-acc-pair {
+  display: grid;
+  grid-template-columns: 1fr 14px 1fr;
+  align-items: end;
+  gap: 6px;
+}
+
+.kiv-acc-pair label {
+  display: block;
+  font-size: 11px;
+  color: #7080a5;
+  margin-bottom: 4px;
+}
+
+.kiv-acc-pair .kiv-acc-dash {
+  text-align: center;
+  font-size: 12px;
+  color: #7080a5;
+  padding-bottom: 8px;
+}
+
+.kiv-acc-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #d5dce9;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.kiv-acc-input-box input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kiv-acc-input-box.num input {
+  text-align: right;
+  padding-left: 14px;
+}
+
+.kiv-acc-prefix {
+  position: absolute;
+  left: 10px;
+  font-size: 13px;
+  color: #8492b2;
+  pointer-events: none;
+}
+
+/* Kanban columns grid */
+.kiv-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.kiv-board.has-voided {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 1080px) {
+  .kiv-board,
+  .kiv-board.has-voided {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .kiv-board,
+  .kiv-board.has-voided {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.kiv-col {
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #dfe5ee;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kiv-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  padding: 2px 2px;
+}
+
+.kiv-col-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #32497f;
+  line-height: 18px;
+}
+
+.kiv-col-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: #32497f;
+}
+
+.kiv-col-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5b6d99;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Past 30 Days pill inside Paid column header */
+.kiv-paid-wrap {
+  position: relative;
+}
+
+.kiv-paid-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 32px;
+  background: #fff;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease;
+}
+
+.kiv-paid-pill:hover {
+  background: #f5f7fb;
+}
+
+.kiv-paid-menu {
+  position: absolute;
+  right: 0;
+  top: 30px;
+  z-index: 35;
+  width: 200px;
+  border-radius: 12px;
+  background: #fff;
+  color: #32497f;
+  box-shadow: 0 12px 36px rgba(34, 51, 88, 0.24);
+  overflow: hidden;
+}
+
+.kiv-paid-menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 10px 0 14px;
+  border-bottom: 1px solid #eaedf2;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.kiv-paid-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  background: #fff;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kiv-paid-menu-item:hover {
+  background: rgba(117, 151, 232, 0.1);
+}
+
+.kiv-paid-menu-item.active {
+  font-weight: 800;
+}
+
+/* Draft empty state gradient card matching Kira */
+.kiv-empty-draft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 179px;
+  padding: 20px 16px;
+  border-radius: 10px;
+  background: linear-gradient(155deg, rgba(117, 151, 232, 0.22) 0%, rgba(94, 91, 233, 0.2) 100%);
+  text-align: center;
+}
+
+.kiv-empty-draft-title {
+  font-size: 14px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #399cd4 0%, #5e5be9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kiv-empty-draft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.kiv-empty-draft-btn:hover {
+  background: #fff;
+}
+
+/* Invoice cards inside populated columns */
+.kiv-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kiv-card {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #fff;
+  padding: 11px 12px;
+  text-align: left;
+  cursor: pointer;
+  color: #32497f;
+  box-shadow: 0 1px 3px rgba(34, 51, 88, 0.06);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kiv-card:hover {
+  border-color: #9cb4ec;
+  box-shadow: 0 4px 14px rgba(50, 73, 127, 0.12);
+}
+
+.kiv-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kiv-card-cust-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kiv-card-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  flex: none;
+}
+
+.kiv-card-cust {
+  font-size: 13px;
+  font-weight: 700;
+  color: #133463;
+  line-height: 17px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kiv-card-mid {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-left: 30px;
+}
+
+.kiv-card-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7080a5;
+  font-variant-numeric: tabular-nums;
+}
+
+.kiv-card-amt {
+  font-size: 13px;
+  font-weight: 700;
+  color: #133463;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kiv-card-memo {
+  font-size: 11.5px;
+  color: #5b6d99;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kiv-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+  font-size: 11.5px;
+  color: #7080a5;
+}
+
+.kiv-card-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.kiv-col-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5b6d99;
+  font-variant-numeric: tabular-nums;
+}
+
+.kiv-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.kiv-badge.overdue {
+  background: rgba(218, 87, 110, 0.14);
+  color: #da576e;
+}
+
+.kiv-badge.paid {
+  background: rgba(0, 166, 156, 0.12);
+  color: #00746d;
+}
+
+.kiv-badge.voided,
+.kiv-badge.draft {
+  background: #eff2f8;
+  color: #5b6d99;
+}
+
+.kiv-badge-action {
+  border: 0;
+  border-radius: 20px;
+  padding: 2px 9px;
+  background: rgba(0, 166, 156, 0.12);
+  color: #00746d;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.kiv-badge-action:hover {
+  background: #00a69c;
+  color: #fff;
+}
+
+/* ============================================================================
+   2. Invoice Builder & Detail (/invoice/new, /invoice/draft/create, /invoice/:id)
+   ============================================================================ */
+.kib-page {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  color: #32497f;
+  /* Kira' page background (measured 2026-11-14): an opaque 36px checker of 18px squares, #f6f8ff top-left /
+     bottom-right and #f9fdff top-right / bottom-left, under a navy wash rgba(50,73,127,.1) -> .2 down the viewport.
+     Rebuilt in CSS (Kira ships it as a PNG tile). */
+  background-color: #f6f8ff;
+  background-image:
+    linear-gradient(rgba(50, 73, 127, 0.1), rgba(50, 73, 127, 0.2)),
+    repeating-conic-gradient(#f9fdff 0% 25%, #f6f8ff 0% 50%);
+  background-size: 100% 100%, 36px 36px;
+  background-position: 0 0, 0 0;
+  background-repeat: no-repeat, repeat;
+}
+
+.kib-scroll-viewport {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 24px;
+}
+
+.kib-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 84px;
+  margin-bottom: -84px;
+  padding: 16px 0 0;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.kib-topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0 -24px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(235, 238, 248, 0.96) 0%,
+    rgba(235, 238, 248, 0.85) 62%,
+    rgba(235, 238, 248, 0) 100%
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+}
+
+@media (max-width: 820px) {
+  .kib-page {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+  .kib-scroll-viewport {
+    height: auto;
+    overflow: visible;
+    padding: 0 24px 72px;
+  }
+}
+
+.kib-topbar-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1128px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kib-topbar-inner > * {
+  pointer-events: auto;
+}
+
+.kib-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  position: relative;
+}
+
+.kib-status-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #d5dce9;
+  font-size: 12px;
+  font-weight: 800;
+  color: #32497f;
+}
+
+.kib-status-pill.paid {
+  background: rgba(0, 255, 190, 0.22);
+  border-color: rgba(0, 166, 156, 0.35);
+  color: #00746d;
+}
+
+.kib-status-pill.overdue {
+  background: rgba(218, 87, 110, 0.14);
+  border-color: rgba(218, 87, 110, 0.35);
+  color: #da576e;
+}
+
+.kib-status-pill.sent {
+  background: rgba(36, 144, 206, 0.14);
+  border-color: rgba(36, 144, 206, 0.3);
+  color: #166ca2;
+}
+
+.kib-more-menu {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  z-index: 40;
+  min-width: 188px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(34, 51, 88, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kib-more-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kib-more-item:hover {
+  background: #f4f6fb;
+}
+
+.kib-more-item.danger {
+  color: #da576e;
+}
+
+.kib-more-item.warn {
+  color: #dc812d;
+}
+
+.kib-grid {
+  width: 100%;
+  max-width: 1128px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding-top: 92px;
+  padding-bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 744px) 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1180px) {
+  .kib-grid {
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 32vw, 360px);
+  }
+}
+
+@media (max-width: 820px) {
+  .kib-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+  }
+}
+
+.kib-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  padding-bottom: 72px;
+}
+
+/* Card 1 (Meta) & Card 2 (Items/Totals) */
+.kib-doc-card {
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(34, 51, 88, 0.08);
+  overflow: visible;
+}
+
+.kib-doc-navy {
+  height: 92px;
+  padding: 16px 24px 32px;
+  border-radius: 16px 16px 0 0;
+  background: #0d2b68;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.kib-doc-title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.kib-biz-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 36px;
+  padding: 0 12px 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.kib-biz-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.kib-meta-body {
+  position: relative;
+  margin-top: -16px;
+  border-radius: 16px;
+  background: #fff;
+  padding: 24px 32px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .kib-meta-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kib-meta-divider {
+    display: none;
+  }
+}
+
+.kib-meta-divider {
+  width: 1px;
+  align-self: stretch;
+  background: #eaedf2;
+}
+
+.kib-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.kib-field + .kib-field {
+  margin-top: 14px;
+}
+
+.kib-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #32497f;
+}
+
+.kib-input-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  border: 1px solid #d5dce9;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0 10px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.kib-input-shell:focus-within {
+  border-color: #7597e8;
+  box-shadow: 0 0 0 1px #7597e8;
+}
+
+.kib-input-shell input,
+.kib-input-shell select {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.kib-input-shell input::placeholder {
+  color: #8492b2;
+}
+
+.kib-input-shell input:disabled,
+.kib-input-shell select:disabled {
+  color: #7080a5;
+  cursor: default;
+}
+
+.kib-input-icon-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: #4b74d6;
+  cursor: pointer;
+  padding: 3px;
+  border-radius: 6px;
+}
+
+.kib-input-icon-btn:hover {
+  background: rgba(75, 116, 214, 0.1);
+}
+
+.kib-date-overlay {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #32497f;
+  pointer-events: none;
+}
+
+.kib-date-overlay .kib-days {
+  color: #8492b2;
+  margin-left: 6px;
+  font-weight: 400;
+}
+
+.kib-date-native {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Customer avatar badges & selected card */
+.kib-cust-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  flex: none;
+}
+
+.kib-cust-avatar.lg {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+.kib-cust-selected {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 14px 44px 14px 16px;
+  border-radius: 10px;
+  background: #f5f7fb;
+}
+
+.kib-cust-selected-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #133463;
+  line-height: 1.3;
+}
+
+.kib-cust-selected-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #7080a5;
+}
+
+.kib-cust-float-actions {
+  position: absolute;
+  right: -11px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kib-float-circle-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #e6ebf4;
+  border-radius: 50%;
+  background: #fff;
+  color: #5b6d99;
+  box-shadow: 0 2px 6px rgba(34, 51, 88, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.kib-float-circle-btn:hover {
+  color: #133463;
+  border-color: #c2cee5;
+  transform: scale(1.04);
+}
+
+.kib-float-circle-btn.danger:hover {
+  color: #da576e;
+  border-color: #f3c6cf;
+}
+
+/* Searchable Combobox Dropdown (Customer / Item) */
+.kib-combo-wrap {
+  position: relative;
+}
+
+.kib-combo-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 36px;
+  z-index: 40;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e4ebf2;
+  box-shadow: 0 12px 32px rgba(34, 51, 88, 0.2);
+}
+
+.kib-combo-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kib-combo-opt:hover {
+  background: rgba(117, 151, 232, 0.12);
+}
+
+.kib-combo-opt-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.kib-combo-footer-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border: 0;
+  border-top: 1px solid #eef1f7;
+  border-radius: 8px;
+  background: #f5f7fb;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kib-combo-footer-btn:hover {
+  background: #e9eef8;
+}
+
+.kib-plus-mint-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #00e6a8;
+  color: #fff;
+  flex: none;
+}
+
+/* Card 2: Line Items & Summary */
+.kib-items-card {
+  padding: 20px 20px 24px;
+}
+
+.kib-items-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px 105px 108px;
+  gap: 8px;
+  padding: 0 12px 10px 42px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #32497f;
+}
+
+.kib-items-head > :nth-child(2),
+.kib-items-head > :nth-child(3),
+.kib-items-head > :nth-child(4) {
+  text-align: right;
+}
+
+.kib-line-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kib-line-card {
+  position: relative;
+  border-radius: 10px;
+  background: #f5f7fb;
+  padding: 10px 12px 10px 12px;
+  transition: box-shadow 0.16s ease;
+}
+
+.kib-line-card:hover {
+  box-shadow: inset 0 0 0 1px #dde5f3;
+}
+
+.kib-line-top {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 56px 105px 108px;
+  gap: 8px;
+  align-items: center;
+}
+
+.kib-line-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #e3e8f4;
+  color: #7080a5;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.kib-line-cell-input {
+  width: 100%;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: right;
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  -moz-appearance: textfield;
+  appearance: textfield;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.kib-line-cell-input::-webkit-outer-spin-button,
+.kib-line-cell-input::-webkit-inner-spin-button,
+.kib-no-spin::-webkit-outer-spin-button,
+.kib-no-spin::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.kib-no-spin {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.kib-line-cell-input:hover,
+.kib-line-cell-input:focus {
+  background: #fff;
+  border-color: #d5dce9;
+}
+
+.kib-line-subrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0 0 30px;
+}
+
+.kib-line-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #7080a5;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kib-line-cat-pill:hover {
+  background: #e9eef8;
+  color: #32497f;
+}
+
+.kib-line-cat-select {
+  height: 26px;
+  border: 1px solid #d5dce9;
+  border-radius: 6px;
+  background: #fff;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 8px;
+  outline: none;
+}
+
+.kib-line-note-input {
+  flex: 1;
+  min-width: 180px;
+  height: 26px;
+  border: 1px solid #d5dce9;
+  border-radius: 6px;
+  background: #fff;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 0 8px;
+  outline: none;
+}
+
+/* Floating vertical action pill at right edge of line card */
+.kib-line-float-rail {
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e6ebf4;
+  box-shadow: 0 4px 14px rgba(34, 51, 88, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+  z-index: 12;
+}
+
+.kib-line-card:hover .kib-line-float-rail,
+.kib-line-card:focus-within .kib-line-float-rail {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.kib-line-rail-btn {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #5b6d99;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.kib-line-rail-btn:hover {
+  background: #f0f4fb;
+  color: #133463;
+}
+
+.kib-line-rail-btn.danger:hover {
+  background: #fdeff2;
+  color: #da576e;
+}
+
+.kib-line-total {
+  text-align: right;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #133463;
+  font-variant-numeric: tabular-nums;
+  padding-right: 4px;
+}
+
+.kib-items-below-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kib-small-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #eef2f9;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.kib-small-pill-btn:hover {
+  background: #e1e8f4;
+}
+
+.kib-totals-wrap {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.kib-totals-inner {
+  width: 50%;
+  min-width: 290px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kib-subtotal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 13.5px;
+  color: #32497f;
+}
+
+.kib-total-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #f5f7fb;
+  font-size: 14px;
+  font-weight: 800;
+  color: #133463;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Preview Mode Left Cards (matches Kira step_96) */
+.kib-preview-card1 {
+  border-radius: 16px;
+  background: #eef2f8;
+  box-shadow: 0 4px 20px rgba(34, 51, 88, 0.08);
+  overflow: hidden;
+  padding-bottom: 16px;
+}
+
+.kib-preview-banner {
+  min-height: 112px;
+  padding: 24px 32px 38px;
+  color: #fff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  transition: background 0.22s ease;
+}
+
+.kib-preview-brand-name {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.kib-preview-inv-meta {
+  text-align: right;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.kib-preview-inv-meta .kib-pm-date {
+  font-weight: 800;
+}
+
+.kib-preview-inv-meta .kib-pm-num {
+  opacity: 0.85;
+  font-size: 12px;
+}
+
+.kib-preview-summary-sheet {
+  position: relative;
+  margin: -22px 16px 0;
+  padding: 24px 28px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(34, 51, 88, 0.05);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.kib-preview-big-amount {
+  font-size: 36px;
+  font-weight: 800;
+  color: #0d2b68;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.kib-preview-due-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #e9edfb;
+  color: #32497f;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.kib-preview-memo-box {
+  min-height: 92px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #f5f7fb;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #32497f;
+  white-space: pre-wrap;
+}
+
+.kib-preview-card2 {
+  border-radius: 16px;
+  background: #eef2f8;
+  box-shadow: 0 4px 20px rgba(34, 51, 88, 0.08);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kib-preview-items-sheet {
+  border-radius: 12px;
+  background: #fff;
+  padding: 18px 20px;
+}
+
+.kib-preview-table-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 96px 100px;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: #32497f;
+}
+
+.kib-preview-table-row.head {
+  font-size: 12px;
+  font-weight: 700;
+  padding-top: 0;
+  padding-bottom: 10px;
+}
+
+.kib-preview-table-row > :nth-child(2),
+.kib-preview-table-row > :nth-child(3),
+.kib-preview-table-row > :nth-child(4) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.kib-preview-from-to {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.kib-preview-party-box {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.62);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: #32497f;
+}
+
+/* Split Approve Button on Preview bar */
+.kib-split-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  border-radius: 999px;
+  background: #7effde;
+  color: #0b2452;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(11, 36, 82, 0.06);
+}
+
+.kib-split-btn button {
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.kib-split-btn button:hover:not(:disabled) {
+  background: rgba(11, 36, 82, 0.08);
+}
+
+.kib-split-main {
+  padding: 0 14px 0 20px;
+}
+
+.kib-split-caret {
+  width: 34px;
+  border-left: 1px solid rgba(11, 36, 82, 0.14) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Right 3-Tab Drawer Card — stays 100% sticky at top while Left column scrolls */
+.kib-drawer {
+  position: sticky;
+  top: 92px;
+  align-self: start;
+  /* Kira: 600px, but never more than the window minus 167px (max-height: calc(100vh - 167px)). */
+  height: min(600px, calc(100vh - 167px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: #e4ebf6;
+  box-shadow: 0 4px 20px rgba(34, 51, 88, 0.08);
+  overflow: hidden;
+}
+
+@media (max-width: 820px) {
+  .kib-drawer {
+    position: static;
+    height: auto;
+    min-height: auto;
+  }
+}
+
+.kib-drawer-navy {
+  flex: none;
+  height: 99px;
+  padding: 20px 24px 0;
+  background: #0d2b68;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  justify-items: center;
+}
+
+.kib-drawer-scroll {
+  flex: 1;
+  min-height: 0;
+  margin-top: -26px;
+  padding: 0 16px 16px;
+  overflow-y: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.kib-drawer-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.kib-drawer-tab:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.kib-drawer-tab.active {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.kib-drawer-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kib-drawer-card {
+  border-radius: 12px;
+  background: #fff;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(34, 51, 88, 0.08);
+}
+
+.kib-drawer-sheet {
+  position: relative;
+  padding: 24px 20px;
+  border-radius: 12px;
+  background: #fff;
+  min-height: 184px;
+  box-shadow: 0 4px 16px rgba(34, 51, 88, 0.08);
+}
+
+.kib-drawer-empty {
+  min-height: 136px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #5b6d99;
+  font-size: 13.5px;
+  text-align: center;
+}
+
+.kib-brand-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.kib-brand-swatch {
+  height: 76px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.kib-brand-swatch:hover {
+  transform: translateY(-1px);
+}
+
+.kib-brand-swatch.selected {
+  border-color: #00e6a8;
+  box-shadow: 0 0 0 2px rgba(0, 230, 168, 0.25);
+}
+
+/* Segmented View | Edit pill in topbar & View as switcher */
+.kib-view-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid #d9e1f0;
+}
+
+.kib-view-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #5b6d99;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kib-view-seg-btn.active {
+  background: #fff;
+  color: #133463;
+  box-shadow: 0 2px 6px rgba(34, 51, 88, 0.12);
+}
+
+.kib-line-disc-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 118px 108px;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.kib-date-err {
+  margin-top: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #da576e;
+}
+
+/* ============================================================================
+   Kira board parity (recorded 2026-11-14): Overdue column, "Manual Send" chip,
+   no card hover, checkbox customer filter, $0 amount boxes, date range + calendar.
+   ============================================================================ */
+.kiv-board {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.kiv-board.has-voided {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+@media (max-width: 1180px) {
+  .kiv-board,
+  .kiv-board.has-voided {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .kiv-board,
+  .kiv-board.has-voided {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.kiv-card {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  transition: none;
+}
+.kiv-card:hover {
+  border-color: transparent;
+  box-shadow: 0 1px 3px rgba(34, 51, 88, 0.06);
+}
+.kiv-card-head {
+  padding: 10px 8px 2px;
+}
+.kiv-card-mid {
+  padding: 2px 8px 10px 40px;
+}
+.kiv-card-foot {
+  padding: 8px 8px;
+  background: #f4f6fa;
+  font-size: 12px;
+  color: #32497f;
+}
+.kiv-card-num {
+  font-weight: 500;
+}
+.kiv-card-cust {
+  font-weight: 500;
+  font-size: 14px;
+}
+.kiv-card-avatar.round {
+  border-radius: 50%;
+}
+.kiv-chip {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: #d9ecfb;
+  color: #2a5a8c;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.kiv-filter-pop {
+  max-height: none;
+}
+.kiv-acc-sec.open .kiv-acc-btn,
+.kiv-acc-btn.open {
+  background: #f3f5f9;
+}
+.kiv-acc-caret {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e3e8f1;
+  color: #32497f;
+  flex: none;
+}
+.kiv-acc-search-row {
+  padding: 10px 0 8px;
+}
+.kiv-acc-list {
+  max-height: 220px;
+  gap: 0;
+}
+.kiv-acc-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  cursor: pointer;
+  font-size: 14px;
+  color: #32497f;
+}
+.kiv-acc-check-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kiv-acc-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #32497f;
+  cursor: pointer;
+}
+.kiv-acc-input-box.num input {
+  padding-left: 0;
+}
+.kiv-range-inputs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+.kiv-range-inputs input {
+  width: 100%;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid #d5dce9;
+  border-radius: 6px;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+.kiv-range-inputs input:focus {
+  border-color: #5e8be8;
+}
+.kiv-range-inputs span {
+  font-size: 13px;
+  color: #32497f;
+}
+.kiv-cal {
+  padding: 12px 0 8px;
+}
+.kiv-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 600;
+  color: #133463;
+}
+.kiv-cal-head button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #32497f;
+  cursor: pointer;
+}
+.kiv-cal-head button:hover {
+  background: rgba(50, 73, 127, 0.08);
+}
+.kiv-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 4px;
+  margin-top: 12px;
+  text-align: center;
+}
+.kiv-cal-dow {
+  font-size: 12px;
+  font-weight: 600;
+  color: #32497f;
+}
+.kiv-cal-day {
+  justify-self: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #133463;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.kiv-cal-day.out {
+  color: #a3aec6;
+}
+.kiv-cal-day.today {
+  background: #e3e8f1;
+  font-weight: 700;
+}
+.kiv-cal-day.in-range {
+  background: #e6edfb;
+}
+.kiv-cal-day.selected {
+  background: #32497f;
+  color: #fff;
+}
+.kiv-cal-day:hover:not(.selected) {
+  background: rgba(50, 73, 127, 0.1);
+}
+
+/* ============================================================================
+   Kira invoice detail parity (recorded 2026-11-14): Back to Invoices + home,
+   View / Edit toggle, Invoice Details "View as", Payment tab, Send page, dialogs.
+   ============================================================================ */
+.kib-back-group {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 4px 0 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.kib-back-btn,
+.kib-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  border: 0;
+  background: none;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kib-back-btn {
+  padding: 0 10px 0 14px;
+  border-radius: 999px 0 0 999px;
+}
+.kib-home-btn {
+  justify-content: center;
+  width: 32px;
+  border-radius: 50%;
+}
+.kib-back-btn:hover,
+.kib-home-btn:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+.kib-mode-toggle {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.kib-mode-toggle .dgt-toggle-group {
+  --toggle-buttons-background: rgba(255, 255, 255, 0.5);
+  --toggle-buttons-v-padding: 4px;
+  --toggle-buttons-h-padding: 4px;
+  --toggle-buttons-option-color: #32497f;
+  --toggle-buttons-hover-background: rgba(255, 255, 255, 0.6);
+  --toggle-buttons-selection-shadow: 0 1px 3px rgba(50, 73, 127, 0.18);
+}
+.kib-mode-toggle .dgt-toggle-btn {
+  height: 32px;
+  padding: 0 14px;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Invoice Details */
+.kib-details-card {
+  border-radius: 16px;
+  background: #eef2f8;
+  box-shadow: 0 4px 20px rgba(34, 51, 88, 0.08);
+  padding: 20px 32px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.kib-details-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kib-details-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #32497f;
+}
+.kib-viewas {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: #32497f;
+}
+.kib-viewas > span {
+  margin-right: 8px;
+}
+.kib-viewas-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #32497f;
+  cursor: pointer;
+}
+.kib-viewas-btn.on {
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(50, 73, 127, 0.25);
+}
+.kib-details-sheet {
+  border-radius: 12px;
+  background: #fff;
+  padding: 16px 16px 20px;
+}
+.kib-dt-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 120px 112px;
+  gap: 8px;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 14px;
+  color: #32497f;
+}
+.kib-dt-row.journal {
+  grid-template-columns: minmax(0, 1fr) 120px 112px;
+}
+.kib-dt-row > :not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.kib-dt-row.head {
+  padding-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.kib-dt-line {
+  margin-top: 8px;
+  padding: 12px 0;
+  border-radius: 8px;
+  background: #f4f6fa;
+}
+.kib-dt-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-weight: 600;
+  color: #133463;
+}
+.kib-dt-num {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: #e3e8f1;
+  font-size: 10px;
+  font-weight: 700;
+  color: #5b6d99;
+}
+.kib-dt-row .strong {
+  font-weight: 700;
+  color: #133463;
+}
+.kib-dt-row .muted,
+.kib-dt-dims .muted {
+  color: #8492b2;
+}
+.kib-dt-dims {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 10px;
+  padding: 0 16px;
+  font-size: 14px;
+  color: #32497f;
+}
+.kib-dt-dims.indent {
+  padding-left: 42px;
+}
+.kib-dt-dims > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.kib-dt-dims > span + span {
+  padding-left: 24px;
+  border-left: 1px solid #dfe4ee;
+}
+.kib-dt-total {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  margin: 12px 0 0 auto;
+  width: 50%;
+  padding: 12px 16px 0;
+  border-top: 1px solid #eef1f6;
+  font-size: 14px;
+  color: #32497f;
+}
+.kib-dt-total > span:last-child {
+  text-align: right;
+  font-weight: 700;
+  color: #133463;
+  font-variant-numeric: tabular-nums;
+}
+.kib-dt-total.sub {
+  border-top: 0;
+  padding-top: 4px;
+  margin-top: 4px;
+}
+.kib-dt-total.sub > span:last-child {
+  font-weight: 500;
+  color: #32497f;
+}
+.kib-dt-jtotals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px 112px;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0 16px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+  color: #133463;
+  font-variant-numeric: tabular-nums;
+}
+.kib-dt-jtotals small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #7080a5;
+}
+.kib-dt-balance {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-self: end;
+  gap: 4px;
+}
+.kib-dt-balance.ok {
+  color: #00a69c;
+}
+.kib-dt-balance.off {
+  color: #da576e;
+}
+
+/* Sidebar: four tabs on a posted invoice */
+.kib-drawer-navy.four {
+  grid-template-columns: repeat(4, 1fr);
+  padding: 20px 16px 0;
+}
+.kib-drawer-navy.four .kib-drawer-tab {
+  width: 62px;
+}
+.kib-pay-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #32497f;
+}
+.kib-pay-cust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: #f4f6fa;
+  text-align: left;
+  cursor: pointer;
+}
+.kib-pay-cust-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  color: #133463;
+}
+.kib-pay-cust-text b {
+  font-size: 17px;
+  font-weight: 600;
+}
+.kib-pay-cust-text small {
+  font-size: 13px;
+  color: #32497f;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kib-pay-chev {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #eaedf2;
+  color: #5b6d99;
+}
+.kib-pay-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: #f4f6fa;
+  font-size: 13px;
+  color: #32497f;
+}
+.kib-pay-link span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.kib-pay-link button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: #32497f;
+  cursor: pointer;
+}
+.kib-pay-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #fde3bf;
+  font-size: 12px;
+  line-height: 16px;
+  color: #32497f;
+}
+.kib-pay-warn svg {
+  flex: none;
+  margin-top: 1px;
+}
+.kib-pdf-thumb {
+  display: block;
+  overflow: hidden;
+  height: 96px;
+  border-radius: 8px 8px 0 0;
+  background: #eef2f8;
+  text-decoration: none;
+}
+.kib-pdf-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  height: 58px;
+  padding: 12px 14px;
+  color: #fff;
+}
+.kib-pdf-banner span {
+  font-size: 13px;
+  font-weight: 700;
+}
+.kib-pdf-banner small {
+  font-size: 7px;
+  line-height: 9px;
+  text-align: right;
+  opacity: 0.85;
+}
+.kib-pdf-sheet {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -14px 12px 0;
+  padding: 8px 10px;
+  border-radius: 6px 6px 0 0;
+  background: #fff;
+  color: #5b6d99;
+}
+.kib-pdf-sheet b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.kib-pdf-sheet small {
+  max-width: 50%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 7px;
+}
+.kib-pdf-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: #f4f6fa;
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.kib-pdf-download:hover {
+  background: #eaedf2;
+}
+.kib-ins-row {
+  display: grid;
+  grid-template-columns: 44px 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 13px;
+  color: #133463;
+  cursor: pointer;
+}
+.kib-ins-row:hover .kib-ins-name {
+  text-decoration: underline;
+}
+.kib-ins-date {
+  font-weight: 600;
+}
+.kib-ins-name {
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.kib-ins-amt {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.kib-cust-avatar.sm {
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+}
+
+/* Send page */
+.kib-email-card {
+  border-radius: 16px;
+  background: #3f7f98;
+  box-shadow: 0 4px 20px rgba(34, 51, 88, 0.08);
+  padding: 0 16px 16px;
+}
+.kib-email-head {
+  padding: 16px 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+.kib-email-frame {
+  border-radius: 4px;
+  background: #eaf3fd;
+  padding: 16px 0 24px;
+}
+.kib-email-doc {
+  width: min(452px, calc(100% - 32px));
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #dfe6f0;
+  border-radius: 10px;
+  background: #fff;
+}
+.kib-email-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 64px;
+  color: #fff;
+}
+.kib-email-meta {
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+}
+.kib-email-meta b {
+  font-size: 14px;
+}
+.kib-email-company {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 22px;
+  font-weight: 800;
+}
+.kib-email-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: -48px 24px 0;
+  padding: 24px;
+  border: 1px solid #dfe6f0;
+  border-radius: 10px;
+  background: #fff;
+}
+.kib-email-review {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 0;
+  border-radius: 999px;
+  background: #8ff8de;
+  color: #32497f;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.kib-email-memo {
+  margin: 24px;
+  padding: 24px;
+  border-radius: 10px;
+  background: #f4f6fa;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 20px;
+  color: #32497f;
+}
+.kib-email-foot {
+  width: min(452px, calc(100% - 32px));
+  margin: 18px auto 0;
+  font-size: 11px;
+  color: #5b6d99;
+}
+.kib-email-form .kib-pay-title {
+  margin-bottom: 14px;
+}
+.kib-ef-label {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 4px;
+  font-size: 12px;
+  color: #32497f;
+}
+.kib-ef-ccbcc {
+  display: inline-flex;
+  gap: 8px;
+}
+.kib-ef-ccbcc button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 12px;
+  color: #8492b2;
+  cursor: pointer;
+}
+.kib-ef-ccbcc button.on {
+  color: #32497f;
+  font-weight: 700;
+}
+.kib-ef-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid #d5dce9;
+  border-radius: 6px;
+}
+.kib-ef-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eaedf2;
+  font-size: 11.5px;
+  color: #32497f;
+}
+.kib-ef-chip button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #5b6d99;
+  cursor: pointer;
+}
+.kib-ef-chips input {
+  flex: 1;
+  min-width: 80px;
+  border: 0;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: #32497f;
+}
+.kib-ef-input,
+.kib-ef-memo {
+  width: 100%;
+  border: 1px solid #d5dce9;
+  border-radius: 6px;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #32497f;
+  outline: none;
+}
+.kib-ef-input {
+  height: 36px;
+}
+.kib-ef-memo {
+  margin-top: 12px;
+  line-height: 18px;
+  resize: vertical;
+}
+.kib-ef-input:focus,
+.kib-ef-memo:focus,
+.kib-ef-chips:focus-within {
+  border-color: #5e8be8;
+}
+
+/* Kira form dialogs: Mark as Paid / Void Invoice */
+.kid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(225, 232, 244, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.kid-dialog {
+  width: 600px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(#2b8fd0 0 114px, #f4f6fa 114px);
+  box-shadow: 0 16px 48px rgba(34, 51, 88, 0.3);
+}
+.kid-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 24px 18px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+.kid-card {
+  margin: 0 24px;
+  padding: 20px 24px 24px;
+  border-radius: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.kid-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  color: #133463;
+}
+.kid-field em {
+  font-style: normal;
+  color: #8492b2;
+}
+.kid-field input,
+.kid-field select,
+.kid-field textarea {
+  width: 100%;
+  border: 1px solid #c9d2e3;
+  border-radius: 6px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #133463;
+  background: #fff;
+  outline: none;
+}
+.kid-field input,
+.kid-field select {
+  height: 32px;
+}
+.kid-field textarea {
+  padding: 8px;
+  resize: vertical;
+}
+.kid-field input:focus,
+.kid-field select:focus,
+.kid-field textarea:focus {
+  border-color: #5e8be8;
+}
+.kid-field.invalid input {
+  border-color: #f2a65a;
+  color: #8492b2;
+}
+.kid-date-wrap {
+  position: relative;
+  display: block;
+}
+.kid-today {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #eaedf2;
+  font-size: 10px;
+  font-weight: 700;
+  color: #32497f;
+  pointer-events: none;
+}
+.kid-error {
+  margin-top: -12px;
+  font-size: 15px;
+  color: #133463;
+}
+.kid-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 40px 30px;
+  font-size: 12px;
+  color: #32497f;
+}
+.kid-note svg {
+  flex: none;
+}
+.kid-foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #fff;
+}
+.kid-cancel {
+  border: 0;
+  background: none;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #133463;
+  cursor: pointer;
+}
+.kid-confirm {
+  height: 40px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kid-confirm.paid {
+  background: #00ffbe;
+  color: #133463;
+}
+.kid-confirm.void {
+  background: #ff9f43;
+  color: #fff;
+}
+.kid-confirm:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 640px) {
+  .kib-mode-toggle {
+    position: static;
+    transform: none;
+  }
+  .kib-dt-row {
+    grid-template-columns: minmax(0, 1fr) 40px 80px 80px;
+  }
+  .kib-dt-dims {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .kib-dt-dims > span + span {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ============================================================================
+   Invoice builder measured against Kira' /invoice/draft/create at 1600x1000
+   (Invoice detail layout styles).
+   ============================================================================ */
+.kib-grid {
+  padding-top: 107px;
+}
+.kib-drawer {
+  top: 107px;
+}
+.kib-doc-card {
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+}
+/* banner 744x76, padding 12 16 24; white body overlaps it by 12 */
+.kib-doc-navy {
+  height: 76px;
+  padding: 12px 16px 24px;
+  align-items: flex-start;
+}
+.kib-doc-title-badge {
+  gap: 8px;
+  height: 41px;
+  padding: 8px 8px 8px 4px;
+  border-radius: 8px;
+  background: #3c7f99;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 25px;
+  letter-spacing: 0;
+}
+.kib-biz-pill {
+  gap: 8px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #3c7f99;
+  font-size: 14px;
+  font-weight: 400;
+}
+.kib-biz-pill:hover {
+  background: #36748c;
+}
+.kib-biz-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: #1c2b3d;
+  color: #e9c46a;
+  font-size: 12px;
+  font-weight: 800;
+}
+.kib-meta-body {
+  margin-top: -12px;
+  padding: 24px;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+  column-gap: 39.5px;
+  gap: 0 39.5px;
+}
+.kib-meta-body > div:not(.kib-meta-divider) {
+  padding: 0 8px;
+}
+.kib-meta-divider {
+  display: block;
+  width: 1px;
+  align-self: stretch;
+  background: #d6dbe5;
+}
+.kib-field {
+  gap: 0;
+}
+.kib-field + .kib-field {
+  margin-top: 16px;
+}
+.kib-label {
+  padding-bottom: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #32497f;
+}
+.kib-input-shell {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid #c1c8d9;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.kib-input-shell input,
+.kib-input-shell select,
+.kib-date-overlay {
+  font-size: 14px;
+  font-weight: 400;
+  color: #32497f;
+}
+.kib-input-shell input::placeholder,
+.kib-line-cell-input::placeholder {
+  color: #98a4bf;
+}
+.kib-date-overlay .kib-days {
+  margin-left: 8px;
+  font-size: 12px;
+  color: #8492b2;
+}
+.kib-input-icon-btn {
+  color: #32497f;
+  padding: 0;
+}
+.kib-input-icon-btn:hover {
+  background: transparent;
+}
+
+/* items card: 12px under the first card, 16px padding */
+.kib-items-card {
+  margin-top: -8px;
+  padding: 16px;
+  overflow: hidden;
+}
+.kib-items-head {
+  grid-template-columns: minmax(0, 1fr) 56px 105px 108px;
+  gap: 8px;
+  padding: 0 8px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 15px;
+}
+.kib-items-head > :first-child {
+  padding-left: 2px;
+}
+.kib-items-head > :not(:first-child) {
+  text-align: right;
+  padding-right: 8px;
+}
+.kib-line-list {
+  gap: 8px;
+  margin-top: 8px;
+}
+.kib-line-card {
+  padding: 8px;
+  border-radius: 8px;
+  background: #f5f6f9;
+}
+.kib-line-card:hover {
+  box-shadow: none;
+}
+.kib-line-top {
+  grid-template-columns: 16px minmax(0, 1fr) 56px 105px 100px;
+  gap: 8px;
+}
+.kib-line-num {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: #d6dbe5;
+  color: #32497f;
+  font-size: 10px;
+  font-weight: 400;
+}
+.kib-line-top .kib-input-shell {
+  border-color: #c1c8d9;
+}
+.kib-line-cell-input {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid #c1c8d9;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  font-weight: 400;
+  color: #32497f;
+}
+.kib-line-cell-input[data-empty] {
+  border-color: transparent;
+  background: transparent;
+  color: #98a4bf;
+}
+.kib-line-total {
+  padding-right: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #133463;
+}
+.kib-line-total.is-zero {
+  color: #5b6d99;
+}
+.kib-line-subrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px 105px 100px;
+  gap: 8px;
+  padding: 8px 0 0 24px;
+}
+.kib-line-subrow > .kib-line-note-input {
+  grid-column: 1 / -1;
+}
+.kib-line-cat-pill {
+  width: 100%;
+  height: 32px;
+  gap: 7px;
+  padding: 4px 32px 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #32497f;
+  font-size: 12px;
+  font-weight: 400;
+}
+.kib-line-cat-pill .is-placeholder,
+.kib-line-cat-pill svg {
+  color: #98a4bf;
+}
+.kib-line-cat-pill:hover {
+  background: transparent;
+  border-color: transparent;
+}
+.kib-line-cat-select {
+  height: 32px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+/* row actions: a 40x108 white pill straddling the card's right edge */
+.kib-line-float-rail {
+  right: -30px;
+  top: 20px;
+  transform: none;
+  gap: 2px;
+  padding: 4px;
+  border: 0;
+  border-radius: 32px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+}
+.kib-line-card:hover .kib-line-float-rail {
+  opacity: 1;
+  pointer-events: auto;
+}
+.kib-items-card:has(.kib-line-card:hover) {
+  overflow: visible;
+}
+.kib-line-rail-btn {
+  width: 32px;
+  height: 32px;
+  color: #8492b2;
+}
+/* Add Line Item, then Subtotal 24px lower on the right */
+.kib-items-below-row {
+  margin-top: 10px;
+  padding-right: 16px;
+  align-items: flex-start;
+}
+.kib-subtotal-row {
+  width: 400px;
+  max-width: 60%;
+  margin-top: 24px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 17px;
+  color: #32497f;
+}
+.kib-small-pill-btn {
+  gap: 4px;
+  height: 24px;
+  padding: 0 12px 0 8px;
+  border-radius: 30px;
+  background: rgba(50, 73, 127, 0.05);
+  font-size: 12px;
+  font-weight: 800;
+}
+.kib-small-pill-btn:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.kib-add-discount-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 9px;
+  padding-top: 2px;
+}
+.kib-add-discount-row .kib-small-pill-btn {
+  gap: 2px;
+  padding: 0 16px;
+}
+/* Kira' customer box sits 2px lower than the other fields */
+.kib-meta-body > div:first-child .kib-field > .kib-combo-wrap {
+  margin-top: 2px;
+}
+/* totals: a separate white band under the lines, box 432x49 on the right */
+.kib-totals-wrap {
+  margin: 16px -16px -16px;
+  padding: 0 16px 16px;
+  box-shadow: inset 0 1px 0 #eef0f5;
+  align-items: flex-end;
+}
+.kib-totals-inner {
+  width: 432px;
+  max-width: 100%;
+  min-width: 0;
+}
+.kib-total-box {
+  height: 49px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f5f6f9;
+  font-size: 13px;
+  font-weight: 800;
+  color: #32497f;
+}
+.kib-total-box {
+  align-items: flex-start;
+}
+.kib-total-box > span {
+  line-height: 17px;
+}
+.kib-line-cat-pill {
+  gap: 6px;
+  line-height: 16px;
+}
+.kib-total-box > span:last-child {
+  padding-left: 8px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.kib-totals-inner > .kib-subtotal-row {
+  width: auto;
+  max-width: none;
+  margin-top: 0;
+  padding: 0 16px;
+}
+
+/* sidebar: #3c7f99 head 99px, tabs 80x35, white card 200px */
+.kib-drawer-navy {
+  background: #3c7f99;
+  padding: 16px 36px 0;
+}
+.kib-drawer-tab {
+  width: 80px;
+  height: 35px;
+  border: 0;
+  border-radius: 20px;
+  color: #fff;
+}
+.kib-drawer-tab svg {
+  width: 24px;
+  height: 24px;
+}
+.kib-drawer-tab.active {
+  background: rgba(255, 255, 255, 0.2);
+  border: 0;
+}
+.kib-drawer-scroll {
+  margin-top: -27px;
+}
+.kib-drawer-sheet {
+  min-height: 200px;
+  padding: 24px 16px;
+  border-radius: 8px;
+}
+.kib-drawer-empty {
+  min-height: 152px;
+  gap: 12px;
+  color: #7080a5;
+  font-size: 13px;
+  font-weight: 500;
+}
+.kib-drawer-empty svg {
+  width: 32px;
+  height: 32px;
+}
+@media (max-width: 640px) {
+  .kib-meta-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kib-meta-divider {
+    display: none;
+  }
+  .kib-line-float-rail {
+    right: 4px;
+  }
+  .kib-subtotal-row {
+    max-width: none;
+  }
+}
+
+/* The user's own Kira account (no custom banner artwork or logo), measured 2026-11-14:
+   banner #0c2a66, badge / company pill / sidebar head #122f6a, pill 35px tall with name + 16px pencil. */
+.kib-doc-title-badge,
+.kib-biz-pill {
+  background: #122f6a;
+}
+.kib-biz-pill {
+  height: 35px;
+  margin-top: 3px;
+  gap: 28px;
+}
+.kib-biz-pill:hover {
+  background: #1a3874;
+}
+.kib-drawer-navy {
+  background: #122f6a;
+}
+.kib-drawer-tab.active {
+  backdrop-filter: blur(40px);
+}
+
+/* Kira' top band: a flat 72px strip, rgba(255,255,255,.3) + blur(20px) (no fade); ⋮ is a 40px circle at 30% white with a 20px icon. */
+.kib-topbar::before {
+  inset: 0 -24px auto;
+  height: 72px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.kib-actions > button[aria-label="More Actions"] {
+  background: rgba(255, 255, 255, 0.3);
+}
+.kib-actions > button[aria-label="More Actions"] svg {
+  width: 20px;
+  height: 20px;
+}
+.kib-add-discount-row .kib-small-pill-btn {
+  gap: 4px;
+}
+.kib-add-discount-row .kib-small-pill-btn svg {
+  width: 16px;
+  height: 16px;
+  margin-left: -4px;
+}
+
+/* ============================================================================
+   Kira' Invoice Profile modal (measured 2026-11-14 at 1600x1000): 600x645, header #2490ce 120px,
+   body #f5f6f9 with white cards r16, footer white 72px with the #e7f5ff note, Cancel / green Save.
+   ============================================================================ */
+.kip-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(225, 232, 244, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.kip-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 600px;
+  max-width: 100%;
+  height: 645px;
+  max-height: calc(100vh - 32px);
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(#2490ce 0 120px, #f5f6f9 120px);
+  box-shadow: 0 16px 48px rgba(34, 51, 88, 0.3);
+  color: #32497f;
+  font-family: inherit;
+}
+.kip-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 73px;
+  padding: 0 24px 0 26px;
+  flex: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+}
+.kip-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: scroll;
+  /* Kira keeps a 16px scrollbar gutter on the right, so the cards are 536 wide and the inputs 232 */
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.kip-card {
+  flex: none;
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+}
+.kip-card:last-child {
+  margin-bottom: 16px;
+}
+.kip-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 22px;
+  color: #32497f;
+}
+.kip-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 11px 24px;
+}
+.kip-col {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.kip-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.kip-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: #32497f;
+}
+.kip-field > span {
+  padding-bottom: 7px;
+}
+.kip-field em {
+  font-style: normal;
+  color: #8492b2;
+}
+.kip-field input,
+.kip-field select {
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid #c1c8d9;
+  border-radius: 8px;
+  background: #fff;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.kip-field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%2332497f' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 28px;
+}
+.kip-field input::placeholder {
+  color: #98a4bf;
+}
+.kip-field input:focus,
+.kip-field select:focus {
+  border-color: #a3baf0;
+  box-shadow: 0 0 0 1px #a3baf0;
+}
+.kip-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 98px;
+  padding: 0 12px;
+  border: 1px dashed #9aa8c7;
+  border-radius: 8px;
+  background: #f5f6f9;
+}
+.kip-logo.has-logo {
+  justify-content: center;
+}
+.kip-logo img {
+  max-width: 100%;
+  max-height: 80px;
+  object-fit: contain;
+}
+.kip-upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 12px 0 8px;
+  border: 0;
+  border-radius: 30px;
+  background: transparent;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kip-upload:hover {
+  background: rgba(50, 73, 127, 0.06);
+}
+.kip-logo-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #32497f;
+  box-shadow: 0 1px 4px rgba(50, 73, 127, 0.25);
+  cursor: pointer;
+}
+.kip-text {
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 17px;
+  color: #32497f;
+}
+.kip-bank {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #f5f6f9;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.kip-bank > span:nth-child(2) {
+  flex: 1;
+}
+.kip-bank-plus {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #00ffbe;
+  color: #133463;
+}
+.kip-foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 72px;
+  padding: 0 24px;
+  flex: none;
+  background: #fff;
+}
+.kip-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 210px;
+  margin-right: auto;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #e7f5ff;
+  font-size: 12px;
+  line-height: 15px;
+  color: #5b6d99;
+}
+.kip-note svg {
+  flex: none;
+}
+.kip-error {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 74px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fdeff2;
+  color: #b23a52;
+  font-size: 12px;
+}
+.kip-cancel,
+.kip-save {
+  height: 40px;
+  border: 0;
+  border-radius: 32px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kip-cancel {
+  width: 92px;
+  background: rgba(50, 73, 127, 0.05);
+  color: #133463;
+}
+.kip-save {
+  width: 79px;
+  background: #00ffbe;
+  color: #133463;
+}
+.kip-cancel:disabled,
+.kip-save:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@media (max-width: 640px) {
+  .kip-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kip-note {
+    display: none;
+  }
+}
+
+.kip-body::-webkit-scrollbar {
+  width: 16px;
+}
+.kip-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.kip-body::-webkit-scrollbar-thumb {
+  border: 4px solid transparent;
+  border-radius: 8px;
+  background: #c9d0de padding-box;
+}
+.kip-card:first-child {
+  margin-top: 0;
+}
+
+/* final 1-3px alignment against Kira' measured boxes */
+.kip-card-title {
+  margin-bottom: 11.5px;
+}
+.kip-body {
+  gap: 12px;
+}
+.kip-foot {
+  align-items: flex-start;
+  padding-top: 16.5px;
+  gap: 7px;
+}
+.kip-note {
+  margin-top: 0;
+}
+.kip-logo {
+  padding-left: 12px;
+}
+.kip-upload {
+  gap: 4px;
+  padding: 0 12px 0 8px;
+  margin-left: -0.5px;
+}
+
+/* Invoices board on Kira' shared board (bills-board.css kbb- classes), measured 2026-11-26 at 1266x537
+   in the user's company and the sandbox client. Invoice-only parts use kivb-. */
+.kivb-card {
+  transition: box-shadow 0.15s ease-in-out;
+}
+.kivb-card:hover {
+  box-shadow: 0 0 10px rgba(50, 73, 127, 0.3);
+}
+.kivb-chip-manual {
+  background: #d0ebff;
+}
+.kbb-chip.kivb-chip-void {
+  background: #eaedf2;
+}
+/* the date strip under a card: 32px (taller when the text wraps), #f5f6f9, icon 16 + 8 + text */
+.kivb-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 0 0 8px 8px;
+  background: #f5f6f9;
+  color: #32497f;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.kivb-card-foot svg {
+  flex: none;
+}
+.kbb-col-total.kivb-col-total {
+  color: #5b6d99;
+}
+/* An empty Draft column reaches the board's bottom; the panel inside fills it, content centred. */
+.kbb-col.kivb-col-draft-empty {
+  align-self: stretch;
+}
+.kivb-draft-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+.kivb-draft-empty {
+  height: 100%;
+  margin: 0 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  border-radius: 8px;
+  background: linear-gradient(84deg, rgba(57, 156, 212, 0.1) -4.07%, rgba(94, 91, 233, 0.1) 95.1%);
+}
+.kivb-draft-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  align-self: stretch;
+}
+.kivb-draft-lead svg {
+  flex: none;
+}
+.kivb-draft-title {
+  align-self: stretch;
+  background: linear-gradient(84deg, #399cd4 -4.07%, #5e5be9 95.1%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 25px;
+  text-align: center;
+}
+.kivb-draft-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.4);
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.275s;
+}
+.kivb-draft-btn:hover {
+  background: #f5f6f9;
+}
+.kivb-draft-btn:focus-visible {
+  outline: 2px solid #5e8be8;
+  outline-offset: 1px;
+}
+a.kira-pill-btn {
+  text-decoration: none;
+}
+
+/* Create Invoice (/invoice/draft/create), re-measured in the user's Kira 2026-11-26 at 1266x537. */
+/* a lone "Back to Invoices" button: 32px, white 40%, 0 16px, 20px arrow pulled 3px left, 4px gap, 14/800 */
+.kib-back-solo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.4);
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.275s;
+}
+.kib-back-solo svg {
+  flex: none;
+  margin-left: -3px;
+}
+.kib-back-solo:hover {
+  background: #f5f6f9;
+}
+/* Due Date's "(30 days)": 13px #8492b2, always 100px from the box's left, 8px down */
+.kib-date-overlay .kib-days {
+  position: absolute;
+  left: 99.33px;
+  top: 7.33px;
+  margin-left: 0;
+  font-size: 13px;
+  line-height: normal;
+  color: #8492b2;
+  white-space: nowrap;
+}
+/* the calendar icon sits 6px in from the box's right edge */
+.kib-date-overlay > svg {
+  margin-right: -2.67px;
+}
+/* sidebar: no drop shadow on the panel or its white card; the panel blurs what's behind it */
+.kib-page.is-new .kib-drawer {
+  box-shadow: none;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+.kib-page.is-new .kib-drawer-sheet {
+  box-shadow: none;
+}
+/* Kira' menu (⋮ › Delete… on Create Invoice): white, radius 8, soft 12px glow, 12px rows of 14/800 with a 20px icon */
+.kib-more-menu.kib-menu-kira {
+  min-width: 140px;
+  padding: 0;
+  gap: 0;
+  border-radius: 8px;
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.2);
+  overflow: hidden;
+}
+.kib-menu-kira .kib-more-item {
+  height: auto;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  white-space: nowrap;
+}
+.kib-menu-kira .kib-more-item svg {
+  flex: none;
+}
+.kib-menu-kira .kib-more-item:hover,
+.kib-menu-kira .kib-more-item:focus-visible {
+  background: rgba(50, 73, 127, 0.05);
+  outline: none;
+}

@@ -1,0 +1,80 @@
+/* Kira' group heading icon → chevron (AccountingApplication ._fcc5881/._40a5e66/._db1cd78, ._b6e3b31.collapsing:hover;
+   SchedulesApplication tr.group-header .categoryIcon/.expandButton). */
+.kg-head {
+  cursor: ns-resize;
+}
+.kg-toggle {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
+}
+.kg-toggle:focus-visible {
+  outline: 2px solid #7597e8;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.kg-icon {
+  display: flex;
+}
+.kg-chev {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #32497f;
+  background: #f5f6f9;
+  cursor: pointer;
+}
+.kg-chev svg {
+  width: 16px;
+  height: 16px;
+  transform: rotate(0);
+  transition: transform 0.2s ease-in-out;
+}
+.kg-head.collapsed .kg-chev svg {
+  transform: rotate(-90deg);
+}
+
+/* swap */
+.kg-head:hover .kg-toggle.swap .kg-chev,
+.kg-toggle.swap:focus-visible .kg-chev {
+  display: flex;
+}
+.kg-head:hover .kg-toggle.swap .kg-icon,
+.kg-toggle.swap:focus-visible .kg-icon {
+  display: none;
+}
+
+/* fade */
+.kg-toggle.fade .kg-chev {
+  position: absolute;
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.kg-toggle.fade .kg-icon {
+  opacity: 1;
+  transition: opacity 0.2s;
+}
+:is(.kg-head.collapsed, .kg-head:hover) .kg-toggle.fade .kg-chev,
+.kg-toggle.fade:focus-visible .kg-chev {
+  opacity: 1;
+  pointer-events: auto;
+}
+:is(.kg-head.collapsed, .kg-head:hover) .kg-toggle.fade .kg-icon,
+.kg-toggle.fade:focus-visible .kg-icon {
+  opacity: 0;
+  pointer-events: none;
+}

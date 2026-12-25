@@ -1,0 +1,1709 @@
+/* Kira' Schedules (SchedulesApplication; measured on the demo client at 1400×900, 2026-11-20). */
+
+/* ---- the list page ---------------------------------------------------------------------------------------------- */
+.sc-page {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  min-height: 100%;
+  color: #32497f;
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+}
+.sc-cards {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 13px;
+  width: 232px;
+}
+.sc-card {
+  box-sizing: border-box;
+  height: 141px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(50, 73, 127, 0.06);
+}
+.sc-card.skeleton {
+  background: rgba(255, 255, 255, 0.6);
+}
+.sc-card-head,
+.sc-card-sub {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sc-card-head b {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 20px;
+}
+.sc-card-sub {
+  color: rgb(91, 109, 153);
+  font-size: 12px;
+  line-height: 16px;
+}
+.sc-card-bars {
+  display: block;
+  margin-top: 14px;
+}
+.sc-card-bars .sc-bar-hit {
+  cursor: pointer;
+}
+.sc-card.soon {
+  height: auto;
+  min-height: 132px;
+}
+.sc-soon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 55px;
+  margin-top: 24px;
+  border-bottom: 1px dashed #d6dbe5;
+  color: rgb(214, 219, 229);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.sc-panel {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 24px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(50, 73, 127, 0.06);
+}
+.sc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 58px;
+  padding: 0 16px;
+  border-bottom: 1px solid #eaedf2;
+}
+.sc-tool {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #32497f;
+  background: none;
+  cursor: pointer;
+}
+.sc-tool:hover {
+  background: rgba(50, 73, 127, 0.05);
+}
+.sc-filter {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 4px 8px;
+  border-radius: 24px;
+  color: #98a4bf;
+  background: rgba(50, 73, 127, 0.05);
+}
+.sc-filter svg path {
+  stroke-width: 1.5;
+}
+.sc-filter input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  color: #32497f;
+  background: none;
+  font: 400 14px Avenir, Helvetica, Arial, sans-serif;
+}
+.sc-filter input::placeholder {
+  color: #98a4bf;
+}
+.sc-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 99px;
+  background: rgba(50, 73, 127, 0.05);
+}
+.sc-seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #7080a5;
+  background: none;
+  cursor: pointer;
+}
+.sc-seg button.active {
+  color: #32497f;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(50, 73, 127, 0.4);
+}
+.sc-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 64px 24px;
+  color: #8492b2;
+  font-size: 14px;
+  text-align: center;
+}
+.sc-empty b {
+  color: #32497f;
+  font-size: 16px;
+}
+
+.sc-group + .sc-group {
+  margin-top: 40px;
+}
+.sc-group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 14px 8px 16px;
+}
+.sc-group-head .cm-icon {
+  border-radius: 8px;
+}
+.sc-group-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.sc-group-name small {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+}
+.sc-group-name button {
+  align-self: flex-start;
+  padding: 0 2px;
+  margin-left: -2px;
+  border: 0;
+  border-radius: 4px;
+  color: #32497f;
+  background: none;
+  font: 800 14px/19px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.sc-group-name button:hover {
+  background: rgba(50, 73, 127, 0.05);
+}
+.sc-group-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 14px;
+  line-height: 19px;
+}
+.sc-group-total b {
+  font-weight: 800;
+}
+.sc-group-total small {
+  color: #8492b2;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.sc-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.sc-table th {
+  padding: 12px 8px 8px;
+  border-bottom: 1px solid #eaedf2;
+  color: rgb(152, 164, 191);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 14px;
+  text-align: left;
+}
+.sc-table th:first-child {
+  width: 30%;
+  padding-left: 16px;
+}
+.sc-table th:nth-child(2) {
+  width: 27%;
+}
+.sc-table th:last-child {
+  width: 356px;
+  padding-right: 16px;
+}
+.sc-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.sc-sort svg.down {
+  transform: rotate(180deg);
+}
+.sc-th-tl {
+  white-space: nowrap;
+}
+.sc-th-tl span:last-child {
+  float: right;
+  margin-right: 12px;
+}
+.sc-table td {
+  height: 69px;
+  padding: 0 8px;
+  border-bottom: 1px solid #eaedf2;
+  vertical-align: middle;
+}
+.sc-table td:first-child {
+  padding-left: 16px;
+}
+.sc-table td:last-child {
+  padding-right: 16px;
+}
+.sc-table tbody tr {
+  cursor: pointer;
+}
+.sc-table tbody tr:hover td {
+  background: rgba(50, 73, 127, 0.02);
+}
+.sc-desc {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.sc-desc > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sc-desc b {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-desc small {
+  color: rgb(152, 164, 191);
+  font-size: 12px;
+  line-height: 16px;
+}
+.sc-party-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: #fff;
+  font-weight: 800;
+}
+.sc-related {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 19px;
+}
+.sc-related span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-related .cm-icon {
+  color: #32497f;
+  background: none !important;
+}
+.sc-related .cm-icon svg * {
+  stroke: #32497f;
+}
+.sc-noicon {
+  display: inline-block;
+  flex: none;
+  border-radius: 8px;
+  background: #eaedf2;
+}
+
+/* start → end pill */
+.sc-timeline {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 340px;
+  height: 49px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(50, 73, 127, 0.03);
+}
+.sc-tl-col {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 16px;
+}
+.sc-tl-col.right {
+  align-items: flex-end;
+}
+.sc-tl-col b {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+}
+.sc-tl-col b.blue {
+  color: rgb(117, 151, 232);
+}
+.sc-tl-mid {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding-top: 2px;
+}
+.sc-tl-mid small {
+  font-size: 12px;
+  line-height: 16px;
+}
+.sc-tl-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  height: 12px;
+}
+.sc-tl-track em {
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #d6dbe5;
+}
+.sc-tl-bar {
+  position: relative;
+  flex: none;
+  min-width: 12px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(60, 232, 169);
+}
+.sc-tl-bar.prepaid {
+  background: linear-gradient(90deg, #f5e05a, rgb(60, 232, 169));
+}
+.sc-tl-bar i {
+  position: absolute;
+  top: -3px;
+  right: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgb(60, 232, 169);
+}
+
+/* ---- New Schedule ----------------------------------------------------------------------------------------------- */
+.ns-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(234, 237, 242, 0.55);
+  backdrop-filter: blur(14px);
+}
+.ns-modal {
+  display: flex;
+  flex-direction: column;
+  width: 686px;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  border-radius: 16px;
+  color: #32497f;
+  background: #eef1f6;
+  box-shadow: 0 20px 60px rgba(50, 73, 127, 0.25);
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+}
+.ns-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 117px;
+  box-sizing: border-box;
+  padding: 26px 24px 0;
+  margin-bottom: -54px;
+  color: #fff;
+  background: rgb(38, 144, 206);
+}
+.ns-head > svg {
+  flex: none;
+  margin-top: 4px;
+}
+.ns-head span {
+  display: flex;
+  flex-direction: column;
+}
+.ns-head b {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 25px;
+}
+.ns-head small {
+  font-size: 12px;
+  line-height: 16px;
+}
+.ns-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding: 16px 16px 20px;
+  overflow-y: auto;
+}
+.ns-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid rgba(50, 73, 127, 0.25);
+  border-radius: 32px;
+  color: #7080a5;
+  background: rgba(255, 255, 255, 0.92);
+}
+.ns-search input {
+  flex: 1;
+  border: 0;
+  outline: none;
+  color: #32497f;
+  background: none;
+  font: 400 14px Avenir, Helvetica, Arial, sans-serif;
+}
+.ns-box {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 8px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(50, 73, 127, 0.06);
+}
+.ns-box.tight {
+  padding: 0;
+}
+.ns-box-title {
+  padding: 12px 16px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+}
+.ns-none {
+  padding: 12px 16px 16px;
+  color: #8492b2;
+  font-size: 13px;
+}
+.ns-txn {
+  display: grid;
+  grid-template-columns: 54px 26px minmax(0, 1fr) 210px 90px 20px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 7px 16px;
+  border: 0;
+  color: #32497f;
+  background: none;
+  font: inherit;
+  text-align: left;
+}
+button.ns-txn {
+  cursor: pointer;
+}
+button.ns-txn:hover,
+.ns-kind:hover,
+.ns-spec:hover {
+  background: rgba(50, 73, 127, 0.03);
+}
+.ns-txn.picked {
+  min-height: 72px;
+}
+.ns-date {
+  display: flex;
+  flex-direction: column;
+}
+.ns-date b {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.ns-date small {
+  color: #7080a5;
+  font-size: 10px;
+}
+.ns-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ns-who b {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+}
+.ns-who small,
+.ns-cat span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ns-who small {
+  color: #7080a5;
+  font-size: 12px;
+  line-height: 16px;
+}
+.ns-cat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: rgba(50, 73, 127, 0.8);
+  font-size: 14px;
+}
+.ns-cat .cm-icon,
+.sp-entry-cat .cm-icon,
+.sp-purchase-cat .cm-icon,
+.sp-details-head .cm-icon {
+  background: none !important;
+}
+.ns-cat .cm-icon svg *,
+.sp-entry-cat .cm-icon svg *,
+.sp-purchase-cat .cm-icon svg *,
+.sp-details-head .cm-icon svg * {
+  stroke: #32497f;
+}
+.ns-amt {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+}
+.ns-go {
+  color: #98a4bf;
+}
+.ns-check {
+  color: #00a69c;
+}
+.ns-kind,
+.ns-spec {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  color: #32497f;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ns-kind.picked {
+  min-height: 72px;
+  cursor: default;
+}
+.ns-kind > span:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.ns-kind b {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+}
+.ns-kind small {
+  font-size: 12px;
+}
+.ns-kind-icon,
+.ns-spec-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: #7597e8;
+  background: rgba(117, 151, 232, 0.12);
+}
+.ns-spec {
+  min-height: 60px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+.ns-spec-icon {
+  color: #7080a5;
+  background: rgba(50, 73, 127, 0.05);
+}
+.ns-spec > span:nth-child(2) {
+  flex: 1;
+}
+.ns-spec.picked {
+  background: rgba(0, 166, 156, 0.06);
+}
+.ns-foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #fff;
+}
+.ns-foot > span {
+  flex: 1;
+}
+.ns-cancel,
+.ns-back,
+.ns-create {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  background: transparent;
+  font: 800 14px/19px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.ns-back {
+  background: rgba(50, 73, 127, 0.05);
+}
+.ns-create {
+  padding: 0 24px;
+  color: #223358;
+  background: #00ffbe;
+}
+.ns-create:disabled {
+  color: rgb(112, 128, 165);
+  background: rgba(0, 255, 190, 0.4);
+  cursor: default;
+}
+.ns-create.danger {
+  color: #fff;
+  background: #ee5a5a;
+}
+
+/* ---- a schedule's page ------------------------------------------------------------------------------------------ */
+.sp-page {
+  position: relative;
+  min-height: 100vh;
+}
+.sp-page.draft,
+.sp-page.editing {
+  background-image: repeating-conic-gradient(rgba(50, 73, 127, 0.025) 0 25%, transparent 0 50%);
+  background-size: 28px 28px;
+}
+.sp-page > :not(.sp-watermark) {
+  position: relative;
+}
+.sp-loading {
+  padding: 120px 24px;
+  color: #8492b2;
+  text-align: center;
+}
+/* Kira: a 70px logo, the name 30px in, "Purchase Transaction" 120px below the top of the logo. */
+.sp-band {
+  align-items: flex-start;
+  min-height: 214px;
+  padding-bottom: 72px;
+}
+.sp-band .tx-logo.big {
+  width: 70px;
+  height: 70px;
+  min-width: 70px;
+  font-size: 30px;
+}
+.sp-band-fields {
+  padding-top: 6px;
+}
+.sp-band-fields {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  min-width: 0;
+}
+.sp-band-name,
+.sp-band-no {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sp-band-name {
+  flex: 1;
+  min-width: 0;
+}
+.sp-band-no {
+  width: 173px;
+}
+.sp-band-name small {
+  color: #fff;
+  font-size: 12px;
+  line-height: 16px;
+}
+.sp-band-no small {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: right;
+}
+.sp-band-fields input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  outline: none;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.2);
+  font: 800 18px Avenir, Helvetica, Arial, sans-serif;
+}
+.sp-band-no input {
+  text-align: right;
+  font-weight: 500;
+  font-size: 14px;
+}
+.sp-band-fields input {
+  border: 0.67px solid transparent;
+  border-radius: 8px;
+  padding: 8px;
+}
+.sp-band-fields input:read-only {
+  padding: 0;
+  background: transparent;
+  cursor: default;
+}
+.sp-band-no input {
+  font-weight: 400;
+}
+.sp-band-fields input:not(:read-only):focus {
+  background: rgba(0, 0, 0, 0.3);
+}
+.sp-section {
+  padding: 0 32px;
+  margin-top: 32px;
+}
+.sp-section.first {
+  margin-top: -64px;
+}
+.sp-h {
+  margin: 0 0 8px;
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+}
+.sp-section.first .sp-h {
+  color: #fff;
+}
+.sp-h-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.sp-h-row .sp-h {
+  margin: 0;
+}
+.sp-count {
+  color: rgb(112, 128, 165);
+  font-size: 12px;
+}
+/* Kira (measured 2026-11-26): white boxes, radius 8, no shadow. The purchase row and each scheduled transaction share
+   one layout: date 54, logo 25, party 150 (14/800), category (14px icon + 14/400 name), amount 120 (12/800). */
+.sp-purchase,
+.sp-panel,
+.sp-event {
+  border-radius: 8px;
+  background: #fff;
+}
+.sp-purchase {
+  display: grid;
+  grid-template-columns: 54px 25px minmax(60px, 150px) minmax(0, 1fr) minmax(64px, 120px);
+  align-items: center;
+  column-gap: 8px;
+  min-height: 64px;
+  padding: 0 16px;
+}
+.sp-purchase > .sp-purchase-who:first-child {
+  grid-column: 1 / 4;
+}
+.sp-date {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 54px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.sp-date b {
+  font-weight: 800;
+}
+.sp-date small {
+  font-weight: 350;
+}
+.sp-purchase-who {
+  min-width: 0;
+  margin-left: 7px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  color: #32497f;
+  background: none;
+  font: 800 14px/19px Avenir, Helvetica, Arial, sans-serif;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sp-purchase-cat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.sp-purchase-cat > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sp-purchase-amt {
+  font-size: 12px;
+  font-weight: 800;
+  text-align: right;
+}
+.sp-cat-icon {
+  flex: none;
+  color: #32497f;
+}
+.sp-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 198px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid #c1c8d9;
+  border-radius: 6px;
+  background: #fff;
+}
+.sp-select.disabled {
+  opacity: 0.6;
+}
+.sp-select select {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  color: #32497f;
+  background: none;
+  font: 400 14px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.sp-select .cm-icon {
+  background: none !important;
+}
+.sp-select .cm-icon svg * {
+  stroke: #32497f;
+}
+.sp-panel {
+  padding: 16px;
+}
+.sp-details-head {
+  display: flex;
+  justify-content: space-between;
+}
+.sp-details-head > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.sp-details-head b {
+  font-weight: 800;
+}
+.sp-details-head .right {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+}
+.sp-details-head .right small {
+  color: rgb(152, 164, 191);
+  font-size: 12px;
+}
+/* Kira: the chart is 200px tall with 6px either side; grid #D6DBE5, labels 10px (y 500, x 800). */
+.sp-chart-box {
+  margin: 8px 6px 0;
+  overflow: hidden;
+}
+.sp-chart {
+  display: block;
+}
+.sp-grid {
+  stroke: #d6dbe5;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.sp-axis {
+  fill: #32497f;
+  font: 500 10px Avenir, Helvetica, Arial, sans-serif;
+}
+.sp-dot {
+  opacity: 0;
+  animation: sp-dot-in 0.25s 0.55s forwards;
+}
+@keyframes sp-dot-in {
+  to {
+    opacity: 1;
+  }
+}
+.sp-axis.bold {
+  font-weight: 800;
+}
+.sp-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  color: #c1c8d9;
+  font-size: 18px;
+  font-weight: 800;
+}
+.sp-new-event {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  background: rgba(50, 73, 127, 0.05);
+  font: 800 14px/19px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.sp-new-event:hover:not(:disabled) {
+  background: rgba(50, 73, 127, 0.1);
+}
+.sp-new-event:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.sp-menu button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.sp-events {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sp-event {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  min-height: 100px;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid transparent;
+}
+.sp-event:hover {
+  border-color: rgba(0, 166, 156, 0.35);
+}
+.sp-event-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #00a69c;
+  background: rgb(229, 246, 245);
+}
+.sp-event-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.sp-event-body b {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+}
+.sp-event-body small {
+  color: rgb(91, 109, 153);
+  font-size: 12px;
+  line-height: 16px;
+}
+.sp-event-body p {
+  margin: 8px 0 0 -40px;
+  color: rgb(132, 146, 178);
+  font-size: 12px;
+  line-height: 16px;
+}
+.sp-event-body p.note {
+  margin-top: 6px;
+  color: #32497f;
+  font-style: italic;
+}
+.sp-event-more {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.sp-event-more > button {
+  display: inline-flex;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  color: #32497f;
+  background: none;
+  opacity: 0;
+  cursor: pointer;
+}
+.sp-event:hover .sp-event-more > button,
+.sp-event-more > button[aria-expanded="true"],
+.sp-event-more > button:focus-visible {
+  opacity: 1;
+}
+.sp-menu {
+  position: absolute;
+  z-index: 20;
+  top: 28px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  padding: 6px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(50, 73, 127, 0.25);
+}
+.sp-menu button {
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  color: #32497f;
+  background: none;
+  font: 500 14px Avenir, Helvetica, Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.sp-menu button:hover {
+  background: #f5f6f9;
+}
+.sp-menu button.danger {
+  color: #ee5a5a;
+}
+.sp-entries {
+  padding: 8px 0;
+  box-shadow: none;
+  margin-bottom: 40px;
+}
+.sp-entry {
+  display: grid;
+  grid-template-columns: 54px 25px minmax(60px, 150px) minmax(0, 1fr) minmax(64px, 120px);
+  align-items: center;
+  column-gap: 8px;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 2px 16px;
+  cursor: default;
+}
+.sp-entry-who {
+  margin-left: 7px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sp-entry-cat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.sp-entry-cat > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sp-entry-amt {
+  font-size: 12px;
+  font-weight: 800;
+  text-align: right;
+}
+.sp-noinsights {
+  color: #32497f;
+  font-size: 14px;
+  text-align: center;
+}
+.sp-muted {
+  margin: 0;
+  color: #8492b2;
+  font-size: 13px;
+}
+.sp-panel-open {
+  position: fixed;
+  top: 108px;
+  right: 24px;
+  display: inline-flex;
+  padding: 10px;
+  border: 0;
+  border-radius: 50%;
+  color: #32497f;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(50, 73, 127, 0.15);
+  cursor: pointer;
+}
+
+/* event dialog */
+.sp-event-modal {
+  width: 640px;
+}
+.sp-form {
+  padding: 0 0 16px;
+}
+.sp-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+  padding: 4px 16px 0;
+}
+.sp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+}
+.sp-field.wide {
+  grid-column: 1 / -1;
+}
+.sp-field > span:first-child {
+  color: #7080a5;
+  font-weight: 800;
+}
+.sp-field input,
+.sp-field select,
+.sp-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid #c1c8d9;
+  border-radius: 6px;
+  color: #32497f;
+  background: #fff;
+  font: 400 14px Avenir, Helvetica, Arial, sans-serif;
+}
+.sp-field textarea {
+  height: auto;
+  padding: 8px 10px;
+  resize: vertical;
+}
+.sp-field .sp-select {
+  width: 100%;
+}
+.sp-field .sp-select select {
+  height: 38px;
+  border: 0;
+  padding: 0;
+}
+.sp-months {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sp-months input {
+  width: 90px;
+}
+.sp-months i {
+  color: #7080a5;
+  font-style: normal;
+}
+.sp-confirm {
+  width: 420px;
+}
+.sp-confirm .ns-body {
+  padding: 24px;
+  background: #fff;
+}
+.sp-confirm .ns-body b {
+  font-size: 16px;
+}
+.sp-confirm .ns-body p {
+  margin: 0;
+  color: #5b6d99;
+  font-size: 14px;
+}
+.sp-confirm .ns-foot {
+  border-top: 1px solid #eaedf2;
+}
+
+/* Kira's category picker on the schedule page (the Ledger's look). */
+.sp-pick {
+  --cm-ink: #32497f;
+  --cm-ink-strong: #223358;
+  --cm-muted: #7080a5;
+  --cm-faint: #98a4bf;
+  --cm-desc: #5b6d99;
+  --cm-tint: rgba(50, 73, 127, 0.05);
+  --cm-line: #eaedf2;
+  --cm-accent: #2490ce;
+  position: relative;
+  display: block;
+  width: 220px;
+  color: #32497f;
+}
+.sp-field .sp-pick {
+  width: 100%;
+}
+.sp-pick.disabled {
+  opacity: 0.6;
+}
+.sp-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #32497f;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sp-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #7597e8;
+}
+.sp-check i {
+  color: #98a4bf;
+  font-style: normal;
+}
+
+/* "New Schedule" split button and its menu (Kira: Import Schedules…). */
+.sc-split {
+  position: relative;
+  display: inline-flex;
+}
+.sc-split-main {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+.sc-split-caret {
+  width: 40px;
+  padding: 0 !important;
+  justify-content: center;
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+.sc-split-menu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 200px;
+  padding: 4px 0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.2);
+}
+.sc-split-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  color: #32497f;
+  background: none;
+  font: 500 14px Avenir, Helvetica, Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.sc-split-menu button:hover {
+  background: rgba(50, 73, 127, 0.05);
+}
+
+/* Import Schedules */
+.si-modal {
+  width: 456px;
+}
+.si-head {
+  min-height: 102px;
+  padding-top: 24px;
+  margin-bottom: -48px;
+}
+.si-box {
+  padding: 16px;
+  gap: 14px;
+}
+.si-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 36px 24px 28px;
+  border: 1px dashed #d6dbe5;
+  border-radius: 8px;
+  color: #7584d6;
+  text-align: center;
+}
+.si-drop.over {
+  border-color: #7597e8;
+  background: rgba(117, 151, 232, 0.06);
+}
+.si-drop span {
+  color: #7584d6;
+  font-size: 14px;
+  font-weight: 800;
+}
+.si-drop span button {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.si-drop small {
+  max-width: 300px;
+  color: #5b6d99;
+  font-size: 12px;
+  line-height: 16px;
+}
+.si-cut {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.si-cut-label {
+  display: flex;
+  justify-content: space-between;
+  color: #32497f;
+  font-size: 12px;
+}
+.si-cut-label i {
+  color: #8492b2;
+  font-style: normal;
+}
+.si-cut input {
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid #c1c8d9;
+  border-radius: 8px;
+  color: #32497f;
+  font: 400 14px Avenir, Helvetica, Arial, sans-serif;
+}
+.si-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 240px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+.si-rows > b {
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+.si-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid #eaedf2;
+}
+.si-row > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.si-row small {
+  color: #7080a5;
+}
+.si-row em {
+  color: #e5533d;
+  font-style: normal;
+}
+.si-row.bad > span b {
+  color: #98a4bf;
+}
+
+/* New Schedule, measured on Kira (2026-11-26): a 685×538 dialog 50px from the top of a blurred, scrolling overlay
+   that fades in from half opacity; the blue header runs 32px under the lookup; the footer has a hairline on top. */
+.ns-backdrop.ns-new-backdrop {
+  align-items: flex-start;
+  padding: 50px 0;
+  overflow-y: auto;
+  background: radial-gradient(172% 378% at -9.5% -24%, rgba(0, 92, 140, 0.1) 0%, rgba(0, 10, 15, 0) 100%);
+  backdrop-filter: blur(30px);
+  animation: ns-new-in 0.3s ease-in-out forwards;
+}
+@keyframes ns-new-in {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.ns-modal.ns-new {
+  flex: none;
+  width: 685px;
+  height: 538px;
+  max-height: none;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+.ns-new .ns-head {
+  align-items: center;
+  gap: 12px;
+  min-height: 118px;
+  padding: 28px 24px 48px;
+  margin-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: rgb(36, 144, 206);
+}
+.ns-new .ns-head > svg {
+  margin-top: 0;
+}
+.ns-new .ns-body {
+  flex: 1;
+  gap: 12px;
+  margin-top: -32px;
+  padding: 10px 4px 16px 16px;
+  scrollbar-gutter: stable;
+}
+.ns-new .ns-search {
+  flex: none;
+  gap: 7px;
+  height: auto;
+  padding: 8px 16px;
+  border: 0.667px solid transparent;
+  background: rgba(255, 255, 255, 0.9);
+}
+.ns-new .ns-search:focus-within {
+  border-color: rgb(117, 151, 232);
+}
+.ns-new .ns-search input {
+  padding: 1px 2px;
+  line-height: 19px;
+}
+.ns-new .ns-box {
+  flex: none;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+}
+.ns-new .ns-none {
+  padding: 10px 12px;
+  color: rgba(50, 73, 127, 0.8);
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+.ns-new .ns-box:not(.tight) {
+  padding-bottom: 10px;
+}
+.ns-new .ns-foot {
+  flex: none;
+  border-top: 0.667px solid rgb(234, 237, 242);
+  border-radius: 0 0 16px 16px;
+}
+
+/* Kira lays Schedules out edge to edge under the period band (measured 2026-11-26 at 1280×593): a 264px column of
+   cards that scrolls on its own (16px padding, 12px apart) and the list panel filling the rest, flush with the top
+   and right of the sheet, rounded 16px at the top, its toolbar fixed and the groups scrolling under it. */
+.kira-sheet.split.schedules {
+  height: calc(100vh - 142px);
+}
+.split.schedules .sc-page {
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.split.schedules .sc-cards {
+  box-sizing: border-box;
+  gap: 12px;
+  width: 264px;
+  height: 100%;
+  padding: 16px;
+  overflow-y: auto;
+}
+.split.schedules .sc-card {
+  box-shadow: none;
+}
+.split.schedules .sc-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-bottom: 0;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+  box-shadow: -1px 1px 3px rgba(0, 0, 0, 0.06);
+}
+.split.schedules .sc-toolbar {
+  flex: none;
+}
+.split.schedules .sc-list {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 24px;
+  overflow-y: auto;
+}
+
+/* Kira' collapsed schedule sidebar: 60px wide, as tall as its tabs (14px 6px), 48px tabs, radius 12, the active one
+   white .24 (measured 2026-11-26). */
+.tx-rail-collapsed.sp-rail {
+  min-height: 0;
+  align-self: start;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 14px 6px;
+}
+.tx-rail-collapsed.sp-rail button {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  color: #fff;
+}
+.tx-rail-collapsed.sp-rail button.active {
+  background: rgba(255, 255, 255, 0.24);
+}
+/* Kira still shows the schedule sidebar (or its 60px rail) on a narrow window. */
+@media (max-width: 960px) {
+  .tx-grid.sp-grid-frame {
+    grid-template-columns: 44px minmax(0, 1fr) 300px;
+  }
+  .tx-grid.sp-grid-frame.no-panel {
+    grid-template-columns: 44px minmax(0, 1fr) 60px;
+  }
+  .sp-grid-frame .tx-panel {
+    display: flex;
+    width: 300px;
+  }
+  .sp-grid-frame .tx-rail-collapsed {
+    display: flex;
+  }
+}
+
+/* Kira' schedule page: an 88px document column, the card at most 635px, the sidebar; 48px between them. */
+@media (min-width: 961px) {
+  .tx-grid.sp-grid-frame {
+    grid-template-columns: 88px minmax(0, 635px) 360px;
+    gap: 48px;
+  }
+  .tx-grid.sp-grid-frame.no-panel {
+    grid-template-columns: 88px minmax(0, 635px) 60px;
+  }
+}
+.sp-grid-frame .tx-panel {
+  width: auto;
+}
+
+/* The draft watermark sits in the document column, reaching 8px over the card's left edge (Kira: height
+   calc(100% - 64px), top 32px, right calc(100% - 8px), mix-blend-mode overlay). */
+.sp-doc-rail {
+  position: relative;
+  align-self: stretch;
+  --sp-col-gap: 48px;
+}
+.sp-wm-wrap {
+  position: sticky;
+  top: 104px;
+  height: calc(100vh - 168px);
+}
+.sp-watermark {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: calc(-1 * var(--sp-col-gap) - 8px);
+  height: 100%;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.6);
+  font: 800 min(262px, calc((100vh - 168px) * 0.3)) / 0.74 Avenir, Helvetica, Arial, sans-serif;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: overlay;
+  transform: rotate(180deg);
+  writing-mode: vertical-rl;
+}
+.tx-grid.sp-grid-frame > .tx-card {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 1320px) {
+  .sp-doc-rail {
+    --sp-col-gap: 16px;
+  }
+}
+@media (max-width: 960px) {
+  .sp-doc-rail {
+    --sp-col-gap: 16px;
+  }
+}
+@media (min-width: 961px) {
+  .sp-doc-rail {
+    --sp-col-gap: 48px;
+  }
+}
+/* The purchase row's category picker fills its column. */
+.sp-purchase .sp-pick {
+  width: 100%;
+  min-width: 0;
+}
+/* Kira never squeezes the schedule table (its page keeps a 1203px minimum and scrolls sideways); Kira keeps the
+   columns readable on a narrow window and lets the list scroll sideways instead. */
+.sc-table {
+  min-width: 720px;
+}
+.sc-list {
+  overflow-x: auto;
+}

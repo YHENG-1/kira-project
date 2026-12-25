@@ -1,0 +1,980 @@
+/* Kira' customer / vendor page. Layout measured on Kira 2026-11-26 at 1280x537: the page never scrolls; the top
+   bar is 72px with its content 1164px wide and centred; the panels start 35px below it and end 51px above the bottom.
+   Columns, 24px apart inside a 24px gutter: an 88px leading column, the main panel, and the right panel (60px rail
+   collapsed, 360px open). Open, the main panel is at most 780px and the leading column takes what's left over;
+   collapsed, the main panel takes the room. Widths animate 0.3s cubic-bezier(0.4, 0, 0.2, 1). */
+.pp-shell {
+  --cm-ink: #32497f;
+  --cm-ink-strong: #223358;
+  --cm-muted: #7080a5;
+  --cm-faint: #98a4bf;
+  --cm-desc: #5b6d99;
+  --cm-tint: rgba(50, 73, 127, 0.05);
+  --cm-line: #eaedf2;
+  --cm-green: #00ffbe;
+  --cm-accent: var(--pp-accent, #7597e8);
+  --pp-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  color: #32497f;
+  background: linear-gradient(135deg, #c9d9ea 0%, #a9c3ef 100%);
+  font-family: Avenir, "Avenir Next", Helvetica, Arial, sans-serif;
+}
+.pp-shell button {
+  font-family: inherit;
+}
+.pp-top {
+  flex: none;
+  height: 72px;
+  box-sizing: border-box;
+  padding: 0 24px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.pp-top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1164px;
+  height: 100%;
+  margin: 0 auto;
+}
+.pp-top-left {
+  display: flex;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.pp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  background: transparent;
+  font: 800 14px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.pp-pill.icon {
+  padding: 0 8px;
+}
+.pp-pill.white {
+  background: #fff;
+}
+.pp-pill.grey {
+  background: rgba(50, 73, 127, 0.05);
+}
+.pp-pill.small {
+  height: 26px;
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------------- the three columns */
+.pp-stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  height: calc(100% - 72px - 35px - 51px);
+  box-sizing: border-box;
+  margin-top: 35px;
+  padding: 0 24px;
+}
+.pp-lead {
+  flex: 0 0 88px;
+  min-width: 88px;
+  max-width: 800px;
+  transition: flex 0.3s var(--pp-ease), max-width 0.3s var(--pp-ease);
+}
+.pp-stage.rail-open .pp-lead {
+  flex: 1 1 88px;
+}
+.pp-card {
+  position: relative;
+  display: flex;
+  flex: 1 1 780px;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: clip;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  transition: flex 0.3s var(--pp-ease);
+}
+.pp-stage.rail-open .pp-card {
+  flex: 0 1 780px;
+}
+
+/* The band: 99px at rest, the header's 72px once the content has scrolled 27px. */
+.pp-band-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--pp-band-h, 99px);
+  border-radius: 16px 16px 0 0;
+  background: var(--pp-band, #19854b);
+}
+.pp-band {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  height: 72px;
+  box-sizing: border-box;
+  padding: 16px 32px;
+  color: #fff;
+}
+.pp-band h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+.pp-ava {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.pp-ava i,
+.pp-row-party i,
+.pp-rail-card.who > i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* Kira' main scroller: a 15px gutter kept even when it doesn't scroll, a pale rounded thumb inset 3.75px. */
+.pp-scroll {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-gutter: stable;
+  /* auto, so Chrome uses the ::-webkit-scrollbar look below rather than a global scrollbar-color. */
+  scrollbar-color: auto;
+}
+.pp-scroll::-webkit-scrollbar {
+  width: 15px;
+  background: transparent;
+}
+.pp-scroll::-webkit-scrollbar-thumb {
+  border: 3.75px solid transparent;
+  border-radius: 7.5px;
+  background-color: rgba(50, 73, 127, 0.1);
+  background-clip: padding-box;
+}
+.pp-scroll-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 9px 24px 24px;
+}
+.pp-chart {
+  flex: none;
+  padding: 20px;
+  border-radius: 8px;
+  background: #fff;
+}
+.pp-chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.pp-chart-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 22px;
+}
+.pp-chart-head small {
+  color: rgb(91, 109, 153);
+  font-size: 12px;
+}
+.pp-chart-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.pp-chart-right b {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 22px;
+}
+.pp-chart-right small {
+  color: rgb(0, 166, 156);
+}
+.pp-chart-plot {
+  height: 180px;
+  margin-top: 8px;
+}
+.pp-tabs {
+  display: flex;
+  gap: 6px;
+}
+.pp-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  background: transparent;
+  font: 500 13px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.pp-tabs button.on {
+  background: #fff;
+}
+.pp-tab-ico {
+  font-size: 16px;
+}
+.pp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+.pp-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+}
+.pp-stepper button {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  color: #32497f;
+  background: none;
+  cursor: pointer;
+}
+.pp-stepper span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-right: 1px solid rgba(50, 73, 127, 0.1);
+  border-left: 1px solid rgba(50, 73, 127, 0.1);
+  font-size: 14px;
+}
+.pp-viewedit {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+}
+.pp-viewedit button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: 32px;
+  color: #32497f;
+  background: none;
+  font: 500 13px Avenir, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.pp-viewedit button.on {
+  background: #fff;
+}
+.pp-list {
+  padding: 16px;
+  border-radius: 8px;
+  background: #fff;
+}
+.pp-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+}
+.pp-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #32497f;
+  background: none;
+  font: 400 14px Avenir, Helvetica, Arial, sans-serif;
+}
+.pp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 12px;
+}
+.pp-filter {
+  margin-left: auto;
+}
+.pp-list-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 24px 16px 16px;
+  font-size: 16px;
+}
+.pp-list-sum {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.pp-list-sum b {
+  font-size: 13px;
+  font-weight: 800;
+}
+.pp-list-sum small {
+  font-size: 12px;
+}
+.pp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.pp-table th {
+  padding: 8px 16px;
+  border-bottom: 1px solid #eaedf2;
+  color: #7080a5;
+  font-size: 10px;
+  font-weight: 500;
+  text-align: left;
+}
+.pp-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eaedf2;
+}
+.pp-table tr {
+  cursor: pointer;
+}
+.pp-table.editing tr {
+  cursor: default;
+}
+.pp-table tbody tr:hover,
+.pp-table tbody tr.picked {
+  background: rgba(50, 73, 127, 0.03);
+}
+.pp-table .num {
+  font-weight: 800;
+  text-align: right;
+}
+.pp-table .go {
+  width: 10px;
+  color: #7080a5;
+  cursor: pointer;
+}
+/* Edit mode: a checkbox column, and party / category pickers 40px tall in 65px rows (Kira). */
+.pp-table th,
+.pp-table td:first-child,
+.pp-table td.num {
+  white-space: nowrap;
+}
+.pp-table.editing th,
+.pp-table.editing td {
+  padding-right: 8px;
+  padding-left: 8px;
+}
+.pp-table.editing td {
+  height: 64px;
+  box-sizing: border-box;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.pp-table.editing td:nth-child(2) {
+  white-space: nowrap;
+}
+.pp-table.editing td:nth-child(3) .pp-row-pick {
+  width: 124px;
+}
+.pp-table.editing td:nth-child(5) .pp-row-pick {
+  width: 172px;
+}
+.pp-table .pp-chk-cell {
+  width: 22px;
+  padding-right: 8px;
+}
+.pp-row-pick {
+  min-width: 0;
+}
+.pp-row-pick .cm-input {
+  min-height: 40px;
+  padding: 4px 8px;
+}
+.pp-row-party {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pp-row-party i {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+}
+.pp-row-party span {
+  display: flex;
+  flex-direction: column;
+}
+.pp-row-party small {
+  color: #7080a5;
+  font-size: 10px;
+}
+.pp-src {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: #fff;
+  background: #b4361d;
+  font-size: 11px;
+  font-weight: 800;
+}
+.pp-empty {
+  padding: 32px 0;
+  color: #8492b2;
+  font-size: 14px;
+  text-align: center;
+}
+.pp-cats {
+  display: flex;
+  flex-direction: column;
+}
+.pp-cat-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 12px;
+  border-bottom: 1px solid #eaedf2;
+  font-size: 13px;
+}
+.pp-cat-row small {
+  color: #7080a5;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------- the right panel */
+.pp-rail {
+  --pp-band-h: 99px;
+  position: relative;
+  flex: 0 0 60px;
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  overflow: visible;
+  border-radius: 16px;
+  transition: flex-basis 0.3s var(--pp-ease), width 0.3s var(--pp-ease);
+}
+/* Open, the panel is clipped while the column widens to 360px. */
+.pp-stage.rail-open .pp-rail {
+  flex-basis: 360px;
+  width: 360px;
+  overflow: hidden;
+}
+/* Collapsed: Kira' 60px rail, 48px buttons 8px apart, 14px top and bottom. */
+.pp-rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 60px;
+  box-sizing: border-box;
+  padding: 14px 6px;
+  border-radius: 16px;
+  background: var(--pp-band, #19854b);
+}
+.pp-rail-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+.pp-rail-btn:hover,
+.pp-rail-btn:focus-visible {
+  border-color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 2px 8px rgba(15, 52, 89, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  outline: 0;
+}
+/* Kira' rail and panel icons are drawn at 24px with a 2px stroke. */
+.pp-rail-btn svg path,
+.pp-panel-tab svg path,
+.pp-panel-collapse svg path {
+  stroke-width: 2px;
+}
+.pp-who-edit svg path {
+  stroke-width: 1.5px;
+}
+
+/* Tooltips come from tooltips.ts (Kira' Radix tooltip): left of the collapsed rail (data-tip-side), under the panel's buttons. */
+
+/* Open: 360px, its band 99px and shrinking with the scroll like the main panel's. */
+.pp-panel {
+  position: relative;
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  width: 360px;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: rgb(245, 246, 249);
+}
+.pp-panel-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--pp-band-h, 99px);
+  border-radius: 16px 16px 0 0;
+  background: var(--pp-band, #19854b);
+}
+.pp-panel-head {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  height: 72px;
+  box-sizing: border-box;
+  padding-top: 16px;
+}
+.pp-panel-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 40px 0 16px;
+}
+.pp-panel-tab-slot {
+  display: flex;
+  justify-content: center;
+  width: 70px;
+}
+.pp-panel.editing .pp-panel-tabs {
+  padding: 0 8px;
+}
+.pp-panel.editing .pp-panel-tab-slot,
+.pp-panel.editing .pp-panel-tab {
+  width: 80px;
+}
+.pp-panel-tab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 35px;
+  border: 0;
+  border-radius: 20px;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+}
+/* The selected (and hovered) tab: a frosted pill with a 1px light edge that fades across it. */
+.pp-panel-tab.on,
+.pp-panel-tab:hover,
+.pp-panel-tab:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  outline: 0;
+}
+.pp-panel-tab.on::before,
+.pp-panel-tab:hover::before,
+.pp-panel-tab:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: 20px;
+  background: linear-gradient(132deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 40.57%, rgba(255, 255, 255, 0) 57.44%, rgba(255, 255, 255, 0.4) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.pp-panel-collapse {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0);
+  cursor: pointer;
+  transition: background 0.275s;
+}
+.pp-panel-collapse:hover,
+.pp-panel-collapse:focus-visible {
+  background: rgba(255, 255, 255, 0.2);
+  outline: 0;
+}
+/* Kira' panel scroller: 16px left, its 15px gutter plus 1px on the right, transparent over the band. */
+.pp-panel-scroll {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-gutter: stable;
+  scrollbar-color: rgba(50, 73, 127, 0.1) transparent;
+}
+.pp-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 1px 16px 16px;
+}
+.pp-rail-card {
+  padding: 16px;
+  border-radius: 8px;
+  background: #fff;
+}
+.pp-rail-card.who {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pp-rail-card.who > i {
+  width: 40px;
+  height: 40px;
+  font-size: 15.5px;
+}
+.pp-rail-card.who > span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  padding-right: 20px;
+}
+.pp-type-tag {
+  margin: 1px 0 0 -8px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: #32497f;
+  background: #eaedf2;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 20px;
+}
+.pp-rail-card.who b {
+  line-height: 17px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.pp-rail-card.who small {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pp-who-edit {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #32497f;
+  background: rgba(255, 255, 255, 0);
+  cursor: pointer;
+  transition: background 0.275s;
+}
+.pp-who-edit:hover {
+  background: rgba(50, 73, 127, 0.08);
+}
+.pp-x {
+  border: 0;
+  color: #32497f;
+  background: none;
+  cursor: pointer;
+}
+.pp-rail-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.pp-rail-card-head span {
+  display: flex;
+  flex-direction: column;
+}
+.pp-rail-card-head b {
+  font-size: 14px;
+  font-weight: 800;
+}
+.pp-rail-card-head small {
+  color: #7080a5;
+  font-size: 12px;
+}
+.pp-rail-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 64px;
+  margin-top: 12px;
+  border: 1px solid #eaedf2;
+  border-radius: 8px;
+  color: #8492b2;
+  font-size: 12px;
+}
+.pp-rail-note {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  background: rgb(245, 246, 249);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* ---------------------------------------------------------------- Identity form (Kira' Edit Customer Identity) */
+.pp-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+.pp-identity h2 {
+  margin: 0;
+  line-height: 17px;
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 800;
+}
+.pp-id-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgb(245, 246, 249);
+}
+.pp-id-top {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+.pp-id-logo {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  color: rgba(50, 73, 127, 0.35);
+  background: #fff;
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.1);
+}
+.pp-id-upload {
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #32497f;
+  background: #eaedf2;
+}
+.pp-id-upload svg path {
+  stroke-width: 2px;
+}
+.pp-id-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.pp-id-field.grow {
+  flex: 1;
+}
+.pp-id-label {
+  color: #32497f;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.pp-req {
+  color: rgb(220, 129, 45);
+}
+.pp-id-input {
+  width: 100%;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid rgb(193, 200, 217);
+  border-radius: 8px;
+  outline: 0;
+  color: #32497f;
+  background: rgba(255, 255, 255, 0.5);
+  font: 400 14px Avenir, Helvetica, Arial, sans-serif;
+}
+.pp-id-input:focus,
+.pp-id-input[data-open] {
+  border-color: var(--pp-accent, #7597e8);
+  outline: 1px solid var(--pp-accent, #7597e8);
+  background: #fff;
+}
+.pp-id-area {
+  height: 70px;
+  resize: none;
+}
+.pp-type {
+  position: relative;
+}
+.pp-type-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+.pp-type-btn span {
+  flex: 1;
+}
+.pp-type-btn svg path,
+.pp-type-opt svg path {
+  stroke-width: 1.5px;
+}
+.pp-type-caret.up {
+  transform: rotate(180deg);
+}
+.pp-type-list {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.2);
+}
+.pp-type-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 24px 0 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.pp-type-opt span {
+  flex: 1;
+}
+.pp-type-opt.on,
+.pp-type-opt:hover,
+.pp-type-opt:focus-visible {
+  background: rgba(50, 73, 127, 0.05);
+  outline: 0;
+}
+.pp-type-check {
+  margin-right: -12px;
+}
+/* The panel's footer while editing: white, shadow above, Cancel and Save on the right. */
+.pp-panel-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 0 0 16px 16px;
+  background: #fff;
+  box-shadow: 0 -4px 16px rgba(50, 73, 127, 0.1);
+}
+.pp-foot-cancel,
+.pp-foot-save {
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pp-foot-cancel {
+  color: #32497f;
+  background: rgba(50, 73, 127, 0.05);
+}
+.pp-foot-save {
+  color: rgb(34, 51, 88);
+  background: rgb(0, 255, 190);
+}
+.pp-foot-save:disabled,
+.pp-foot-cancel:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (max-width: 760px) {
+  .pp-lead {
+    display: none;
+  }
+  .pp-stage.rail-open .pp-card {
+    display: none;
+  }
+  .pp-stage.rail-open .pp-rail {
+    flex: 1 1 auto;
+    width: auto;
+  }
+  .pp-panel {
+    width: 100%;
+  }
+}

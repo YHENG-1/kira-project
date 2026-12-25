@@ -1,0 +1,986 @@
+/* A dashboard figure's own page: a centred panel over the app. */
+.kch-page {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: auto;
+  padding: 20px 16px 0;
+  color: #32497f;
+  background: linear-gradient(120deg, #c9dfe8 0%, #b6cfee 55%, #9db8ee 100%);
+}
+.kch-page button,
+.kch-page input {
+  font-family: inherit;
+  color: inherit;
+}
+/* Kira: the back pill on a centred 1110px line (x 245 at 1600, 397.5 at 1905); the page has 16px padding. */
+.kch-back-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: max(0px, calc((100% - 1110px) / 2));
+  width: fit-content;
+}
+.kch-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  height: 32px;
+  margin-left: 6vw;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kch-back-wrap .kch-back {
+  margin-left: 0;
+}
+.kch-back:hover,
+.kch-back-chevron:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+.kch-back-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 32px;
+  margin-left: 4px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
+.kch-back-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  min-width: 220px;
+  padding: 4px 0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(50, 73, 127, 0.18);
+  border: 1px solid #d6dbe5;
+  display: flex;
+  flex-direction: column;
+}
+.kch-back-menu button {
+  border: 0;
+  background: none;
+  padding: 7px 14px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  cursor: pointer;
+}
+.kch-back-menu button:hover {
+  background: rgba(50, 73, 127, 0.05);
+}
+.kch-back-menu b {
+  font-size: 13px;
+  font-weight: 600;
+  color: #32497f;
+}
+.kch-back-menu small {
+  font-size: 11px;
+  color: rgba(50, 73, 127, 0.55);
+}
+.kch-panel {
+  width: 860px;
+  max-width: 100%;
+  min-height: calc(100vh - 96px);
+  margin: 0;
+  border-radius: 16px 16px 0 0;
+  background: #e8edf4;
+  overflow: hidden;
+  transition: width 0.2s;
+}
+.kch-panel.wide {
+  width: 1180px;
+}
+.kch-panel > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 56px;
+  padding: 0 16px 0 18px;
+  background: #2490ce;
+  color: #fff;
+}
+.kch-panel > header h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+.kch-round {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff !important;
+  cursor: pointer;
+}
+.kch-round:hover,
+.kch-pill:hover,
+.kch-stepper button:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+.kch-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px 28px;
+  margin-bottom: -16px;
+  background-color: #2490ce;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1));
+  color: #fff;
+}
+.kch-stepper {
+  display: flex;
+  height: 32px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.kch-stepper button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  border: 0;
+  background: none;
+  color: #fff !important;
+  cursor: pointer;
+}
+.kch-stepper span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 14px;
+  font-weight: 800;
+}
+.kch-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kch-body {
+  position: relative;
+  padding: 0 16px 120px;
+}
+.kch-card {
+  padding: 20px 20px 12px;
+  border-radius: 12px;
+  background: #fff;
+}
+.kch-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.kch-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.kch-card p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: #5b6d99;
+}
+.kch-card strong {
+  font-size: 22px;
+  font-weight: 800;
+}
+.kch-badge {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #b8f5e1;
+  color: #00664d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+.kch-chart {
+  height: 250px;
+  margin-top: 8px;
+}
+.kch-none {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 18px;
+  font-weight: 800;
+  color: #c9d0de;
+}
+.kch-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 14px;
+}
+.kch-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 28px;
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.kch-sort {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.kch-sort:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.kch-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.kch-formula > i {
+  width: 14px;
+  font-size: 18px;
+  font-style: normal;
+  text-align: center;
+  color: #32497f;
+}
+.kch-box {
+  min-width: 110px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: #f1f4f9;
+  font-size: 13.5px;
+  line-height: 1.35;
+  text-align: center;
+}
+.kch-box b {
+  display: block;
+  font-weight: 800;
+}
+.kch-box.result {
+  background: #7193e6;
+  color: #fff;
+}
+.kch-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  margin-bottom: 12px;
+  padding: 0 16px;
+  border-radius: 40px;
+  background: #fff;
+}
+.kch-search input {
+  flex: 1;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  outline: none;
+}
+.kch-group {
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+.kch-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 18px 10px;
+}
+.kch-group-head b {
+  font-size: 17px;
+  font-weight: 800;
+}
+.kch-group-head span {
+  font-size: 14px;
+  color: #5b6d99;
+}
+.kch-group-total {
+  text-align: right;
+}
+.kch-group-total strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+}
+.kch-group-total strong.neg {
+  color: #d76800;
+}
+.kch-group-total small {
+  font-size: 12.5px;
+  color: #7080a5;
+}
+.kch-empty {
+  margin: 0 0 12px;
+  padding: 0 4px;
+  font-size: 13.5px;
+}
+.kch-empty b {
+  font-weight: 800;
+}
+.kch-empty span,
+.kch-empty i {
+  font-style: normal;
+  color: #7080a5;
+}
+.kch-empty em {
+  font-style: normal;
+  font-weight: 800;
+}
+.kch-group table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.kch-group th {
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 400;
+  color: #7080a5;
+  text-align: left;
+}
+.kch-group td {
+  padding: 10px 16px;
+  border-top: 1px solid #eaedf2;
+  font-size: 13.5px;
+}
+.kch-group .num {
+  text-align: right;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.kch-group td.neg {
+  color: #d76800;
+}
+.kch-group tbody tr {
+  cursor: pointer;
+}
+.kch-group tbody tr:hover {
+  background: #f7f8fb;
+}
+.kch-date {
+  width: 70px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.kch-party {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.kch-party i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 800;
+}
+.kch-party small {
+  display: block;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: #7080a5;
+  text-transform: uppercase;
+}
+.kch-nomatch {
+  margin: 0;
+  padding: 0 16px 14px;
+  font-size: 13px;
+  color: #7080a5;
+}
+
+/* Dashboard card titles that open a chart page. */
+.kd-title-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.kd-title-link:hover {
+  text-decoration: underline;
+}
+
+body:has(.kch-page) .kira-floating-bar {
+  z-index: 35;
+}
+
+/* View or Edit. */
+.kch-mode {
+  display: flex;
+  height: 32px;
+  padding: 2px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.kch-mode button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 32px;
+  background: none;
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kch-mode button.on {
+  background: #1f86c6;
+  color: #fff !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Sort By. */
+.kch-sort-wrap {
+  position: relative;
+}
+.kch-sort-box {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  z-index: 5;
+  width: 190px;
+  padding: 10px 0 6px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(34, 51, 88, 0.25);
+}
+.kch-sort-box b {
+  display: block;
+  padding: 0 14px 6px;
+  font-size: 12px;
+  color: #7080a5;
+}
+.kch-sort-box button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-left: 4px solid transparent;
+  background: none;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.kch-sort-box button:hover {
+  background: #f4f6fa;
+}
+.kch-sort-box button.on {
+  border-left-color: #32497f;
+  font-weight: 800;
+}
+
+/* The lines. */
+.kch-group th .lg-menu-wrap,
+.kch-group th > span {
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.kch-who,
+.kch-feed {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+}
+.kch-who {
+  background: #223358;
+  color: #fff;
+}
+.kch-feed {
+  background: #e6ebf3;
+  color: #32497f;
+}
+.kch-go {
+  width: 24px;
+  color: #7080a5;
+}
+.kch-copy {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #7080a5 !important;
+  vertical-align: middle;
+  opacity: 0;
+  cursor: pointer;
+}
+tr:hover .kch-copy,
+.kch-group-total:hover .kch-copy,
+.kch-copy:focus-visible,
+.kch-copy.done {
+  opacity: 1;
+}
+.kch-copy:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.kch-group table.editing td {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.kch-group .ld-pick {
+  min-width: 120px;
+  max-width: 200px;
+}
+.kch-group table.editing td.num {
+  padding-left: 4px;
+}
+.kch-group table.editing .kch-copy {
+  display: none;
+}
+
+/* The main panel, with the Details button or panel to its right. */
+.kch-stage {
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 44px;
+}
+.kch-stage .kch-panel {
+  margin: 0;
+}
+.kch-side {
+  flex: none;
+  width: 60px;
+}
+.kch-side button {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 76px;
+  border: 0;
+  border-radius: 16px;
+  background: #2490ce;
+  color: #fff !important;
+  box-shadow: 0 6px 20px rgba(34, 80, 140, 0.25);
+  cursor: pointer;
+}
+.kch-side button:hover {
+  background: #1f86c6;
+}
+.kch-details {
+  flex: none;
+  width: 360px;
+  border-radius: 16px;
+  background: #e8edf4;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(34, 80, 140, 0.18);
+}
+.kch-details header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 96px;
+  padding-top: 16px;
+  background: #2490ce;
+  color: #fff;
+}
+.kch-details header [role="tab"] {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 34px;
+  border-radius: 34px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.kch-details header button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #fff !important;
+  cursor: pointer;
+}
+.kch-details header button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.kch-details [role="tabpanel"] {
+  margin: -26px 16px 16px;
+  position: relative;
+  padding: 18px 16px;
+  border-radius: 6px;
+  background: #fff;
+}
+.kch-details h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 400;
+}
+.kch-details p {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.kch-terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 6px;
+  font-size: 12.5px;
+}
+.kch-terms b {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #eef1f6;
+  font-weight: 800;
+}
+.kch-terms i {
+  font-style: normal;
+}
+
+/* Ticking rows in Edit mode, and the bar that then changes them all. */
+.kch-tick {
+  width: 40px;
+  padding-right: 0 !important;
+}
+.kch-tick input {
+  width: 20px;
+  height: 20px;
+  accent-color: #5e8be8;
+  cursor: pointer;
+}
+.kch-group tbody tr.ticked {
+  background: #f1f5fd;
+}
+.kch-page.bulking {
+  padding-top: 96px;
+}
+.kch-bulk {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 82px;
+  padding: 0 6vw 16px;
+  background: #f4f6fa;
+  box-shadow: 0 4px 18px rgba(34, 51, 88, 0.18);
+}
+.kch-bulk-field {
+  font-size: 11.5px;
+  color: #32497f;
+}
+.kch-bulk-field .ld-pick {
+  width: 190px;
+  margin-top: 4px;
+}
+.kch-bulk-tools {
+  position: relative;
+  display: flex;
+  gap: 4px;
+}
+.kch-bulk-tools > button,
+.kch-bulk-x {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.kch-bulk-tools > button:hover,
+.kch-bulk-tools > button[aria-pressed="true"] {
+  background: rgba(50, 73, 127, 0.1);
+}
+.kch-bulk-x {
+  background: #e6ebf3;
+}
+.kch-bulk-pop {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 360px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(34, 51, 88, 0.25);
+  font-size: 13.5px;
+}
+.kch-bulk-pop input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #c8d0e0;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.kch-bulk-pop span {
+  flex: 1;
+}
+.kch-bulk-go {
+  flex: none;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 34px;
+  background: #00ffbe;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kch-bulk-go.danger {
+  background: #da576e;
+  color: #fff !important;
+}
+.kch-bulk-go:disabled,
+.kch-bulk-apply:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.kch-bulk-total {
+  margin-left: auto;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #e6ebf3;
+  font-size: 14.5px;
+}
+.kch-bulk-apply {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 40px;
+  background: #00ffbe;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+@media (max-width: 1100px) {
+  .kch-stage {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* The bar's Match button when the ticked rows can't be matched, and its comment box. */
+.kch-bulk-tools > button.off {
+  opacity: 0.35;
+  cursor: default;
+}
+.kch-bulk-tools > button.off:hover {
+  background: none;
+}
+.kch-bulk-pop.comment {
+  width: 560px;
+  max-width: calc(100vw - 32px);
+  flex-wrap: wrap;
+}
+.kch-bulk-pop.comment > input {
+  flex: 1 1 100%;
+}
+.kch-assign {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+}
+.kch-bulk-pop .kch-assign input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  accent-color: #5e8be8;
+}
+.kch-assign select {
+  height: 32px;
+  max-width: 220px;
+  border: 1px solid #c8d0e0;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+}
+
+/* Apply takes 200 at a time: said under the bar while more than that are ticked. */
+.kch-bulk-limit,
+.ld-bulk-limit {
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: #fff4e0;
+  color: #7a4a00;
+  font-size: 13px;
+  box-shadow: 0 4px 14px rgba(34, 51, 88, 0.15);
+}
+.kch-bulk-limit b,
+.ld-bulk-limit b {
+  margin-right: 6px;
+}
+.kch-bulk-limit {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 6vw;
+  right: 6vw;
+}
+
+/* ---------------------------------------------------------------- AR / AP Aging */
+.kag-chart {
+  width: 100%;
+}
+.kch-chart.kag-page-chart {
+  height: 300px;
+  margin-top: 20px;
+}
+.kag-detail {
+  margin-top: 20px;
+}
+.kag-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kag-detail-head h2 {
+  margin: 0;
+  color: #32497f;
+  font-size: 24px;
+  font-weight: 800;
+}
+.kag-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kag-download:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.kag-asof {
+  margin: 2px 0 16px;
+  color: #5b6d99;
+  font-size: 14px;
+}
+.kag-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #32497f;
+  font-size: 13px;
+}
+.kag-table th,
+.kag-table td {
+  padding: 8px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+.kag-table .num {
+  text-align: right;
+}
+.kag-table thead th {
+  border-bottom: 1px solid #d6dbe5;
+  font-weight: 800;
+}
+.kag-party td {
+  padding-top: 18px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.kag-sub td {
+  color: #5b6d99;
+  font-size: 12px;
+  font-weight: 500;
+}
+.kag-row td {
+  border-top: 1px solid #eef0f5;
+}
+.kag-total td {
+  border-top: 1px solid #d6dbe5;
+  font-weight: 800;
+}
+.kag-grand td {
+  padding-top: 14px;
+  border-top: 2px solid #32497f;
+  font-weight: 800;
+}
+.kag-share td {
+  color: #5b6d99;
+}

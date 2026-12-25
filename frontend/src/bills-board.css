@@ -1,0 +1,449 @@
+/* Bills board after Kira' Bills page (measured 2026-11-26 at 1280x593). Prefix kbb-. */
+.kbb-root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #32497f;
+}
+.kbb-search-row .kiv-filter-pop {
+  top: 37px;
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+}
+
+/* header ⋮ (Kira: transparent until hovered) and its one-item menu */
+.kbb-more {
+  position: relative;
+}
+.kira-circle-btn.kbb-more-btn {
+  background: rgba(255, 255, 255, 0);
+}
+.kira-circle-btn.kbb-more-btn:hover,
+.kira-circle-btn.kbb-more-btn[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.1);
+}
+.kbb-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 193px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.2);
+  overflow: hidden;
+}
+.kbb-menu button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.kbb-menu button:hover,
+.kbb-menu button:focus-visible {
+  background: rgba(50, 73, 127, 0.05);
+  outline: none;
+}
+
+/* the board: columns side by side, 16px apart, ending 100px above the window's bottom */
+.kbb-board {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: 0;
+}
+.kbb-col {
+  flex: 1 1 0;
+  min-width: 0;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 0.5px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  background: rgba(50, 73, 127, 0.05);
+  scrollbar-color: rgba(50, 73, 127, 0.1) rgba(255, 255, 255, 0);
+}
+.kbb-col-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  height: 24px;
+  margin: 8px 8px 0;
+  box-sizing: content-box;
+}
+.kbb-col-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #32497f;
+}
+.kbb-col-title svg {
+  flex: none;
+}
+.kbb-col-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kbb-col:not(:has(.kbb-col-body)) {
+  padding-bottom: 8px;
+}
+.kbb-col-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 2px;
+  border-radius: 8px;
+}
+.kbb-cards {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-anchor: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+}
+.kbb-col-total {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #7080a5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* header buttons: In Review's mail button, Scheduled & Paid's time filter */
+.kbb-forward,
+.kbb-paid {
+  position: relative;
+  flex: none;
+}
+.kbb-head-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  color: #32497f;
+  cursor: pointer;
+}
+.kbb-head-btn:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+.kbb-forward-pop {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.2);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.kbb-forward-pop b {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+}
+.kbb-forward-pop span {
+  display: block;
+  font-size: 13px;
+  line-height: 18px;
+}
+.kbb-forward-pop button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  cursor: pointer;
+}
+.kbb-forward-pop button:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.kbb-paid-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.4);
+  color: #32497f;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.kbb-paid-pill.icon-only {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  justify-content: center;
+}
+.kbb-paid-pill:hover,
+.kbb-paid-pill[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.7);
+}
+.kiv-paid-menu.kbb-paid-menu {
+  top: calc(100% + 4px);
+}
+
+/* a bill card: vendor, number and amount on a whiter top; the date below */
+.kbb-card {
+  flex: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.kbb-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.kbb-card-link:focus-visible {
+  outline: 2px solid #5e8be8;
+  outline-offset: 1px;
+}
+.kbb-card-top {
+  display: flex;
+  gap: 8px;
+  height: 64px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+}
+.kbb-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+.kbb-avatar.blank {
+  background: rgba(50, 73, 127, 0.1);
+}
+.kbb-card-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kbb-card-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 24px;
+}
+.kbb-card-line.sub {
+  height: 16px;
+}
+.kbb-card-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.kbb-card-vendor {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  color: #32497f;
+}
+.kbb-card-read {
+  flex: none;
+  display: inline-flex;
+  color: #5e8be8;
+}
+.kbb-chip {
+  flex: none;
+  align-self: flex-start;
+  margin-top: -1px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: #223358;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 12px;
+  white-space: nowrap;
+}
+.kbb-chip.overdue {
+  background: linear-gradient(92deg, #ffbf60 -13.22%, #ffda84 100%);
+}
+.kbb-chip.voided {
+  background: rgba(50, 73, 127, 0.1);
+}
+.kbb-chip.processing {
+  background: #d9ecfb;
+  color: #2a5a8c;
+}
+.kbb-card-num {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  color: #5b6d99;
+}
+.kbb-card-amt {
+  flex: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: #32497f;
+  font-variant-numeric: tabular-nums;
+}
+.kbb-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 8px;
+  box-sizing: border-box;
+  font-size: 12px;
+  color: #32497f;
+}
+.kbb-card-foot svg {
+  flex: none;
+}
+.kbb-card.processing .kbb-card-top {
+  height: auto;
+}
+
+/* In Review with nothing in it: Kira' "Upload your bills" */
+.kbb-upload-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px 0 0;
+  border-radius: 8px;
+  background: linear-gradient(84deg, rgba(57, 156, 212, 0.1) -4.07%, rgba(94, 91, 233, 0.1) 95.1%);
+  text-align: center;
+}
+.kbb-upload-icon {
+  display: inline-flex;
+}
+.kbb-upload-title {
+  margin-top: 6px;
+  background: linear-gradient(84deg, #399cd4 -4.07%, #5e5be9 95.1%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 25px;
+}
+.kbb-browse {
+  height: 40px;
+  margin-top: 33px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.4);
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  cursor: pointer;
+}
+.kbb-browse:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+.kbb-browse:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.kbb-upload-foot {
+  align-self: stretch;
+  margin-top: 31px;
+  padding: 0 8px 12px;
+}
+.kbb-upload-foot > span {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  color: #8492b2;
+}
+.kbb-upload-email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 19px;
+  cursor: pointer;
+}
+.kbb-upload-email span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.kbb-upload-email svg {
+  flex: none;
+}
+.kbb-upload-email:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+@media (max-width: 900px) {
+  .kbb-board {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto !important;
+  }
+  .kbb-col {
+    max-height: none;
+  }
+}

@@ -1,0 +1,13 @@
+fastapi>=0.115
+uvicorn>=0.30
+sqlalchemy>=2.0.36
+python-multipart>=0.0.9
+httpx>=0.23
+numpy>=1.26
+scipy>=1.13
+scikit-learn>=1.5
+pillow>=10.0
+pymupdf
+reportlab>=4.0
+strawberry-graphql>=0.250
+websockets>=12

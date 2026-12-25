@@ -1,0 +1,4881 @@
+/* Kira organization management pages (/organization/@slug). Prefix org-. */
+
+.org-shell {
+  min-height: 100vh;
+  color: #32497f;
+}
+
+/* ---------------------------------------------------------------- the sidebar: 75px, 246px on hover / menu open, and
+   always 246px at 1550px and wider (Kira' --sidebar-content-width) */
+.org-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 75px;
+  height: 100vh;
+  padding: 8px 0 16px;
+  overflow: hidden;
+  background: #f5f6f9;
+  box-shadow: 0 0 10px rgba(50, 73, 127, 0.1);
+  transition: width 0.35s ease-in-out 0.2s;
+  user-select: none;
+}
+.org-sidebar:hover,
+.org-shell.menu-open .org-sidebar {
+  width: 246px;
+  transition-delay: 0s;
+}
+.org-side-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.org-sidebar:hover .org-side-label,
+.org-shell.menu-open .org-side-label {
+  opacity: 1;
+}
+.org-side-top {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  min-height: 48px;
+  margin: 8px 0 6px;
+}
+.org-side-row {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - 32px);
+  min-width: 40px;
+  height: 34px;
+  margin: 0 12px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.org-side-row > svg {
+  flex: none;
+  min-width: 18px;
+}
+.org-side-row:hover {
+  background: rgba(117, 151, 232, 0.05);
+}
+.org-side-row.active {
+  background: rgba(117, 151, 232, 0.1);
+  font-weight: 800;
+}
+.org-side-row.active:hover {
+  background: rgba(117, 151, 232, 0.15);
+}
+.org-switch {
+  height: 48px;
+}
+.org-switch .org-avatar {
+  margin-left: -2px;
+}
+.org-switch b {
+  overflow: hidden;
+  font-weight: 800;
+  text-overflow: ellipsis;
+}
+.org-switch .org-side-label svg {
+  flex: none;
+  margin: -2px 0;
+}
+.org-side-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+}
+.org-side-foot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 0 8px;
+  border-top: 0.667px solid #d6dbe5;
+}
+.org-keys {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+.org-keys kbd {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border: 0.667px solid #5b6d99;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 12px;
+}
+.org-brand {
+  height: 36px;
+  margin: 0 0 0 17px; /* Kira' ._9e2f35c */
+}
+.org-brand .org-side-label {
+  font-size: 18px;
+  font-weight: 800;
+}
+@media (min-width: 1550px) {
+  .org-sidebar {
+    width: 246px;
+  }
+  .org-side-label {
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------- the page: a 1128px column centred beside the sidebar */
+.org-main {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  margin-left: 75px;
+  padding: 0 24px;
+}
+@media (min-width: 1550px) {
+  .org-main {
+    margin-left: 246px;
+  }
+}
+.org-column {
+  display: flex;
+  flex-direction: column;
+  width: 1128px;
+  max-width: 100%;
+  height: 100vh;
+}
+.org-column.wide {
+  width: 100%;
+  max-width: 1920px;
+}
+.org-head {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin: 24px 0 -38px;
+  padding: 16px 16px 50px;
+  border-radius: 16px 16px 0 0;
+  background: #2490ce;
+  color: #fff;
+}
+.org-head-plain {
+  margin-bottom: 0;
+  padding-bottom: 8px;
+}
+.org-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 34px;
+}
+.org-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 25px;
+  white-space: nowrap;
+}
+.org-head-title svg {
+  flex: none;
+}
+.org-head-org {
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.org-head-org h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 25px;
+}
+.org-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.org-glass {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.org-glass > svg:first-child {
+  margin-left: -3px;
+}
+.org-glass:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.org-glass.round {
+  width: 32px;
+  padding: 0;
+  border-radius: 50%;
+}
+.org-glass.round svg {
+  margin: 0;
+}
+.org-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  border: 0.667px solid #fff;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------------------------------------------------------------- the list on the left (288px) */
+.org-list {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 288px;
+  flex-direction: column;
+  gap: 16px;
+  width: 288px;
+  min-height: 0;
+  padding: 16px 16px 0;
+}
+.org-search {
+  flex: none;
+  padding-bottom: 8px;
+  border-bottom: 0.667px solid rgba(50, 73, 127, 0.12);
+}
+.org-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+}
+.org-search-row > svg {
+  flex: none;
+}
+.org-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 1px 2px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+  line-height: 19px;
+}
+.org-search input::placeholder {
+  color: #8492b2;
+}
+.org-round {
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #32497f;
+  cursor: pointer;
+}
+.org-round:hover {
+  background: rgba(50, 73, 127, 0.05);
+}
+.org-round.on {
+  background: rgba(50, 73, 127, 0.1);
+}
+.org-round.small {
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+}
+.org-round.tiny {
+  width: 24px;
+  height: 24px;
+}
+.org-list-rows {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  margin-right: -15px;
+  padding: 0 15px 16px 0;
+  overflow-y: auto;
+}
+.org-list-row {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.org-list-row:hover {
+  background: rgba(50, 73, 127, 0.03);
+}
+.org-list-row.on {
+  background: rgba(50, 73, 127, 0.05);
+}
+.org-list-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.org-list-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.org-list-name {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-list-name i,
+.org-person-name i {
+  color: #8492b2;
+  font-weight: 400;
+}
+.org-list-line b {
+  flex: none;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 16px;
+}
+.org-list-text small {
+  overflow: hidden;
+  color: #8492b2;
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-list-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 24px 8px;
+  color: #5b6d99;
+  font-size: 12px;
+  text-align: center;
+}
+.org-list-empty b {
+  color: #32497f;
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------------- the detail on the right (white, raised) */
+.org-detail {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 288px;
+  overflow-y: auto;
+  border-radius: 16px 16px 0 0;
+  background: #fff;
+  box-shadow: -1px 1px 3px rgba(0, 0, 0, 0.06);
+}
+.org-detail-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px;
+}
+.org-detail-empty {
+  padding: 48px;
+  color: #8492b2;
+  text-align: center;
+}
+.org-person-card {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(50, 73, 127, 0.03);
+}
+.org-person-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.org-person-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+.org-person-name {
+  overflow: hidden;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 33px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-person-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #5b6d99;
+  font-size: 14px;
+  line-height: 19px;
+}
+.org-person-line > svg {
+  flex: none;
+  color: #32497f;
+}
+.org-person-line > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-dot {
+  display: flex;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+}
+.org-dot i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00f1b3;
+}
+.org-dot.pending i {
+  background: #f0c556;
+}
+.org-person-side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.org-invite-actions {
+  display: flex;
+  gap: 4px;
+}
+.org-entity-side {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 24px;
+}
+.org-entity-side .org-round {
+  width: 32px;
+  height: 32px;
+}
+.org-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.org-pill > svg {
+  margin-left: -3px;
+  transition: transform 0.15s;
+}
+.org-pill:hover:not(:disabled),
+.org-pill.open {
+  background: rgba(50, 73, 127, 0.1);
+}
+.org-pill.small {
+  height: 24px;
+  padding: 0 12px;
+  background: transparent;
+  font-size: 12px;
+  line-height: 16px;
+}
+.org-pill.small > svg {
+  margin-left: -4px;
+}
+.org-pill.small:hover:not(:disabled),
+.org-pill.small.open {
+  background: rgba(50, 73, 127, 0.05);
+}
+.org-pill:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.org-pill:disabled > svg {
+  display: none;
+}
+svg.up {
+  transform: rotate(180deg);
+}
+.org-default-card {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 20px 16px;
+  border-radius: 16px;
+  background: rgba(50, 73, 127, 0.03);
+}
+.org-default-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.org-default-title,
+.org-access-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+}
+.org-default-title svg,
+.org-access-title svg {
+  flex: none;
+}
+.org-default-hint {
+  padding-left: 28px;
+  color: #7080a5;
+  font-size: 12px;
+  line-height: 16px;
+}
+.org-access-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: rgba(50, 73, 127, 0.03);
+}
+.org-access-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 16px;
+}
+.org-access-title {
+  flex: 1;
+}
+.org-access-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px 24px;
+}
+.org-access-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: #fff;
+}
+.org-access-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.org-access-text span {
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-access-text small {
+  color: #7080a5;
+  font-size: 12px;
+  line-height: 16px;
+}
+.org-access-empty {
+  padding: 8px 0;
+  color: #7080a5;
+  font-size: 12px;
+  line-height: 16px;
+}
+.org-access-empty b {
+  display: block;
+  color: #32497f;
+  font-size: 14px;
+}
+
+/* Kira' Assigned | All switch */
+.org-toggle {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 2.2px;
+  border-radius: 99px;
+  background: #eaedf2;
+}
+.org-toggle i {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2.2px;
+  width: 80px;
+  border-radius: 97px;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(50, 73, 127, 0.4);
+  transition: left 0.2s, width 0.2s;
+}
+.org-toggle.all i {
+  left: 84.2px;
+  width: 41px;
+}
+.org-toggle button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 80px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 97px;
+  background: transparent;
+  color: #7080a5;
+  font: inherit;
+  font-size: 13.3333px;
+  font-weight: 800;
+  line-height: 19px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.org-toggle button:last-of-type {
+  width: 41px;
+}
+.org-toggle button[aria-selected="true"] {
+  color: #32497f;
+}
+
+/* ---------------------------------------------------------------- menus */
+.org-role-menu {
+  position: fixed;
+  z-index: 1000;
+  width: 320px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f5f6f9;
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.2);
+  color: #32497f;
+}
+.org-role-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 12px 12px 12px 16px;
+  box-sizing: border-box;
+}
+.org-role-head span {
+  color: #5b6d99;
+  font-size: 10px;
+  line-height: 14px;
+}
+.org-role-menu button {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 59px;
+  padding: 12px 12px 12px 16px;
+  border: 0;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.org-role-menu button > svg {
+  flex: none;
+  margin-top: 2px;
+}
+.org-role-menu button:hover {
+  background: rgba(117, 151, 232, 0.05);
+}
+.org-role-menu button.active {
+  background: rgba(117, 151, 232, 0.1);
+}
+.org-role-menu button.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: #32497f;
+}
+.org-role-menu button span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.org-role-menu b {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+}
+.org-role-menu small {
+  color: #5b6d99;
+  font-size: 10px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.org-role-divider {
+  height: 1px;
+  background: #d6dbe5;
+}
+.org-filters {
+  position: fixed;
+  z-index: 1000;
+  width: 264px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.2);
+  color: #32497f;
+}
+.org-filters-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 8px 8px 0 0;
+  background: #eaedf2;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+}
+.org-filter-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 56px;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  cursor: pointer;
+}
+.org-filter-item.last {
+  border-radius: 0 0 8px 8px;
+}
+.org-filter-item:hover {
+  background: #f5f6f9;
+}
+.org-filter-item > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 19px;
+}
+.org-filter-item b {
+  font-weight: 800;
+}
+.org-filter-on {
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: #00ffbe;
+  color: #223358;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+}
+.org-filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 16px 12px 48px;
+  font-size: 13px;
+}
+.org-filter-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.org-actions {
+  position: fixed;
+  z-index: 1000;
+  width: 200px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+.org-actions a,
+.org-actions button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.org-actions a:hover,
+.org-actions button:hover {
+  background: #f5f6f9;
+}
+
+/* ---------------------------------------------------------------- avatars, badges, copy */
+.org-avatar {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: #79b355;
+  color: #fff;
+  font-weight: 500;
+  line-height: 1;
+  object-fit: cover;
+  text-transform: uppercase;
+}
+.org-avatar.bordered {
+  border: 0.667px solid rgba(255, 255, 255, 0.6);
+}
+/* The entity card's 40px avatar has a solid white edge (Kira' bVfKYo); the header's keeps 60%. */
+.org-card-top .org-avatar.bordered {
+  border-color: #fff;
+}
+.org-avatar.big {
+  border-radius: 8px;
+}
+.org-person {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #7597e8;
+  color: #fff;
+  font-weight: 500;
+  line-height: 1;
+}
+.org-plan {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 12px 0 8px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  background: #e1dbff;
+  color: #32497f;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.org-plan.big {
+  height: 32px;
+  padding: 0 12px 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+}
+.org-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #5b6d99;
+  font: inherit;
+  font-size: 14px;
+  line-height: 19px;
+  cursor: pointer;
+}
+.org-copy span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-copy i {
+  display: flex;
+  flex: none;
+  color: #32497f;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.org-copy:hover i,
+.org-copy:focus-visible i {
+  opacity: 1;
+}
+.org-copy.small {
+  gap: 6px;
+  color: #7080a5;
+  font-size: 12px;
+  line-height: 16px;
+}
+.org-copy.small i {
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  /* Kira' ._710b6b6._ce35145.large: a round, lightly tinted 20px button */
+  border-radius: 50%;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------- All Entities */
+.org-guide {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  gap: 12px;
+  margin-bottom: -38px;
+  padding: 12px 16px 50px;
+  /* Kira' ._65358ca: a flat 10% white over the header blue, inside a transparent 1px border. */
+  border: 1px solid transparent;
+  background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)), #2490ce;
+}
+.org-guide-row {
+  display: flex;
+  align-items: center;
+}
+.org-guide-row > .org-glass svg {
+  transition: transform 0.2s;
+}
+.org-guide-row > .org-glass svg.down {
+  transform: rotate(90deg);
+}
+.org-guide-actions {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;
+  gap: 14px;
+}
+.org-guide-cards {
+  display: flex;
+  gap: 16px;
+}
+.org-guide-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 130px;
+  height: 114px;
+  padding: 16px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-decoration: none;
+}
+.org-guide-card:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+.org-guide-card svg {
+  position: absolute;
+  top: -26px;
+  right: -26px;
+  color: rgba(255, 255, 255, 0.5);
+}
+/* Kira icon line weights: sidebar 1.7px (2px on the open page), everything
+   else on the page 1.5px. Kira's own logo keeps its mark. */
+.org-side-row:not(.org-brand) svg :is(path, circle, line, rect, polyline) {
+  stroke-width: 1.7px;
+}
+.org-side-row.active:not(.org-brand) svg :is(path, circle, line, rect, polyline) {
+  stroke-width: 2px;
+}
+.org-guide svg :is(path, circle, line, rect, polyline),
+.org-card svg :is(path, circle, line, rect, polyline) {
+  stroke-width: 1.5px;
+}
+.org-guide-card span {
+  position: relative;
+}
+.org-grid-panel {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
+  /* Kira' ._c00de1e: frosted glass over the header blue, which is what softens the blue behind the cards. The
+     cards scroll inside it (.org-grid-scroll), so the glass also covers the scrollbar's gutter. */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px 16px 0 0;
+  background: rgba(255, 255, 255, 0.6);
+  background-blend-mode: luminosity;
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
+}
+/* Kira' ._bc16df8: an always-on scrollbar; the right padding gives up the scrollbar's width (--kira-sb, main.tsx). */
+.org-grid-scroll {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 16px max(0px, calc(16px - var(--kira-sb, 15px))) 16px 16px;
+  overflow: hidden scroll;
+}
+.org-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.org-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 16px;
+  /* Kira' ._28483dc: glass fill, and a 1px edge that fades from bright (top left) to clear and back. */
+  background-color: rgba(255, 255, 255, 0.4);
+  background-image: radial-gradient(52.43% 57.5% at 50% 100%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(139deg, rgba(255, 255, 255, 0) 8.06%, rgba(255, 255, 255, 0.1) 70.11%);
+  isolation: isolate;
+  transition: box-shadow 0.1s;
+}
+.org-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(149deg, rgba(255, 255, 255, 0.7) 4.33%, rgba(255, 255, 255, 0) 34.44% 46.96%, rgba(255, 255, 255, 0.4) 78.54%);
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+}
+.org-card:hover {
+  box-shadow: 0 0 10px rgba(50, 73, 127, 0.3);
+}
+.org-card-inner {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  /* Kira' ._be69c33 */
+  background-color: rgba(255, 255, 255, 0.8);
+  background-image: radial-gradient(52.43% 57.5% at 50% 100%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(139deg, rgba(255, 255, 255, 0) 8.06%, rgba(255, 255, 255, 0.1) 70.11%);
+}
+.org-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.org-card-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.org-card-name > a,
+.org-card-name > span {
+  overflow: hidden;
+  color: #32497f;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 25px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-card-name > span.placeholder {
+  opacity: 0.45;
+}
+.org-card-name > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+.org-card-name .org-copy {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  margin-top: -2px;
+}
+.org-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.org-card-members {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px 0 8px;
+  font-size: 14px;
+  line-height: 19px;
+}
+.org-card-members b {
+  font-weight: 800;
+}
+.org-checklist {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 6px 0 10px;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.org-checklist:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.org-checklist i {
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: #00ffbe;
+  color: #223358;
+  font-style: normal;
+}
+.org-card.locked {
+  opacity: 0.75;
+}
+.org-welcome {
+  padding: 32px;
+  text-align: center;
+}
+.org-welcome h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.org-welcome p {
+  margin: 0;
+  color: #5b6d99;
+}
+
+/* ---------------------------------------------------------------- Organization Settings */
+.org-set-nav {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 256px;
+  flex-direction: column;
+  gap: 4px;
+  width: 256px;
+  padding: 16px;
+}
+.org-set-nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  cursor: pointer;
+}
+.org-set-nav button:hover {
+  background: rgba(50, 73, 127, 0.03);
+}
+.org-set-nav button.on {
+  background: rgba(50, 73, 127, 0.05);
+}
+.org-set-detail {
+  left: 256px;
+  background: #f5f6f9;
+}
+.org-set-scroll {
+  padding: 16px;
+}
+.org-set-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.org-set-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(50, 73, 127, 0.03);
+}
+.org-set-card.sub {
+  gap: 24px;
+}
+.org-set-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 32px;
+}
+.org-set-card-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 25px;
+}
+.org-set-card-head .grow,
+.org-invite-card-head .grow {
+  flex: 1;
+  min-width: 0;
+}
+.org-tile {
+  display: grid;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 4px;
+  background: rgba(50, 73, 127, 0.1);
+}
+.org-set-white {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #fff;
+}
+.org-set-white.column {
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 19px;
+}
+.org-set-white.column b {
+  font-weight: 800;
+}
+.org-set-white.column span {
+  color: #5b6d99;
+}
+.org-set-who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.org-set-who b {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 33px;
+}
+.org-set-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.org-set-logo,
+.org-add-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 72px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: rgba(50, 73, 127, 0.03);
+}
+.org-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 32px;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.org-text-btn svg {
+  margin-left: -4px;
+}
+.org-text-btn:hover {
+  background: rgba(50, 73, 127, 0.05);
+}
+.org-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  color: #32497f;
+}
+.org-field > span {
+  font-size: 12px;
+  line-height: 16px;
+}
+.org-field i {
+  color: #8492b2;
+  font-style: normal;
+}
+.org-field input,
+.org-field select,
+.org-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 8px;
+  border: 0.667px solid #c1c8d9;
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.5);
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+}
+.org-field select {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.5)
+    url("data:image/svg+xml;utf8,%3Csvg%20width%3D'18'%20height%3D'10'%20viewBox%3D'0%200%2018%2010'%20fill%3D'none'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%3E%3Cpath%20d%3D'M0.998047%201L8.99805%209L16.998%201'%20stroke%3D'%2332497f'%20stroke-width%3D'1.3702'%2F%3E%3C%2Fsvg%3E")
+    no-repeat calc(100% - 12px) center / 12px 8px;
+  cursor: pointer;
+}
+.org-field textarea {
+  height: 88px;
+  resize: vertical;
+}
+.org-field input:hover,
+.org-field select:hover,
+.org-field textarea:hover {
+  border-color: #98a4bf;
+  background-color: #fff;
+}
+.org-field input:focus,
+.org-field select:focus,
+.org-field textarea:focus {
+  border-color: #7597e8;
+  background-color: #fff;
+}
+.org-field-error {
+  color: #b42318;
+  font-size: 12px;
+}
+.org-set-slug {
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(50, 73, 127, 0.03);
+}
+.org-set-slug > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+}
+.org-set-slug small {
+  color: #7080a5;
+  font-size: 10px;
+  line-height: 14px;
+}
+.org-set-slug .org-copy.small {
+  color: #5b6d99;
+}
+.org-set-slug .org-copy.small i {
+  opacity: 0;
+}
+.org-set-slug .org-copy.small:hover i {
+  opacity: 1;
+}
+.org-set-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 0.667px solid #d6dbe5;
+}
+.org-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.org-btn:hover:not(:disabled) {
+  background: rgba(50, 73, 127, 0.1);
+}
+.org-btn.text {
+  height: 32px;
+  padding: 0 12px;
+  background: transparent;
+}
+.org-btn.ghost {
+  padding: 0 16px;
+  background: transparent;
+}
+.org-btn.primary {
+  background: #00ffbe;
+  color: #223358;
+}
+.org-btn.primary:hover:not(:disabled) {
+  background: #75ffdc;
+}
+.org-btn.primary:disabled {
+  background: rgba(0, 255, 190, 0.4);
+  color: #7080a5;
+  cursor: default;
+}
+.org-btn.min80 {
+  min-width: 80px;
+  height: 32px;
+  padding: 0 16px;
+}
+.org-btn.wide {
+  min-width: 200px;
+}
+.org-btn.danger {
+  background: #e5484d;
+  color: #fff;
+}
+.org-btn.danger:hover:not(:disabled) {
+  background: #d93d42;
+}
+.org-btn.danger:disabled {
+  background: rgba(229, 72, 77, 0.4);
+  cursor: default;
+}
+
+/* Subscription */
+.org-sub-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(50, 73, 127, 0.03);
+}
+.org-sub-billed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 35px;
+}
+.org-sub-billed > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.org-sub-billed small {
+  color: #7080a5;
+  font-size: 12px;
+  line-height: 16px;
+}
+.org-sub-billed b {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+}
+.org-sub-banner {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 0.667px solid #399cd4;
+  border-radius: 9px;
+  background: linear-gradient(84deg, rgba(57, 156, 212, 0.1) -4.07%, rgba(120, 98, 255, 0.1) 100%);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.org-sub-banner b {
+  font-weight: 800;
+}
+.org-sub-banner span {
+  color: #5b6d99;
+}
+.org-sub-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.org-sub-plan-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 8px 8px 0 0;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  font-size: 14px;
+  line-height: 19px;
+}
+.org-sub-plan-tile {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 4px;
+  background: #e1dbff;
+}
+.org-sub-count {
+  display: grid;
+  min-width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 4px;
+  background: #f5f6f9;
+}
+.org-sub-plan ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.org-sub-plan li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 8px 8px 8px 32px;
+  box-sizing: border-box;
+  background: #f5f6f9;
+  color: #5b6d99;
+  font-size: 14px;
+  line-height: 19px;
+  text-decoration: none;
+}
+.org-sub-plan li a svg:last-child {
+  margin-left: auto;
+  color: #32497f;
+}
+.org-sub-plan li:last-child a {
+  border-radius: 0 0 8px 8px;
+}
+.org-sub-plan li a:hover {
+  background: #eaedf2;
+}
+
+/* ---------------------------------------------------------------- modals (Kira' blurred overlay, centred) */
+.org-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow: auto;
+  background: radial-gradient(172% 378% at -9.5% -24%, rgba(0, 92, 140, 0.1) 0%, rgba(0, 10, 15, 0) 100%), rgba(196, 215, 236, 0.35);
+  -webkit-backdrop-filter: blur(30px);
+  backdrop-filter: blur(30px);
+}
+.org-modal-center {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 50px 0;
+}
+.org-modal {
+  position: relative;
+  color: #32497f;
+}
+/* Add Team Member: 552px, a 132px blue head, white cards on #f5f6f9, a 72px white footer */
+.org-invite {
+  width: 552px;
+  padding-bottom: 72px;
+  border-radius: 16px;
+  background: #f5f6f9;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+.org-invite-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  height: 132px;
+  padding: 25px 24px 0;
+  box-sizing: border-box;
+  border-radius: 16px 16px 0 0;
+  background: #2490ce;
+  color: #fff;
+}
+.org-invite-head .org-avatar {
+  font-size: 18px !important;
+}
+.org-invite-head span {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 33px;
+  white-space: nowrap;
+}
+.org-invite-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: -48px;
+  padding: 0 24px 24px;
+}
+.org-invite-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: #fff;
+}
+.org-invite-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 16px;
+  font-size: 18px;
+  line-height: 25px;
+}
+.org-invite-card-head svg {
+  flex: none;
+}
+.org-invite-email {
+  padding: 8px 16px 24px;
+}
+.org-invite-entities {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 16px 24px;
+}
+.org-invite-entity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: rgba(50, 73, 127, 0.03);
+}
+.org-invite-foot {
+  position: absolute;
+  right: 0;
+  bottom: -72px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 72px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  border-radius: 0 0 16px 16px;
+  background: #fff;
+}
+.org-invite .org-btn.primary:disabled {
+  background: rgba(50, 73, 127, 0.05);
+  color: #8492b2;
+}
+/* Add an entity: an 860px glass frame round a white(.7) card */
+.org-add-entity {
+  width: 860px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 0 0 1px #fff, 0 0 20px rgba(0, 0, 0, 0.1);
+}
+.org-add-inner {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+.org-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 496px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+.org-add-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+}
+.org-add-head .org-avatar {
+  font-size: 28px !important;
+}
+.org-add-head h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 33px;
+}
+.org-add-head > div > div {
+  font-size: 14px;
+  line-height: 19px;
+}
+.org-add-row {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+.org-add-fields {
+  display: flex;
+  flex: 0 0 334px;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: linear-gradient(84deg, rgba(57, 156, 212, 0.03) -4.07%, rgba(120, 98, 255, 0.03) 100%);
+}
+.org-add-logo {
+  height: 48px;
+}
+.org-add-logo img {
+  width: 33px;
+  height: 33px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.org-add-logo-box {
+  display: grid;
+  flex: none;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  box-sizing: border-box;
+  border: 0.667px solid #fff;
+  border-radius: 4px;
+  background: linear-gradient(84deg, rgba(57, 156, 212, 0.1) -4.07%, rgba(120, 98, 255, 0.1) 100%);
+}
+.org-add-logo-box.big {
+  width: 41px;
+  height: 41px;
+}
+.org-add-preview {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #d6e9fc 0%, #c8e1fb 100%);
+}
+.org-add-preview-card {
+  display: flex;
+  flex-direction: column;
+  width: 324px;
+}
+.org-add-preview-org {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px 28px;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(84deg, rgba(57, 156, 212, 0.15) -4.07%, rgba(120, 98, 255, 0.15) 100%);
+  font-size: 12px;
+}
+.org-add-preview-org b {
+  font-weight: 800;
+}
+.org-card.preview {
+  margin-top: -16px;
+  background-color: rgba(255, 255, 255, 0.4);
+}
+.org-add-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+}
+/* Start over */
+.org-alert {
+  width: 480px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+.org-alert-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 24px 0;
+  font-size: 18px;
+}
+.org-alert-head b {
+  font-weight: 800;
+}
+.org-alert-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 24px;
+  font-size: 14px;
+  line-height: 21px;
+}
+.org-alert-list ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+.org-alert-note {
+  color: #5b6d99;
+}
+.org-alert-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 24px 24px;
+}
+
+/* ---------------------------------------------------------------- Developer, Connections, toast, states */
+.org-dev-band {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin-bottom: -38px;
+  color: #fff;
+}
+.org-dev-band .kdev-band {
+  padding: 12px 16px 50px;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+}
+.org-dev-band .kdev-guides > * {
+  flex: 0 0 calc((100% - 48px) / 4);
+  max-width: none;
+  height: 114px;
+  box-sizing: border-box;
+}
+.org-dev-body {
+  display: block;
+  padding: 16px;
+  overflow-y: auto;
+  border-color: rgba(255, 255, 255, 0.7);
+  background: #eaedf2;
+}
+.org-connections .kset-main {
+  display: flex;
+  flex-direction: column;
+}
+.org-conn-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.org-conn-empty b {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.org-conn-empty > span {
+  color: #5b6d99;
+  font-size: 14px;
+}
+.org-conn-art {
+  position: relative;
+  width: 420px;
+  height: 320px;
+}
+.org-conn-glow {
+  position: absolute;
+  inset: 40px 70px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 255, 190, 0.35), rgba(117, 151, 232, 0.25) 55%, rgba(117, 151, 232, 0) 100%);
+  filter: blur(12px);
+}
+.org-conn-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 120px;
+  height: 120px;
+  place-items: center;
+  border-radius: 50%;
+  background: #00ffbe;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.7), 0 6px 30px rgba(50, 73, 127, 0.2);
+  transform: translate(-50%, -50%);
+}
+.org-conn-node {
+  position: absolute;
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 2px 12px rgba(50, 73, 127, 0.12);
+  color: rgba(117, 151, 232, 0.7);
+}
+.org-conn-node.n0 { top: 0; left: 110px; }
+.org-conn-node.n1 { top: 0; right: 80px; }
+.org-conn-node.n2 { top: 120px; left: 0; }
+.org-conn-node.n3 { top: 120px; right: 0; }
+.org-conn-node.n4 { bottom: 0; left: 70px; }
+.org-conn-node.n5 { bottom: 0; right: 110px; }
+.org-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  z-index: 1200;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #223358;
+  box-shadow: 0 6px 24px rgba(34, 51, 88, 0.25);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+.org-toast.bad {
+  background: #b42318;
+}
+.org-loading {
+  height: 220px;
+  margin-top: 24px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.35));
+}
+.org-error {
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------------------------------------------------------------- the entity menu (sidebar top; 246px white card) */
+.org-menu {
+  position: fixed;
+  top: 68px;
+  left: 16px;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  width: 246px;
+  max-height: calc(100vh - 84px);
+  overflow-y: auto;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 20px rgba(50, 73, 127, 0.2);
+  color: #32497f;
+}
+.org-menu-top {
+  padding: 12px;
+}
+.org-menu-org {
+  border: 0.667px solid rgba(50, 73, 127, 0.2);
+  border-radius: 6px;
+  background: #fff;
+}
+.org-menu-org > button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding: 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.org-menu-org > button > span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.org-menu-org b {
+  overflow: hidden;
+  font-weight: 400;
+  line-height: 17px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-menu-orgs {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border-top: 0.667px solid rgba(50, 73, 127, 0.12);
+}
+.org-menu-orgs a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 4px;
+  color: #32497f;
+  font-size: 14px;
+  text-decoration: none;
+}
+.org-menu-orgs a:hover,
+.org-menu-orgs a.on {
+  background: rgba(117, 151, 232, 0.1);
+}
+.org-menu-all {
+  margin-bottom: 4px;
+  padding: 0 12px;
+}
+.org-menu-all a,
+.org-menu-entities a {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 4px;
+  color: #32497f;
+  font-size: 14px;
+  line-height: 17px;
+  text-decoration: none;
+}
+.org-menu-all a {
+  justify-content: flex-start;
+}
+.org-menu-all a svg {
+  padding: 2px;
+  box-sizing: border-box;
+}
+.org-menu-all a:hover,
+.org-menu-entities a:hover {
+  background: #f5f6f9;
+}
+.org-menu-entities {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 15px 4px 12px;
+}
+.org-menu-entities a {
+  height: 41px;
+  border: 0.667px solid transparent;
+}
+.org-menu-entities a > span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.org-menu-entities a.selected {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(117, 151, 232, 0.1);
+}
+.org-menu-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-menu-count {
+  margin: -4px 0 -4px -6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #00ffbe;
+  color: #32497f;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+}
+.org-menu-section {
+  padding: 6px 0;
+  border-top: 1px solid #eaedf2;
+}
+.org-menu-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px;
+  padding: 8px 12px;
+}
+.org-menu-me > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.org-menu-me b {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-menu-me small {
+  overflow: hidden;
+  color: #5b6d99;
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-menu-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 222px;
+  height: 36px;
+  margin: 0 12px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.org-menu-row:hover {
+  background: rgba(117, 151, 232, 0.05);
+}
+.org-menu-row svg {
+  flex: none;
+}
+
+.org-card.preview .org-card-inner {
+  background: rgba(255, 255, 255, 0.45);
+}
+.org-shell.menu-open .org-switch {
+  background: rgba(117, 151, 232, 0.05);
+}
+
+/* Organization Connections: the zero state under the art (18/800 title, 14/400 line, 4 apart, 24 under the art) */
+.org-conn-zero {
+  gap: 24px;
+}
+.org-conn-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  text-align: center;
+}
+.org-conn-text b {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 25px;
+}
+.org-conn-text span {
+  color: #5b6d99;
+  font-size: 14px;
+  line-height: 19px;
+}
+.org-connections .kcn-shell {
+  height: max(480px, calc(100vh - 115px));
+  margin-top: 16px;
+}
+.org-conn-zero {
+  padding: 40px 0;
+}
+.org-conn-zero .kcn-art {
+  width: 500px;
+  margin-bottom: 0;
+}
+.org-toast a {
+  margin-left: 12px;
+  color: #00ffbe;
+  font-weight: 800;
+}
+
+/* Organization Settings → Email (Kira only) */
+.org-email-msg {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(0, 255, 190, 0.18);
+  font-size: 14px;
+}
+.org-email-msg.bad {
+  background: rgba(229, 72, 77, 0.12);
+}
+.org-email-msg a {
+  margin-left: 10px;
+  font-weight: 800;
+}
+.org-email-state {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(50, 73, 127, 0.08);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.org-email-state.on {
+  background: #e1dbff;
+}
+.org-email-body {
+  gap: 12px !important;
+}
+.org-email-body > span {
+  color: #5b6d99;
+}
+.org-email-body b {
+  color: #32497f;
+}
+.org-email-uri {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(50, 73, 127, 0.03);
+}
+.org-email-uri small {
+  color: #7080a5;
+  font-size: 10px;
+  line-height: 14px;
+}
+.org-email-uri .org-copy i {
+  opacity: 1;
+}
+.org-email-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+.org-btn.soft {
+  background: rgba(50, 73, 127, 0.05);
+}
+a.org-btn {
+  text-decoration: none;
+}
+.org-btn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.org-email-body {
+  align-items: stretch !important;
+}
+
+/* ---------------------------------------------------------------- an accounting firm's All Clients
+   (Kira /firm/@slug/list/YYYY/quarter/Q layout) */
+.org-firm-panel {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-height: 0;
+  border: 1.33px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  background: rgba(255, 255, 255, 0.6);
+}
+.org-firm-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 16px;
+  border-radius: 15px 15px 0 0;
+  background: #fff;
+}
+.org-firm-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.org-quarter {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 32px;
+  color: #32497f;
+}
+.org-q-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 32px;
+  border: 0;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  cursor: pointer;
+}
+.org-q-arrow.left {
+  padding: 0 4px 0 10px;
+  border-radius: 16px 0 0 16px;
+}
+.org-q-arrow.right {
+  padding: 0 7px;
+  border-radius: 0 16px 16px 0;
+}
+.org-q-arrow:disabled {
+  color: #8492b2;
+  cursor: default;
+}
+.org-q-arrow svg {
+  margin-left: -3px;
+}
+.org-q-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 110px;
+  height: 32px;
+  padding: 0 16px;
+  background: rgba(50, 73, 127, 0.05);
+  font-size: 14px;
+  line-height: 19px;
+  white-space: nowrap;
+}
+.org-q-label svg {
+  margin-left: -3px;
+}
+.org-q-label b {
+  font-weight: 700;
+}
+.org-firm-search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  height: 34px;
+  padding: 12px 8px 12px 16px;
+  border-radius: 20px;
+  background: #f5f6f9;
+  color: #32497f;
+}
+.org-firm-search:focus-within {
+  box-shadow: 0 0 0 2px #7597e8;
+}
+.org-firm-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 1px 2px 1px 5px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+}
+.org-firm-search input::placeholder {
+  color: #8492b2;
+}
+.org-round {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #32497f;
+  cursor: pointer;
+}
+.org-round:hover,
+.org-round[aria-pressed="true"] {
+  background: rgba(50, 73, 127, 0.05);
+}
+.org-firm-table-wrap {
+  position: relative;
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow: auto;
+  background: #fff;
+}
+.org-firm-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  color: #32497f;
+}
+.org-firm-table col.status {
+  width: 65px;
+}
+.org-firm-table col.divider {
+  width: 35px;
+}
+.org-firm-table col.actions {
+  width: 164px;
+}
+.org-firm-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+}
+.org-firm-table th {
+  padding: 8px 4px 14px;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 14px;
+  text-align: center;
+  white-space: nowrap;
+}
+.org-firm-table th.client {
+  padding-left: 16px;
+  text-align: left;
+}
+.org-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: -4px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #32497f;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 14px;
+  cursor: pointer;
+}
+.org-sort span {
+  padding-left: 32px;
+}
+.org-sort svg {
+  margin-top: -7px;
+}
+.org-firm-table tbody tr {
+  transition: box-shadow 0.15s;
+}
+.org-firm-table tbody tr.clickable {
+  cursor: pointer;
+}
+.org-firm-table tbody tr.clickable:hover {
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.15);
+}
+.org-firm-table td {
+  height: 65px;
+  padding: 14px 4px;
+  border-bottom: 1px solid #f5f6f9;
+  vertical-align: middle;
+}
+.org-firm-table td.client {
+  padding-left: 16px;
+}
+.org-firm-table td.status {
+  text-align: center;
+}
+.org-firm-table td.divider {
+  position: relative;
+}
+.org-firm-table td.divider span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  width: 1px;
+  background: #f5f6f9;
+}
+.org-firm-table td.actions {
+  padding-right: 16px;
+  text-align: right;
+}
+.org-fc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.org-fc-gap {
+  flex: 0 0 24px;
+}
+.org-fc .org-avatar,
+.org-fc img {
+  border-radius: 4px;
+}
+.org-fc-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.org-fc-name {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-fc-sub {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 16px;
+  color: rgba(50, 73, 127, 0.6);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.org-copy.tiny {
+  padding: 0;
+  background: none;
+}
+.org-copy.tiny span {
+  display: none;
+}
+.org-copy.tiny i {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(50, 73, 127, 0.05);
+  opacity: 1;
+}
+.org-copy.tiny i svg {
+  width: 10px;
+  height: 10px;
+}
+.org-fs-tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 3px;
+  border-radius: 55px;
+  background: #eaedf2;
+  color: #32497f;
+  vertical-align: middle;
+}
+.org-fs-tick.done {
+  background: #00ffbe;
+}
+.org-fs-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: #dc812d;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 14px;
+  vertical-align: middle;
+}
+.org-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 80px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.org-pill-btn svg {
+  margin-left: -3px;
+}
+.org-pill-btn:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+
+/* ================================================================ Manage Team / Manage Entities, matched to Kira
+   (computed styles of my.kira.local/organization/@…/team and /entities, 2026-11-17, and its public CSS) */
+
+/* The body panel is frosted glass (._de5159d), which softens the header blue showing through behind the list. */
+.org-body {
+  overflow: hidden;
+  border: 1px solid #fff;
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
+}
+/* Kira draws every icon on these pages with 1.5px lines (its per-component stroke rules); Kira's own mark keeps its. */
+.org-shell svg :is(path, circle, line, rect, polyline),
+.org-role-menu svg :is(path, circle, line, rect, polyline),
+.org-modal svg :is(path, circle, line, rect, polyline),
+.org-filters svg :is(path, circle, line, rect, polyline),
+.org-actions svg :is(path, circle, line, rect, polyline) {
+  stroke-width: 1.5px;
+}
+.org-brand svg :is(path, circle, line, rect, polyline) {
+  stroke-width: 2.6px;
+}
+/* The list search (._9067881): grey-blue magnifier, the field takes the room, a 40px round filter button. */
+.org-search-row > svg {
+  color: #7080a5;
+}
+.org-search-row .org-round {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.org-search input::placeholder {
+  color: #7080a5;
+}
+/* The person / entity card (._b1151ab): a 33px name block; the email line in #5b6d99. */
+.org-person-name {
+  display: block;
+  height: 33px;
+}
+.org-person-line {
+  color: #5b6d99;
+}
+.org-person-line > svg {
+  color: #5b6d99;
+}
+.org-dot.idle i {
+  background: #adb6cc;
+}
+/* Role menus: the header icon is #5b6d99 and the separator half a pixel (._33b4259). */
+.org-role-head svg {
+  color: #5b6d99;
+}
+.org-role-divider {
+  height: 0.5px;
+}
+/* "Invite Pending" (._5c2f04f): sm in lists and cards, md in an entity's member rows. */
+.org-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2px;
+  width: fit-content;
+  border-radius: 4px;
+  color: #223358;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+.org-badge.sm {
+  height: 16px;
+  padding: 0 8px;
+  border: 1px solid #fff;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 14px;
+}
+.org-badge.md {
+  height: 21px;
+  padding: 0 10px;
+  border: 1px solid rgba(50, 73, 127, 0.1);
+  background: rgba(50, 73, 127, 0.1);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+/* A pending invite's card (._840e8e2): avatar, email, badge; Revoke / Resend on the right. */
+.org-invite-card-pending {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(50, 73, 127, 0.03);
+}
+.org-invite-card-pending .org-person-main {
+  flex: 1;
+  min-width: 0;
+}
+.org-badge-line {
+  display: flex;
+  align-items: center;
+}
+.org-invite-buttons {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+/* Kira' medium buttons (32px): ghost-dark (Revoke Invite) and secondary-dark (Resend Invite). */
+.org-btn.medium {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.275s;
+}
+.org-btn.medium svg {
+  width: 20px;
+  height: 20px;
+  margin-left: -3px;
+}
+.org-btn.medium.ghost-dark {
+  padding: 0 12px;
+  background: transparent;
+  color: #32497f;
+}
+.org-btn.medium.ghost-dark:hover:not(:disabled) {
+  background: rgba(50, 73, 127, 0.05);
+}
+.org-btn.medium.secondary-dark {
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+}
+.org-btn.medium.secondary-dark:hover:not(:disabled) {
+  background: rgba(50, 73, 127, 0.1);
+}
+.org-btn.medium:disabled {
+  color: #8492b2;
+  cursor: default;
+}
+/* Remove / Leave / Revoke confirm (._b40c92a … ._aab1cce): orange error line and confirm button (Kira' "error"). */
+.org-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.org-confirm p {
+  margin: 0;
+}
+.org-confirm-error {
+  color: #fb902f;
+  font-size: 12px;
+  line-height: 16px;
+}
+.org-confirm-preview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(50, 73, 127, 0.03);
+}
+.org-confirm-preview > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.org-confirm-preview > div > span {
+  overflow: hidden;
+  color: #32497f;
+  font-size: 14px;
+  line-height: 19px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-confirm-preview small {
+  overflow: hidden;
+  color: #5b6d99;
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.org-confirm-modal .org-btn.danger {
+  background: #fb902f;
+  color: #fff;
+}
+.org-confirm-modal .org-btn.danger:hover:not(:disabled) {
+  background: #dc812d;
+}
+.org-confirm-modal .org-btn.danger:disabled {
+  background: rgba(251, 144, 47, 0.7);
+}
+/* An entity's team member rows (._497cfa7): invites are faded, No Access a little. */
+.org-access-row {
+  transition: background 0.12s;
+}
+.org-access-row.pending {
+  background: rgba(255, 255, 255, 0.5);
+}
+.org-access-row.pending > .org-person,
+.org-access-row.pending > .org-access-text {
+  opacity: 0.5;
+}
+.org-access-row.muted > .org-person,
+.org-access-row.muted > .org-access-text {
+  opacity: 0.6;
+}
+/* Solid (filled) icons keep their 1px outline. */
+.org-shell svg[data-name$="Solid"] :is(path, circle, line, rect, polyline),
+.org-modal svg[data-name$="Solid"] :is(path, circle, line, rect, polyline) {
+  stroke-width: 1px;
+}
+/* The entity card's copyable email (._e751382): a dotted underline and the copy icon appear on hover, in #5b6d99. */
+.org-person-line .org-copy {
+  gap: 8px;
+  color: inherit;
+}
+.org-person-line .org-copy span {
+  text-decoration: underline dotted transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.org-person-line .org-copy:hover span,
+.org-person-line .org-copy:focus-visible span {
+  text-decoration-color: currentColor;
+}
+.org-person-line .org-copy i {
+  width: 16px;
+  height: 16px;
+  color: #5b6d99;
+  font-style: normal;
+}
+/* Add an entity: the preview card as Kira stacks it (._287a4f9): the blue gradient (._70e8921) under a 40% white card
+   with a 1px clear border, and its 80% white inner card. */
+.org-card.preview {
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  background-color: transparent;
+  background-image: radial-gradient(52.43% 57.5% at 50% 100%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(139deg, rgba(255, 255, 255, 0) 8.06%, rgba(255, 255, 255, 0.1) 70.11%),
+    linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), linear-gradient(90deg, #d6e9fc 0%, #c8e1fc 100%);
+}
+.org-card.preview .org-card-inner {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+.org-add-preview-org b {
+  line-height: normal;
+}
+/* Add Team Member errors as Kira shows them: an address problem above the email (._8a48f7a, warning icon ._cba8c93)
+   with the field outlined in orange, and a failed send in the footer, left of the buttons (._77ccf3e). */
+.org-invite-error {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(220, 38, 38, 0.08);
+  color: #dc812d;
+  font-size: 13px;
+}
+.org-invite-error svg {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  color: #dc812d;
+}
+.org-invite-email input.invalid,
+.org-invite-email input.invalid:focus {
+  border-color: #dc812d;
+}
+.org-invite-foot-error {
+  flex: 1;
+  color: #b94e00;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+/* A notice with a title and Try again (Kira' snackbar: message, description, button). */
+.org-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.org-toast-title {
+  font-weight: 800;
+}
+.org-toast-action {
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.org-toast-action:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+.org-invite-card > .org-invite-error {
+  margin: 0 16px 16px;
+}
+
+/* ================================================================ a firm's clients (Kira, captured live 2026-11-18 at 1280x870) */
+/* Client row: the lead's 24px avatar (opens the client settings), the actions menu and the open arrow, 8px apart. */
+.org-fc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.org-fc-lead,
+.org-fc-menu,
+.org-fc-open {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #32497f;
+  cursor: pointer;
+}
+.org-fc-lead .org-person {
+  box-sizing: border-box;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  font-size: 11px !important;
+  font-weight: 500;
+}
+.org-fc-menu:hover,
+.org-fc-menu.open,
+.org-fc-open:hover {
+  background: rgba(50, 73, 127, 0.1);
+}
+.org-fc-open svg {
+  stroke-width: 1.5;
+}
+/* The actions menu: 200px, 8px radius, 36px rows (8px padding, 20px icon, 12px/800 label). */
+.org-action-menu {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: rgba(0, 0, 0, 0.1) 0 2px 20px 0;
+}
+.org-action-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+.org-action-menu button svg {
+  flex: none;
+  stroke-width: 1.5;
+}
+.org-action-menu button:hover:not([aria-disabled="true"]) {
+  background: rgba(50, 73, 127, 0.05);
+}
+.org-action-menu button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+/* Kira' default Menu (View All Clients' ⋮; measured live 2026-11-20): as wide as its labels (each item at least
+   140px), 43px items (12px padding, 14/800/19), 0 0 12px #32497f33 shadow, at most 300px tall. */
+.org-action-menu.org-menu-default {
+  width: auto;
+  max-height: 300px;
+  overflow-y: auto;
+  box-shadow: 0 0 12px rgba(50, 73, 127, 0.2);
+}
+.org-action-menu.org-menu-default button {
+  min-width: 140px;
+  height: auto;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 19px;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- Invite Client: 480x660, a 121px blue head, white cards (radius 12) on #f5f6f9 */
+.org-cinv {
+  width: 480px;
+}
+.org-cinv-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  height: 121px;
+  padding: 24px 24px 0;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.4); /* Kira ModalFrame ._6211d3a: 1px #fff6, no bottom edge */
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  background: #2490ce;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 25px;
+}
+.org-cinv-head svg {
+  flex: none;
+  margin-top: 0.5px; /* Kira centres the 24px icon on the 25px title line */
+  stroke-width: 2;
+}
+.org-cinv-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: -48px;
+  padding: 0 24px 18px;
+}
+.org-cinv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 0.5px solid #eaedf2; /* Kira ._79395d7: .5px (draws as one device pixel) */
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: rgba(0, 0, 0, 0.04) 0 1px 4px 0;
+}
+.org-cinv-card.row {
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  min-height: 57.33px;
+  box-sizing: border-box;
+  padding: 8px 16px;
+}
+.org-cinv-card.row svg {
+  flex: none;
+  stroke-width: 2;
+}
+.org-cinv-card.row b,
+.org-cinv-card-head b {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+}
+.org-cinv-card .grow {
+  flex: 1;
+}
+.org-cinv-card-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 19px;
+  margin-bottom: 4.67px;
+}
+.org-cinv-card-head.tall {
+  min-height: 24px;
+}
+.org-cinv-card-head > svg {
+  flex: none;
+  stroke-width: 2;
+}
+.org-cinv-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  margin-left: auto;
+  padding: 0 16px 0 12px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  cursor: pointer;
+}
+.org-cinv-person {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.org-cinv-names {
+  display: flex;
+  gap: 12px;
+}
+.org-cinv-names > * {
+  flex: 1;
+  min-width: 0;
+}
+.org-cinv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.org-cinv-field input,
+.org-cinv textarea,
+.org-remove-client textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #c1c8d9; /* Kira ._fb48770 */
+  border-radius: 8px;
+  outline: 0;
+  background: rgba(255, 255, 255, 0.5);
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+}
+.org-cinv-field input {
+  height: 40px;
+}
+.org-cinv-field input:focus,
+.org-cinv textarea:focus,
+.org-remove-client textarea:focus {
+  border-color: #7597e8;
+}
+.org-cinv textarea {
+  height: 110px;
+  resize: none;
+  line-height: 17px;
+}
+.org-cinv-more {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 12px 0 8px;
+  border: 0;
+  border-radius: 32px;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.org-cinv-more:hover {
+  opacity: 1;
+}
+.org-cinv-foot {
+  position: absolute;
+  right: 0;
+  bottom: -72px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 72px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(50, 73, 127, 0.1); /* Kira ModalFrame ._c32b189 */
+  border-radius: 0 0 16px 16px;
+  background: #fff;
+}
+.org-cinv .org-invite-error {
+  margin: 0;
+}
+/* Invite sent!: a 432x250 gradient with a 124px green tick, both logos (36px), the client, then Close (full width). */
+.org-cinv-sent {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 480px;
+  height: 660px;
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+.org-cinv-hero {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 250px;
+  border-radius: 8px;
+  background-image: linear-gradient(127deg, rgba(185, 93, 217, 0.2) 7.03%, rgba(60, 154, 207, 0.2) 89.36%);
+}
+.org-cinv-hero span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: #71f5bb;
+  color: #32497f;
+}
+.org-cinv-hero svg {
+  stroke-width: 3;
+}
+.org-cinv-pair {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+.org-cinv-pair .org-avatar {
+  font-size: 18px !important;
+}
+.org-cinv-pair-name {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.org-cinv-sent h2 {
+  margin: 24px 0 8px;
+  font-size: 24px;
+  font-weight: 800;
+}
+.org-cinv-sent p {
+  margin: 0;
+  font-size: 14px;
+}
+.org-cinv-close {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* ---------------------------------------------------------------- Remove Client Affiliation (Kira alert: 22px triangle, 432x120 reason box) */
+.org-remove-client {
+  box-shadow: none;
+}
+.org-remove-client textarea {
+  line-height: normal;
+}
+.org-remove-client .org-alert-head svg,
+.org-add-client-entity .org-alert-head svg {
+  flex: none;
+  stroke-width: 2;
+}
+.org-remove-client .org-confirm p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 19px;
+}
+.org-remove-client .org-alert-head {
+  padding-bottom: 24px;
+  line-height: 25px;
+}
+.org-remove-client .org-alert-body {
+  padding: 0 24px 24px;
+}
+.org-remove-client textarea {
+  height: 120px;
+  background: #fff;
+  resize: none;
+}
+.org-remove-client .org-alert-foot,
+.org-add-client-entity .org-alert-foot {
+  height: 72px;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 0 16px;
+  border-top: 1px solid #eaedf2; /* Kira AlertModal ._b959847 */
+}
+.org-remove-client .org-btn.ghost {
+  padding: 0 24px;
+  background: rgba(50, 73, 127, 0.05);
+}
+/* Manage Team's confirms (Kira' Lu) pass secondaryButtonVariant ghost-dark: a transparent Cancel, 16px padding. */
+.org-confirm-plain .org-btn.ghost {
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0);
+}
+
+/* ---------------------------------------------------------------- Firm Settings / Clients (a 1048px frame: 300px blue nav under a 772px panel) */
+/* Kira Firm Settings modal: a full-window scroller (overflow auto) whose
+   centring box (flex, padding 50px 0, min-height 100%) holds a fixed 1048x728 frame — 50px from the top and
+   scrolling when the window is under 828px tall, centred both ways when larger; the Back bar is pinned on top. */
+.fs-page {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  box-sizing: border-box;
+  color: #32497f;
+}
+.fs-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 50px 0;
+}
+.fs-top {
+  position: sticky; /* Kira ._8f67093: fixed at the top, as wide as the scroller without its scrollbar */
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 72px;
+  margin-bottom: -72px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.fs-back {
+  display: flex;
+  width: 1068px;
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
+}
+.fs-back a {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.4);
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-decoration: none;
+}
+.fs-back a svg {
+  stroke-width: 1.5;
+}
+.fs-back-main {
+  gap: 4px;
+  padding: 0 12px 0 13px;
+  border-radius: 32px 0 0 32px;
+}
+.fs-back-home {
+  padding: 0 12px 0 8px;
+  border-left: 1px solid #d6dbe5;
+  border-radius: 0 32px 32px 0;
+}
+.fs-back a:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+.fs-frame {
+  position: relative; /* Kira ._3bd47ee */
+  flex: none;
+  width: 1048px;
+  min-width: 772px;
+  height: 728px;
+  min-height: 728px;
+}
+.fs-nav {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 300px;
+  box-sizing: border-box;
+  padding: 32px 0 0 16px;
+  border-radius: 16px 0 0 16px;
+  background: #2490ce;
+}
+.fs-nav h2 {
+  margin: 0 0 14px 16px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 33px;
+}
+.fs-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 300px;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 1px 6px 1px 16px;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-decoration: none;
+}
+.fs-nav a svg {
+  flex: none;
+  stroke-width: 1.5;
+}
+.fs-nav a:hover {
+  color: #fff;
+}
+.fs-nav a.on {
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, rgba(50, 73, 127, 0) 100%);
+  color: #fff;
+}
+.fs-panel {
+  position: absolute;
+  inset: 0 0 0 276px;
+  box-sizing: border-box;
+  padding: 32px; /* Kira ._041a229 */
+  overflow: auto;
+  border: 1.5px solid rgba(255, 255, 255, 0.4); /* Kira ._0c77bfe */
+  border-radius: 16px;
+  background: #e4ebf2;
+}
+.fs-panel h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 33px;
+}
+/* Firm Settings → Accounting (Kira ._6a7171a): the cards scroll inside the panel under the title row, running into
+   its bottom padding. */
+.fs-panel-accounting {
+  display: flex;
+  flex-direction: column;
+}
+.fs-acc-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  margin-bottom: -32px;
+  padding: 10px 0 32px;
+  overflow-y: auto;
+}
+.fs-panel:not(.fs-panel-profile) {
+  overflow: visible; /* Kira' panel doesn't scroll: the 612px columns (lists scroll inside) may run 2.67px past */
+}
+.fs-panel > h1 {
+  display: flex; /* Kira ._05f99e6: a 40px title row, 12px above the columns */
+  align-items: center;
+  height: 40px;
+  margin-bottom: 12px;
+}
+.fs-problem {
+  margin-top: 12px;
+}
+.fs-cols {
+  display: flex;
+  gap: 16px;
+  height: 612px; /* Kira ._0c5d75c */
+  max-height: 612px;
+}
+.fs-list {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 200px;
+}
+.fs-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 32px;
+  background: #00ffbe;
+  color: #223358;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-decoration: none;
+}
+.fs-add:hover {
+  background: #75ffdc;
+}
+.fs-search {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 8px;
+  border: 0.667px solid rgba(37, 109, 136, 0.3);
+  border-radius: 20px;
+}
+.fs-search svg {
+  flex: none;
+  stroke-width: 1.5;
+}
+.fs-search input {
+  min-width: 0;
+  flex: 1;
+  padding: 1px 2px 1px 5px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+}
+.fs-search input::placeholder {
+  color: rgba(50, 73, 127, 0.5);
+}
+.fs-list .fs-search {
+  margin-top: 12px;
+}
+.fs-items {
+  display: flex;
+  flex-direction: column;
+  margin: 12px 0 0 -16px;
+}
+.fs-items a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 62px;
+  box-sizing: border-box;
+  padding: 12px 0 12px 16px;
+  color: #32497f;
+  font-size: 12px;
+  line-height: 15px;
+  text-decoration: none;
+}
+.fs-items a .org-avatar {
+  font-size: 19px !important;
+}
+.fs-items a.on::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: #7597e8;
+  content: "";
+}
+.fs-items a:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+.fs-empty {
+  margin: 0 0 0 16px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.fs-detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.fs-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4); /* Kira ._ce35f76 */
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.fs-client {
+  min-height: 108.33px;
+}
+.fs-client .fs-logo {
+  border-radius: 8px;
+  font-size: 37.5px !important;
+}
+.fs-client-name {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 21.33px;
+}
+.fs-client .org-fc-menu {
+  position: absolute;
+  top: 10.67px;
+  right: 5.33px;
+  width: 32px;
+  height: 32px;
+}
+.fs-client .org-fc-menu svg {
+  width: 20px;
+  height: 20px;
+}
+.fs-edit {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: 1.5px;
+}
+.fs-edit-name {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 8px;
+  border: 0.667px solid #c1c8d9;
+  border-radius: 8px;
+  outline: 0;
+  background: #fff;
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+}
+.fs-edit-name:focus {
+  border-color: #7597e8;
+}
+.fs-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fs-edit-actions .grow {
+  flex: 1;
+}
+.fs-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 24px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 32px;
+  background: transparent;
+  color: #32497f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  cursor: pointer;
+}
+.fs-edit-btn svg {
+  stroke-width: 1.5;
+}
+.fs-edit-btn:hover:not(:disabled) {
+  background: rgba(50, 73, 127, 0.05);
+}
+.fs-edit-btn.save {
+  width: 80px;
+  justify-content: center;
+  padding: 0 16px;
+  background: #00ffbe;
+  color: #223358;
+}
+.fs-edit-btn.save:hover:not(:disabled) {
+  background: #75ffdc;
+}
+.fs-edit-btn.save:disabled {
+  background: rgba(0, 255, 190, 0.4);
+  color: #7080a5;
+  cursor: default;
+}
+.fs-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+}
+.fs-sub .fs-search {
+  width: 205.7px;
+  font-weight: 400;
+}
+.fs-person {
+  min-height: 81.33px;
+}
+.fs-person .org-person {
+  font-size: 22px !important;
+  font-weight: 500;
+}
+.fs-person-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.fs-person-text b {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.67px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fs-person-text small {
+  overflow: hidden;
+  color: rgba(50, 73, 127, 0.7);
+  font-size: 12px;
+  line-height: 14.67px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The role pill: 200x43, fully round, white(.5) with a #c1c8d9 hairline; Admin shows a lock. */
+.fs-role,
+.org-pill.fs-role-pick {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: 200px;
+  height: 43px;
+  box-sizing: border-box;
+  padding: 5px 25px 5px 10px;
+  border: 0.667px solid #c1c8d9;
+  border-radius: 435px;
+  background: rgba(255, 255, 255, 0.5);
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 500;
+}
+.fs-role svg:first-child {
+  flex: none;
+  width: 25px;
+  margin-left: 3px;
+  color: #32497f;
+}
+.fs-role span {
+  flex: 1;
+}
+.fs-lock {
+  position: absolute;
+  top: 13px;
+  right: 10px;
+}
+.org-pill.fs-role-pick {
+  justify-content: space-between;
+  padding-right: 12px;
+  padding-left: 16px;
+}
+
+/* ---------------------------------------------------------------- My Dashboard (Kira /me, measured 2026-11-18): the org shell,
+   org cards 353.7x174.3 (white .4, radius 16, 8px) round a white(.8) 109px card, Launch 98.7x32; empty: Hello + two 388x312 cards */
+.me-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 16px;
+  padding: 16px;
+}
+.me-org {
+  display: flex;
+  flex-direction: column;
+  width: 353.7px;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 0.667px solid rgba(0, 0, 0, 0.04);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.4);
+  color: #32497f;
+  text-decoration: none;
+}
+.me-org:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+.me-org-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 109px;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.8);
+}
+.me-org-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.me-org-top .org-avatar {
+  border: 0.667px solid #fff;
+  font-size: 20px !important;
+}
+.me-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 8px 0 12px;
+  border-radius: 4px;
+  background: #f5f6f9;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 14px;
+}
+.me-kind svg {
+  stroke-width: 1.5;
+}
+.me-org-card b {
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 25px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.me-launch {
+  display: inline-flex;
+  align-self: flex-end;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  margin: 12px 0 0;
+  padding: 0 16px;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+}
+.me-launch svg {
+  stroke-width: 1.5;
+}
+.me-hello {
+  padding: 63.7px 16px 0;
+  text-align: center;
+}
+.me-hello h2 {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 53.33px;
+}
+.me-hello p {
+  margin: 8px 0 46.7px;
+  font-size: 24px;
+  line-height: 29.33px;
+}
+.me-start {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.me-start-card {
+  display: flex;
+  flex-direction: column;
+  width: 388px;
+  height: 312px;
+  box-sizing: border-box;
+  padding: 32px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 4px 20px rgba(50, 73, 127, 0.06);
+  text-align: left;
+}
+.me-start-card > svg {
+  color: #5868f5;
+  stroke-width: 1.5;
+}
+.me-start-card b {
+  margin-top: auto;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 21.33px;
+}
+.me-start-card span {
+  margin: 8px 0 16px;
+  color: #5b6d99;
+  font-size: 14px;
+  line-height: 16.67px;
+}
+.me-start-card a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border-radius: 32px;
+  background: #00ffbe;
+  color: #223358;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  text-decoration: none;
+}
+.me-start-card a svg {
+  stroke-width: 1.5;
+}
+.me-head .org-glass {
+  align-self: flex-start;
+}
+.fs-edit-name.invalid {
+  border-color: #dc812d;
+}
+.fs-edit-name:disabled,
+.fs-edit-btn:disabled {
+  opacity: 0.6;
+}
+.fs-edit-error {
+  color: #b94e00;
+  font-size: 12px;
+  line-height: 16px;
+}
+/* "Choose logo background" (Kira, measured 2026-11-19): a 24px round swatch 8px after Upload Logo; the picker is
+   180x138, white, radius 12, padding 16 16 20, shadow 0 12px 32px rgba(50,73,127,.2); 30px swatches on a 39px grid. */
+.fs-logo-bg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: rgba(50, 73, 127, 0.3) 0 0 0 1px inset;
+  cursor: pointer;
+}
+.fs-logo-pop {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  width: 180px;
+  padding: 16px 16px 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: rgba(50, 73, 127, 0.2) 0 12px 32px 0;
+  color: #32497f;
+}
+.fs-logo-pop-title {
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+}
+.fs-logo-swatches {
+  display: grid;
+  grid-template-columns: repeat(4, 30px);
+  gap: 9px;
+  padding-left: 0.5px;
+}
+.fs-logo-swatches button {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: rgba(50, 73, 127, 0.3) 0 0 0 1px inset;
+  cursor: pointer;
+}
+.fs-logo-swatches button.on {
+  box-shadow: rgba(50, 73, 127, 0.3) 0 0 0 1px inset, #fff 0 0 0 2px, #c1c8d9 0 0 0 4px;
+}
+.fs-logo-swatches button.custom {
+  background: conic-gradient(hsl(0 100% 50%), hsl(60 100% 50%), hsl(120 100% 50%), hsl(180 100% 50%), hsl(240 100% 50%), hsl(300 100% 50%), hsl(360 100% 50%));
+}
+.fs-client img.fs-logo {
+  background: #fff;
+}
+/* Kira' No Access confirmation: centred, a 71px avatar, the question, then Cancel / Remove 30px below. */
+.fs-noaccess {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 32px 24px 24px;
+  text-align: center;
+}
+.fs-noaccess .org-person {
+  font-size: 32px !important;
+  font-weight: 500;
+}
+.fs-noaccess p {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 22px;
+}
+.fs-noaccess .fs-noaccess-note {
+  margin-top: 8px;
+  color: #5b6d99;
+  font-size: 14px;
+}
+.fs-noaccess-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 30px;
+}
+
+/* ================================================================ Kira Firm Settings (captured 2026-11-19 at 1280x870) */
+/* Role select: 200x43, round, white(.5), #c1c8d9 hairline, padding 5 25 5 10; 24px solid icon at +13.6, label at +47 */
+.dg-role {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: 200px;
+  height: 43px;
+  box-sizing: border-box;
+  padding: 5px 25px 5px 13.6px;
+  border: 0.667px solid #c1c8d9;
+  border-radius: 435px;
+  background: rgba(255, 255, 255, 0.5);
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+.dg-role > svg:first-child {
+  flex: none;
+  width: 25.4px;
+  height: 24px;
+}
+.dg-role span {
+  flex: 1;
+  margin-left: -1px;
+  line-height: 17.33px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dg-role.locked,
+.dg-role.disabled {
+  cursor: default;
+}
+.dg-role.disabled {
+  opacity: 0.5;
+}
+.dg-role-caret {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 0;
+  height: 0;
+  margin-top: -1.5px;
+  border-top: 4px solid #32497f;
+  border-right: 3.5px solid transparent;
+  border-left: 3.5px solid transparent;
+}
+.dg-role-lock {
+  position: absolute;
+  top: 13px;
+  right: 10px;
+}
+/* The list: 400px, #f5f6f9, radius 8, white hairline; 75px rows */
+.dg-role-list {
+  position: fixed;
+  z-index: 1001;
+  width: 400px;
+  max-height: 270px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  border: 0.667px solid #fff;
+  border-radius: 8px;
+  background: #f5f6f9;
+  box-shadow: rgba(50, 73, 127, 0.15) 0 8px 24px 0;
+  color: #32497f;
+}
+.dg-role-list [role="option"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 75px;
+  box-sizing: border-box;
+  padding: 10px 16px 10px 0;
+  cursor: pointer;
+}
+.dg-role-list [role="option"]:hover {
+  background: rgba(50, 73, 127, 0.05);
+}
+.dg-role-list [role="option"].on::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: #00c4b4;
+  content: "";
+}
+.dg-role-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 61.3px;
+  margin-left: 8.6px;
+}
+.dg-role-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.dg-role-text b {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 17.33px;
+}
+.dg-role-text small {
+  font-size: 13px;
+  line-height: 16px;
+}
+
+/* Glass dialogs (Invite Colleague): 500px, white(.6), radius 10, padding 24, white hairline, 0 0 20px shadow */
+.dg-glass {
+  width: 500px;
+  box-sizing: border-box;
+  padding: 24px;
+  border: 0.667px solid rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: rgba(0, 0, 0, 0.1) 0 0 20px 0;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  color: #32497f;
+}
+.dg-glass form {
+  display: flex;
+  flex-direction: column;
+  min-height: 294px;
+}
+.dg-glass-title {
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 22px;
+  text-align: center;
+}
+.dg-label {
+  margin-bottom: 2px;
+  font-size: 12px;
+  line-height: 14.67px;
+}
+.dg-label.second {
+  margin-top: 12.8px;
+}
+.dg-label.role {
+  margin-top: 12.8px;
+  line-height: 16px;
+}
+.dg-pair {
+  display: flex;
+  gap: 16px;
+}
+.dg-glass input:not([type="checkbox"]) {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 8px;
+  border: 0.667px solid #c1c8d9;
+  border-radius: 8px;
+  outline: 0;
+  background: rgba(255, 255, 255, 0.5);
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+}
+.dg-glass input:not([type="checkbox"]):focus {
+  border-color: #7597e8;
+  background: #fff;
+}
+.dg-pair input {
+  flex: 1;
+  min-width: 0;
+}
+.dg-glass-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.dg-glass-actions .org-btn.ghost {
+  padding: 0 16px;
+}
+/* Assign Clients */
+.dg-assign-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 43px;
+}
+.dg-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #00a69c;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  cursor: pointer;
+}
+.dg-check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.dg-check-box {
+  position: relative;
+  width: 20.7px;
+  height: 20.7px;
+  box-sizing: border-box;
+  border: 1.333px solid #00d3c7;
+  border-radius: 3px;
+}
+.dg-check input:checked + .dg-check-box::after {
+  position: absolute;
+  inset: 2.8px;
+  border-radius: 2px;
+  background: #00d3c7;
+  content: "";
+}
+.dg-filter {
+  display: flex;
+  align-items: center;
+  width: 205.3px;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  border: 0.667px solid #c1c8d9;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.dg-filter svg {
+  flex: none;
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+.dg-glass .dg-filter input {
+  height: 26px;
+  padding: 0 0 0 5px;
+  border: 0;
+  background: transparent;
+}
+.dg-assign-list {
+  max-height: 150px;
+  margin: 12px -16px 0 0;
+  padding-right: 16px;
+  overflow-y: auto;
+}
+.dg-assign-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+}
+.dg-assign-row.dim .org-avatar,
+.dg-assign-row.dim .dg-assign-text {
+  opacity: 0.5;
+}
+.dg-assign-row .org-avatar {
+  font-size: 17.5px !important;
+}
+.dg-assign-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.dg-assign-text b {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 14.67px;
+}
+.dg-assign-text small {
+  color: rgba(50, 73, 127, 0.7);
+  font-size: 10px;
+  line-height: 12px;
+}
+
+/* Confirm (No Access / Remove colleague): 450px glass, padding 60 40 40, a 71px avatar over the top edge */
+.dg-confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 450px;
+  box-sizing: border-box;
+  padding: 60px 40px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: rgba(0, 0, 0, 0.1) 0 0 20px 0;
+  -webkit-backdrop-filter: blur(34px);
+  backdrop-filter: blur(34px);
+  color: #32497f;
+  text-align: center;
+}
+.dg-confirm > .org-person {
+  position: absolute;
+  top: -35.5px;
+  left: calc(50% - 35.5px);
+  box-shadow: rgba(255, 255, 255, 0.5) 0 0 30px 0;
+  font-size: 33.5px !important;
+  font-weight: 500;
+}
+.dg-confirm h3 {
+  max-width: 368.7px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 16px;
+}
+.dg-confirm h3 b {
+  font-weight: 700;
+}
+.dg-confirm-note {
+  margin: 15px 0 0;
+  color: #909293;
+  font-size: 13px;
+  line-height: 16px;
+}
+.dg-confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px;
+}
+.dg-confirm-actions .org-btn.ghost {
+  padding: 0 16px;
+}
+.dg-confirm-go {
+  min-width: 100.9px;
+}
+
+/* Firm Profile: rows 705x76 (white .6, radius 16, padding 16), a 44px tile, label at +60, value on the right */
+.fs-panel-profile {
+  padding-bottom: 90px;
+}
+.fp-head {
+  display: flex; /* Kira ._05f99e6: a 40px title row, 12px above the content */
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  margin-bottom: 12px;
+}
+.fp-head h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 33px;
+}
+.fp-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(50, 73, 127, 0.05);
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+  cursor: pointer;
+}
+.fp-edit svg {
+  stroke-width: 1.5;
+}
+.fp-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 76px;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.fp-head + .fp-row {
+  margin-top: 22px; /* Kira: the title row's 12px + ._6a7171a's 10px padding (the 12px margin collapses into this) */
+}
+.fp-row .grow {
+  flex: 1;
+}
+.fp-row > b {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 19px;
+}
+.fp-row .fs-logo-bg {
+  margin-right: -8px;
+}
+.fp-tile {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #eaedf2;
+}
+.fp-tile svg {
+  stroke-width: 1.5;
+}
+.fp-tile.logo {
+  background: #fff;
+}
+.fp-tile .fp-logo {
+  border-radius: 8px;
+  font-size: 22px !important;
+}
+.fp-value {
+  font-size: 14px;
+  line-height: 19px;
+}
+.fp-input {
+  box-sizing: border-box;
+  width: 300px;
+  height: 40px;
+  padding: 8px;
+  border: 0.667px solid #c1c8d9;
+  border-radius: 8px;
+  outline: 0;
+  background: rgba(255, 255, 255, 0.5);
+  color: #32497f;
+  font: inherit;
+  font-size: 14px;
+}
+.fp-input:focus {
+  border-color: #7597e8;
+}
+.fp-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 16.7px 32px 16.7px;
+  border-radius: 0 0 16px 16px;
+  background: #fff;
+}
+.fp-bar .org-btn:not(.primary) {
+  width: 80px;
+  padding: 0 24px;
+}
+.fp-bar .org-btn.primary {
+  min-width: 78.9px;
+}
+
+/* Colleagues: the chosen colleague's card (90.3px), "Firm Role" over the select, ⋮ at the top right */
+.fs-colleague {
+  min-height: 90.33px;
+}
+.fs-colleague .org-person {
+  font-size: 22px !important;
+  font-weight: 500;
+}
+.fs-firm-role {
+  display: flex;
+  flex-direction: column;
+  gap: 2px; /* Kira ._73db710: label 12px + 2px, the 43px role picker; the card is 90.33px tall */
+}
+.fs-firm-role-label {
+  color: rgba(50, 73, 127, 0.7);
+  font-size: 10px;
+  line-height: 12px;
+}
+.fs-colleague .org-fc-menu {
+  position: absolute; /* Kira ._c56d6b9 */
+  top: 8px;
+  right: 8px;
+}
+.fs-items a .org-person {
+  font-size: 17px !important;
+  font-weight: 500;
+}
+.fs-person .fs-client-logo {
+  border-radius: 8px;
+  font-size: 24px !important;
+}
+button.fs-add {
+  width: 100%;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.fs-search input {
+  height: 18.67px;
+}
+
+/* Kira's own email settings (/kira/email, Kira admins only) */
+.kira-admin-email {
+  max-width: 760px;
+  padding-bottom: 40px;
+}
+.kira-admin-missing {
+  margin: 24px 0;
+  color: #32497f;
+  font-size: 14px;
+}
+
+/* Kira' InviteClientModal "View Access" link after "You cannot invite your colleague as a client." (._aa3beb7) */
+.org-invite-error-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- Invite Client → View All Clients (Kira' MyClients state)
+   Kira InviteClientModal CSS layout values:
+   modal 480x660 (._20af425); header card ._0ef9355/._755ec1b (logos ._5cc4ab2 gap 8, 36px; title ._9581f42 18/800);
+   list card ._81acf2e (padding 0, flex 1 when empty); list ._a7a03ae (gap 8, padding 16); row ._c167c27 (#32497f08,
+   radius 8, gap 8, padding 8; 28px avatar); name ._ece3b0f (14/500); email ._05f0c81 (12, #8492b2);
+   "Invite Sent…" ._9c47b1e (11.5 italic 800, .8); ⋮ = Menu trigger, Button default size circle (40px, 20px dots);
+   "Invitation Resent" check ._9163b43 (40x40) ._ed38536 (20px, 1.5 stroke); empty ._0b35c37 / ._afa0497 / ._68819ad. */
+.org-cinv-viewing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 660px;
+  box-sizing: border-box;
+}
+.org-cinv-viewing > .org-cinv-foot {
+  bottom: 0;
+}
+.org-cinv-viewing .org-cinv-people {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 24px; /* Kira' MyClients body: the list card stops 24px above the footer */
+  /* Kira' modal-frame scroller: a stable scrollbar gutter, pulled into the frame's 24px right gutter by the
+     measured (whole-pixel) scrollbar width, topped up to 12px where scrollbars overlay. */
+  --cinv-overlay: calc(12px - min(12px, var(--kira-sb, 0px)));
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding-right: var(--cinv-overlay);
+  margin-right: calc(24px - var(--cinv-overlay) - var(--kira-sb, 0px));
+}
+.org-cinv-people-head {
+  flex-shrink: 0;
+}
+.org-cinv-people-logos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.org-cinv-people-head > b {
+  color: #32497f;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: normal;
+}
+.org-cinv-people-list {
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+}
+.org-cinv-people-list.empty {
+  flex: 1;
+}
+.org-cinv-people-list > .org-invite-error {
+  margin: 16px 16px 0;
+}
+.org-cinv-people-list ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  list-style: none;
+}
+.org-cinv-person-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #32497f08;
+}
+.org-cinv-person-who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.org-cinv-person-row b,
+.org-cinv-person-row small {
+  overflow: hidden;
+  line-height: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.org-cinv-person-row b {
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 500;
+}
+.org-cinv-person-row small {
+  color: #8492b2;
+  font-size: 12px;
+}
+.org-cinv-person-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.org-cinv-person-state i {
+  color: #32497f;
+  font-size: 11.5px;
+  line-height: normal;
+  font-style: italic;
+  font-weight: 800;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+.org-cinv-resent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+.org-cinv-resent svg {
+  width: 20px;
+  height: 20px;
+  color: #32497f;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.org-menu-circle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0);
+  color: #32497f;
+  cursor: pointer;
+  transition: background 0.275s;
+}
+.org-menu-circle:hover,
+.org-menu-circle.open {
+  background: rgba(50, 73, 127, 0.05);
+}
+.org-menu-circle svg {
+  width: 20px;
+  height: 20px;
+}
+.org-cinv-people-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.org-cinv-people-empty > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f5f6f9;
+}
+.org-cinv-people-empty svg {
+  width: 24px;
+  height: 24px;
+  color: #7080a5;
+  stroke-width: 1.6;
+}
+.org-cinv-people-empty p {
+  margin: 0;
+  color: #32497f;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  text-align: center;
+}
+.org-cinv-skel {
+  display: block;
+  flex: none;
+  border-radius: 4px;
+  background: rgba(50, 73, 127, 0.08);
+}
+.org-cinv-person-who .org-cinv-skel + .org-cinv-skel {
+  margin-top: 4px;
+}
+.org-cinv-invite-more {
+  gap: 6px;
+}
+.org-cinv-invite-more svg {
+  width: 20px;
+  height: 20px;
+  margin-left: -8px;
+  color: #223358;
+  stroke-width: 1.5;
+}
+
+/* Kira' AlertModal without boldHeader (Revoke Invitation; Manage Team's Revoke invite / Remove): the title is
+   weight 400 (._e6fa110) after the default 22px triangle, stroke 1.5 (._7ef284b). */
+.org-revoke-invitation .org-alert-head,
+.org-revoke-invitation .org-alert-head b,
+.org-confirm-plain .org-alert-head,
+.org-confirm-plain .org-alert-head b {
+  font-weight: 400;
+}
+.org-alert-head > svg {
+  flex: none;
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  color: #32497f;
+  stroke-width: 1.5;
+}
+.org-revoke-invitation .org-alert-head svg,
+.org-confirm-plain .org-alert-head svg {
+  stroke-width: 1.5; /* not bold: ._7ef284b svg 1.5px (bold headers draw 2px) */
+}

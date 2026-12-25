@@ -1,0 +1,583 @@
+/* Settings: a page over the app, with a blue list of sections and a pale panel beside it. */
+.kset-page {
+  --st-ink: #32497f;
+  --st-strong: #223358;
+  --st-muted: #5b6d99;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: auto;
+  padding: 0;
+  color: var(--st-ink);
+  background: linear-gradient(120deg, #c3dbe6 0%, #b3cdec 55%, #9db8ee 100%);
+}
+.kset-page button,
+.kset-page input,
+.kset-page select {
+  font-family: inherit;
+  color: inherit;
+}
+/* The band with the back pill, measured on Kira (1600 and 1905 wide): 72px high, rgba(255,255,255,.2), the pill at
+   the left of a centred 1068px line (x 266 at 1600, x 419 at 1905). */
+.kset-top {
+  height: 72px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.kset-top-inner {
+  display: flex;
+  align-items: center;
+  width: 1068px;
+  max-width: calc(100% - 32px);
+  height: 72px;
+  margin: 0 auto;
+}
+.kset-back {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kset-back:hover {
+  background: rgba(255, 255, 255, 0.65);
+}
+/* Kira' frame: 1048x728, centred across the page and down it (50px clear above and below), rounded 16px. */
+.kset-shell {
+  position: relative;
+  display: flex;
+  width: 1048px;
+  max-width: calc(100% - 32px);
+  height: 728px;
+  max-height: calc(100vh - 172px);
+  min-height: 420px;
+  margin: max(50px, calc((100vh - 728px) / 2 - 72px)) auto 50px;
+  border-radius: 16px;
+  background: #268fd0;
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------- the list of sections */
+.kset-nav {
+  flex: none;
+  width: 276px;
+  padding: 36px 0 24px 16px;
+  color: #fff;
+}
+.kset-nav h1 {
+  margin: 0 0 30px 16px;
+  font-size: 23px;
+  font-weight: 800;
+  text-shadow: 0 2px 8px rgba(0, 40, 90, 0.35);
+}
+.kset-nav button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 56px;
+  margin-bottom: 12px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px 0 0 12px;
+  background: none;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+.kset-nav button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.kset-nav button.on {
+  color: #fff;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06));
+}
+.kset-nav-note {
+  margin: 28px 20px 0 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------------------------------------------------------------- the panel */
+.kset-main {
+  flex: 1;
+  min-width: 0;
+  padding: 34px 34px 120px;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: #e4eaf3;
+}
+.kset-main > h1 {
+  margin: 4px 0 26px;
+  font-size: 24px;
+  font-weight: 800;
+}
+.kset-card {
+  margin-bottom: 24px;
+  padding: 16px;
+  border-radius: 18px;
+  background: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+.kset-card.plain {
+  padding: 18px 16px;
+  border: 0;
+  margin-bottom: 12px;
+}
+.kset-card > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.kset-card h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+.kset-card.plain > h2 {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+.kset-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #e0e6ef;
+}
+.kset-edit {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.kset-edit:hover {
+  background: #e0e6ef;
+}
+
+.kset-entity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #fff;
+}
+.kset-entity strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.kset-entity a {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: #205dfc;
+}
+.kset-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  background: #7ab455;
+  color: #fff;
+  font-size: 28px;
+  object-fit: cover;
+}
+.kset-logo.small {
+  width: 36px;
+  height: 36px;
+}
+.kset-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-size: 14px;
+  color: var(--st-muted);
+  cursor: pointer;
+}
+.kset-copy svg {
+  opacity: 0;
+}
+.kset-copy:hover {
+  background: #eef2f8;
+}
+.kset-copy:hover svg,
+.kset-copy:focus-visible svg {
+  opacity: 1;
+}
+
+.kset-entity-form label,
+.kset-fields label {
+  display: block;
+  margin-top: 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--st-muted);
+}
+.kset-entity-form input,
+.kset-fields input,
+.kset-fields select {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin-top: 6px;
+  padding: 0 12px;
+  border: 1px solid #c8d0e0;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.kset-entity-form input:focus,
+.kset-fields input:focus,
+.kset-fields select:focus,
+.kset-row select:focus {
+  outline: 2px solid #7597e8;
+  outline-offset: 1px;
+}
+.kset-readonly {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--st-muted);
+}
+.kset-readonly > span:first-child {
+  min-width: 110px;
+}
+.kset-entity-form footer,
+.kset-sheet footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.kset-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #fff;
+}
+.kset-card.plain .kset-row {
+  padding: 0;
+  background: none;
+}
+.kset-row p {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--st-muted);
+}
+.kset-row p b {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--st-ink);
+}
+.kset-row p b.big {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+.kset-summary {
+  display: block;
+  margin-top: 6px;
+  font-weight: 700;
+  color: var(--st-ink);
+}
+.kset-row select {
+  flex: none;
+  min-width: 200px;
+  max-width: 340px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #c8d0e0;
+  border-radius: 8px;
+  background: #f7f9fc;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.kset-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 34px;
+  background: #e6ebf3;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.kset-pill:hover {
+  background: #d9e0ec;
+}
+.kset-pill.green {
+  background: #00ffbe;
+  color: var(--st-strong);
+}
+.kset-pill.green:hover {
+  background: #00eab0;
+}
+.kset-pill:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.kset-badge {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #ffd98a;
+  color: #7a5200;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.kset-badge.ok {
+  background: #b8f5e1;
+  color: #00664d;
+}
+
+/* ---------------------------------------------------------------- who approves bills */
+.kset-people {
+  position: relative;
+  flex: none;
+  width: 240px;
+}
+.kset-people button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 48px;
+  padding: 0 12px 0 16px;
+  border: 0;
+  background: #f7f9fc;
+  border-radius: 8px;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.kset-people button b {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kset-people [role="menu"] {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 6px 0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(34, 51, 88, 0.22);
+}
+.kset-people [role="menu"] button {
+  border-radius: 0;
+  background: none;
+  border-left: 4px solid transparent;
+}
+.kset-people [role="menu"] button:hover {
+  background: #f4f6fa;
+}
+.kset-people [role="menu"] button.on {
+  border-left-color: var(--st-ink);
+}
+.kset-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #223358;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.kset-avatar:empty {
+  background: none;
+  border: 1px dashed #b9c2d6;
+}
+
+/* ---------------------------------------------------------------- a sheet over the panel */
+.kset-sheet {
+  position: absolute;
+  inset: 16px 16px 0 16px;
+  z-index: 3;
+  overflow: auto;
+  padding: 44px 48px 120px;
+  border-radius: 18px 18px 0 0;
+  background: #e9edf3;
+  box-shadow: 0 0 40px rgba(20, 40, 90, 0.25);
+}
+.kset-sheet > h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+.kset-sheet > p {
+  max-width: 620px;
+  margin: 0 0 24px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--st-muted);
+}
+.kset-sheet section {
+  margin-bottom: 16px;
+  padding: 24px;
+  border-radius: 12px;
+  background: #f1f3f8;
+}
+.kset-sheet section h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 800;
+}
+.kset-sheet section > p {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  color: var(--st-muted);
+}
+.kset-three {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+.kset-map-row {
+  display: flex;
+  align-items: center;
+  margin-top: 22px;
+  padding-left: 24px;
+}
+.kset-map-label {
+  width: 200px;
+  font-size: 14.5px;
+}
+.kset-select {
+  position: relative;
+  width: 284px;
+}
+.kset-select > button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 5px 10px 5px 12px;
+  border: 1px solid #c8d0e0;
+  border-radius: 8px;
+  background: #f7f8fb;
+  text-align: left;
+  cursor: pointer;
+}
+.kset-select > button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.kset-select > button > span {
+  flex: 1;
+  min-width: 0;
+}
+.kset-select b,
+.kset-options b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.kset-select small,
+.kset-options small {
+  display: block;
+  font-size: 11px;
+}
+.kset-options {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 4;
+  max-height: 260px;
+  overflow: auto;
+  padding: 4px 0;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(34, 51, 88, 0.22);
+}
+.kset-options button {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  padding: 7px 12px;
+  border: 0;
+  border-left: 4px solid transparent;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.kset-options button:hover {
+  background: #f4f6fa;
+}
+.kset-options button.on {
+  border-left-color: var(--st-ink);
+}
+
+body:has(.kset-page) .kira-floating-bar {
+  z-index: 35;
+}
+
+@media (max-width: 900px) {
+  .kset-page {
+    padding: 12px 12px 0;
+  }
+  .kset-shell {
+    flex-direction: column;
+  }
+  .kset-nav {
+    width: auto;
+    padding: 20px 12px 8px;
+  }
+  .kset-row {
+    flex-wrap: wrap;
+  }
+}
