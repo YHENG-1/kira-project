@@ -528,7 +528,7 @@ export function InvoicePage({
       setNumber("");
       setNumberEdited(false);
       setReference("");
-      const baseDay = today || new Date().toISOString().slice(0, 10);
+      const baseDay = new Date().toISOString().slice(0, 10);
       setIssueDate(baseDay);
       setDueDate(isoOffset(baseDay, 30));
       setMemo("");

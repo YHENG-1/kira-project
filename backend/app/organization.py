@@ -19,6 +19,7 @@ least one admin. Kira has no billing: the Subscription page says so instead of a
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 from datetime import date, datetime, timezone
 
@@ -251,7 +252,9 @@ NO_MAIL = "Couldn’t send invite. Kira can’t send email right now — please 
 
 def _require_mail(pdb: Session) -> None:
     """Kira always emails an invitation; Kira sends them through the organization's Gmail (Gmail API), so without a
-    connected mailbox nothing is invited."""
+    connected mailbox nothing is invited (unless KIRA_DEMO_OUTBOX=1 is enabled for demo environments)."""
+    if os.getenv("KIRA_DEMO_OUTBOX") == "1":
+        return
     if not mailer.is_configured(pdb):
         raise HTTPException(503, NO_MAIL)
 
@@ -321,7 +324,7 @@ def resend_invitation(slug: str, employee_id: str, request: Request, pdb: Sessio
     emp = _employee(pdb, org, employee_id)
     if emp.status != "pending":
         raise HTTPException(409, "Pending invite not found")
-    if not mailer.is_configured(pdb):
+    if os.getenv("KIRA_DEMO_OUTBOX") != "1" and not mailer.is_configured(pdb):
         raise HTTPException(503, "The invite was not resent. Kira can’t send email right now — please try again later.")
     before = (emp.invite_hash, emp.invited_at, emp.invited_by)
     record = _send_invite(pdb, request, org, emp, identity)
