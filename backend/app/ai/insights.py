@@ -20,7 +20,7 @@ from . import llm
 
 
 def _fmt(v: float) -> str:
-    return f"${abs(v):,.0f}" if v >= 0 else f"-${abs(v):,.0f}"
+    return f"RM {abs(v):,.0f}" if v >= 0 else f"-RM {abs(v):,.0f}"
 
 
 def _modified_z(values: list[float], cur: float) -> float:
@@ -220,7 +220,7 @@ def insights(db: Session, today: date) -> list[dict]:
                     "impact_score": min(0.95, round(typical / 10000.0, 2)),
                     "party_id": pid,
                     "title": f"Missed recurring payment: {parties[pid].name}",
-                    "detail": f"Paid ~{_fmt(typical)}/mo in the prior 2 months, with $0 received in {last_label}.",
+                    "detail": f"Paid ~{_fmt(typical)}/mo in the prior 2 months, with RM 0 received in {last_label}.",
                 })
 
     # 7. Possible duplicate charges

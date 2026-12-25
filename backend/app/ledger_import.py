@@ -199,7 +199,7 @@ def journal_preview(db: Session, csv_text: str) -> dict:
         dr = round(sum(l["debit"] for l in g["lines"]), 2)
         cr = round(sum(l["credit"] for l in g["lines"]), 2)
         if dr != cr:
-            g["errors"].append(f"{g['number'] or 'An entry'}: debits (${dr:,.2f}) and credits (${cr:,.2f}) don't match.")
+            g["errors"].append(f"{g['number'] or 'An entry'}: debits (RM {dr:,.2f}) and credits (RM {cr:,.2f}) don't match.")
         if not dr:
             g["errors"].append(f"{g['number'] or 'An entry'}: has no amounts.")
         entries.append({**g, "date": when.isoformat() if when else g["date"], "debit": dr, "credit": cr})

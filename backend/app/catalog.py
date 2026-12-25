@@ -388,7 +388,7 @@ def discount_out(db: Session, d: CatalogDiscount, accts: dict[int, Account], use
     return {
         "id": d.id, "name": d.name, "description": d.description, "kind": d.kind,
         "percent": d.percent, "amount": dollars(d.amount_cents),
-        "rate_label": f"{d.percent:g}%" if d.kind == "percentage" else f"-${dollars(d.amount_cents):,.2f}",
+        "rate_label": f"{d.percent:g}%" if d.kind == "percentage" else f"-RM {dollars(d.amount_cents):,.2f}",
         "category_id": d.category_id, "category_name": cat.name if cat else "",
         "image": d.image, "active": d.active, "created_by": d.created_by,
         "created_at": d.created_at.isoformat(), "updated_at": d.updated_at.isoformat(),
@@ -453,7 +453,7 @@ def save_discount(db: Session, given: dict, by: str, discount_id: int | None = N
     else:
         cents = _cents(given.get("amount"))
         if cents <= 0:
-            raise CatalogRefused("A fixed discount is more than $0.00.")
+            raise CatalogRefused("A fixed discount is more than RM 0.00.")
         d.percent, d.amount_cents = 0.0, cents
     d.category_id = _account(db, given.get("category_id"), ("revenue", "expense")) or default_discount_account(db)
     d.image = _image(given.get("image") or "")

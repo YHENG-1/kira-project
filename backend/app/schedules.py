@@ -328,7 +328,7 @@ def detail(db: Session, s: Schedule, as_of: date | None = None) -> dict:
 
 
 def _money(c: int) -> str:
-    return f"${abs(c) / 100:,.2f}" if c >= 0 else f"-${abs(c) / 100:,.2f}"
+    return f"RM {abs(c) / 100:,.2f}" if c >= 0 else f"-RM {abs(c) / 100:,.2f}"
 
 
 def _long(d: date) -> str:

@@ -538,7 +538,7 @@ def _ensure_default_quality_checks(db: Session) -> dict[str, dict[str, Any]]:
             "legalEntityId": "kira-default",
             "organizationId": "kira-org",
             "name": "Software vs. Computer Equipment Capitalization",
-            "description": "Reviews charges in Software & SaaS above $2,500 that may belong in Fixed Assets.",
+            "description": "Reviews charges in Software & SaaS above RM 2,500 that may belong in Fixed Assets.",
             "qualityCheckType": "CustomInstruction",
             "objectKind": "Transaction",
             "flaggedObjectKinds": ["Transaction", "Category"],
@@ -551,7 +551,7 @@ def _ensure_default_quality_checks(db: Session) -> dict[str, dict[str, Any]]:
                 "id": "qci-software-threshold",
                 "checkId": "qc-software-threshold",
                 "authorId": KIRA_AI_AUTHOR_ID,
-                "userInstruction": f'Flag transactions in <kira-entity data-id="{sw_id}" data-decorator="Category" title="Software & SaaS">@Software & SaaS</kira-entity> over $2,500 for capitalization review.',
+                "userInstruction": f'Flag transactions in <kira-entity data-id="{sw_id}" data-decorator="Category" title="Software & SaaS">@Software & SaaS</kira-entity> over RM 2,500 for capitalization review.',
                 "userInstructionTags": [{"__typename": "ObjectIdentifier", "kind": "Category", "id": sw_id}],
             },
         },
@@ -561,7 +561,7 @@ def _ensure_default_quality_checks(db: Session) -> dict[str, dict[str, Any]]:
             "legalEntityId": "kira-default",
             "organizationId": "kira-org",
             "name": "Travel & Entertainment Business Purpose",
-            "description": "Ensures Travel & Entertainment expenses above $250 include a clear business purpose or party.",
+            "description": "Ensures Travel & Entertainment expenses above RM 250 include a clear business purpose or party.",
             "qualityCheckType": "CustomInstruction",
             "objectKind": "Transaction",
             "flaggedObjectKinds": ["Transaction", "Category"],
@@ -574,7 +574,7 @@ def _ensure_default_quality_checks(db: Session) -> dict[str, dict[str, Any]]:
                 "id": "qci-travel-memo",
                 "checkId": "qc-travel-memo",
                 "authorId": KIRA_AI_AUTHOR_ID,
-                "userInstruction": f'Verify that charges in <kira-entity data-id="{tr_id}" data-decorator="Category" title="Travel">@Travel</kira-entity> above $250 have a vendor and memo attached.',
+                "userInstruction": f'Verify that charges in <kira-entity data-id="{tr_id}" data-decorator="Category" title="Travel">@Travel</kira-entity> above RM 250 have a vendor and memo attached.',
                 "userInstructionTags": [{"__typename": "ObjectIdentifier", "kind": "Category", "id": tr_id}],
             },
         },
@@ -709,15 +709,15 @@ def run_quality_check_dry_run(db: Session, check_id: str, custom_instruction: st
     elif check_id == "qc-unreviewed-queue" or "confidence" in instr_text or "needs review" in instr_text:
         flagged = [t for t in txns if t.status == "needs_review"]
     else:
-        # Parse dollar threshold if present (e.g., $2,500 or $250)
-        m_amt = re.search(r"\$([0-9,]+)", instr_text)
+        # Parse amount threshold if present (e.g., RM 2,500 or $250)
+        m_amt = re.search(r"(?:RM\s*|\$)([0-9,]+)", instr_text, re.I)
         threshold_cents = int(m_amt.group(1).replace(",", "")) * 100 if m_amt else 50000
         # Parse @-tagged entity IDs if present
         cat_ids = [int(x) for x in re.findall(r'data-id="(\d+)"\s+data-decorator="Category"', raw_instr)]
         party_ids = [int(x) for x in re.findall(r'data-id="(\d+)"\s+data-decorator="(?:Party|Vendor|Customer)"', raw_instr)]
         if not cat_ids and not party_ids:
             cat_ids = [int(x) for x in re.findall(r'data-id="(\d+)"', raw_instr)]
-        is_less_than = "< $" in instr_text or "under $" in instr_text or "below $" in instr_text
+        is_less_than = any(tok in instr_text.lower() for tok in ("< $", "under $", "below $", "< rm", "under rm", "below rm"))
         for t in txns:
             if cat_ids and t.category_account_id not in cat_ids:
                 continue
@@ -786,9 +786,9 @@ def compute_kira_insights(db: Session, origin: dict[str, Any] | None = None) -> 
             pct = ((delta / prev_val) * 100.0) if prev_val > 0 else 100.0
             direction = "increased" if delta >= 0 else "decreased"
             sentence = (
-                f"{acct.name} {direction} by ${abs(delta):,.0f} ({abs(pct):.0f}%) compared to last period."
+                f"{acct.name} {direction} by RM {abs(delta):,.0f} ({abs(pct):.0f}%) compared to last period."
                 if prev_val > 0
-                else f"{acct.name} totaled ${curr_val:,.0f} this period."
+                else f"{acct.name} totaled RM {curr_val:,.0f} this period."
             )
             score = min(1.0, round(abs(delta) / max(1000.0, abs(prev_val) or 1000.0), 2))
             insights.append(
@@ -1240,8 +1240,8 @@ def list_kira_audit_log(db: Session) -> list[dict[str, Any]]:
         line_changes = [
             {
                 "field": f"{accts[l.account_id].code} {accts[l.account_id].name}" if l.account_id in accts else f"Account #{l.account_id}",
-                "before": "$0.00",
-                "after": f"Dr ${l.debit_cents / 100:,.2f}" if l.debit_cents > 0 else f"Cr ${l.credit_cents / 100:,.2f}",
+                "before": "RM 0.00",
+                "after": f"Dr RM {l.debit_cents / 100:,.2f}" if l.debit_cents > 0 else f"Cr RM {l.credit_cents / 100:,.2f}",
             }
             for l in lines
         ]
@@ -1260,7 +1260,7 @@ def list_kira_audit_log(db: Session) -> list[dict[str, Any]]:
                 "date": f"{je.date.isoformat()}T14:22:00Z",
                 "timestamp": f"{je.date.isoformat()} 14:22 UTC",
                 "amount": round(total_cents / 100.0, 2),
-                "summary": f"Posted balanced double-entry journal #{je.id} ({je.memo}) totaling ${total_cents / 100:,.2f}.",
+                "summary": f"Posted balanced double-entry journal #{je.id} ({je.memo}) totaling RM {total_cents / 100:,.2f}.",
                 "changes": line_changes,
             }
         )
@@ -1283,7 +1283,7 @@ def list_kira_audit_log(db: Session) -> list[dict[str, Any]]:
                 "summary": f"{'Finalized' if r.state == 'finalized' else 'Saved draft'} statement reconciliation for {acct.name if acct else 'Account'} ({r.month}).",
                 "changes": [
                     {"field": "State", "before": "Draft", "after": r.state.title()},
-                    {"field": "Statement Balance", "before": "-", "after": f"${(r.closing_cents or 0) / 100:,.2f}"},
+                    {"field": "Statement Balance", "before": "-", "after": f"RM {(r.closing_cents or 0) / 100:,.2f}"},
                 ],
             }
         )

@@ -1919,7 +1919,7 @@ def split_transaction(txn_id: int, body: TransactionSplitRequest, request: Reque
         })
 
     if sum(item["amount_cents"] for item in normalized) != expected:
-        raise HTTPException(400, f"Split amounts must add up to ${dollars(expected):.2f}.")
+        raise HTTPException(400, f"Split amounts must add up to RM {dollars(expected):,.2f}.")
 
     set_same_account(t, same)
     t.splits = json.dumps(normalized)
@@ -3463,7 +3463,7 @@ def invoice_pdf(inv_id: int, db: Session = Depends(get_db)):
     c.drawRightString(w - 48, h - 88, f"Invoice  {inv.number}")
     c.setFillColor(colors.HexColor("#133463"))
     c.setFont("Helvetica-Bold", 30)
-    c.drawString(48, h - 200, f"${data['amount']:,.2f}")
+    c.drawString(48, h - 200, f"RM {data['amount']:,.2f}")
     c.setFont("Helvetica-Bold", 11)
     c.drawString(48, h - 224, f"Due {inv.due_date:%B} {inv.due_date.day}, {inv.due_date.year}")
     c.setFont("Helvetica", 10)
@@ -3480,12 +3480,12 @@ def invoice_pdf(inv_id: int, db: Session = Depends(get_db)):
         y -= 20
         c.drawString(48, y, str(ln.get("item") or ln.get("description") or "Line item")[:48])
         c.drawString(360, y, f"{ln.get('qty', 1):g}" if isinstance(ln.get("qty"), (int, float)) else str(ln.get("qty", 1)))
-        c.drawString(430, y, f"${float(ln.get('unit_price', 0)):,.2f}")
-        c.drawString(520, y, f"${float(ln.get('amount', 0)):,.2f}")
+        c.drawString(430, y, f"RM {float(ln.get('unit_price', 0)):,.2f}")
+        c.drawString(520, y, f"RM {float(ln.get('amount', 0)):,.2f}")
     y -= 28
     c.setFont("Helvetica-Bold", 11)
     c.drawString(430, y, "Total")
-    c.drawString(520, y, f"${data['amount']:,.2f}")
+    c.drawString(520, y, f"RM {data['amount']:,.2f}")
     y -= 60
     c.setFont("Helvetica-Bold", 10)
     c.drawString(48, y, "From")

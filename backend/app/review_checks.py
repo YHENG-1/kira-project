@@ -82,7 +82,7 @@ CHECKS: list[Check] = [
     Check("low_confidence_category", "LowConfidenceCategory", "Book", "Low Confidence Category", "Transaction", "Flag transactions with low-confidence category classifications", True),
     Check("missing_vendor", "MissingVendor", "Book", "Missing Vendor", "Transaction", "Flag expense transactions with no assigned vendor", True),
     Check("missing_customer", "MissingCustomer", "Book", "Missing Customer", "Transaction", "Flag income transactions with no assigned customer", True),
-    Check("missing_receipt", "MissingReceipt", "Book", "Missing Receipt", "Transaction", "Flag expense transactions over **${t}** with no attached receipt", False, 75, "dollars"),
+    Check("missing_receipt", "MissingReceipt", "Book", "Missing Receipt", "Transaction", "Flag expense transactions over **RM {t}** with no attached receipt", False, 75, "dollars"),
     Check("missing_bill", "MissingInvoice", "Book", "Missing Bill", "Transaction", "Flag AP credit transactions with no attached bill", False),
     Check("missing_department", "MissingDepartment", "Book", "Missing Department", "Transaction", "Flag transactions with no assigned department", False),
     Check("missing_location", "MissingLocation", "Book", "Missing Location", "Transaction", "Flag transactions with no assigned location", False),
@@ -99,7 +99,7 @@ CHECKS: list[Check] = [
     Check("transaction_in_parent_category", "TransactionInParentCategory", "Review", "Transaction In Parent Category", "Transaction", "Flag transactions whose credit or debit category is a parent (non-leaf) category", True),
     Check("multiple_categories_vendors", "MultipleCategoriesVendors", "Review", "Multiple Categories Vendors", "Party", "Flag vendors whose transactions span more than one category over the last 3 months", True),
     Check("multiple_categories_customers", "MultipleCategoriesCustomers", "Review", "Multiple Categories Customers", "Party", "Flag customers whose transactions span more than one category over the last 3 months", False),
-    Check("equity_fluctuation", "EquityFluctuation", "Review", "Equity Fluctuation", "Category", "Flag equity accounts whose month-end balance changed suddenly over the last 3 months — by more than **{t}% of the prior month's balance** and **1% of total equity** (minimum $10K)", False, 25, "percent"),
+    Check("equity_fluctuation", "EquityFluctuation", "Review", "Equity Fluctuation", "Category", "Flag equity accounts whose month-end balance changed suddenly over the last 3 months — by more than **{t}% of the prior month's balance** and **1% of total equity** (minimum RM 10K)", False, 25, "percent"),
 ]
 BY_NAME = {c.name: c for c in CHECKS}
 GROUPS = ["Book", "Review"]
@@ -112,7 +112,7 @@ def _num(v) -> str:
 
 
 def _money(cents: int) -> str:
-    return f"${abs(cents) / 100:,.2f}"
+    return f"RM {abs(cents) / 100:,.2f}"
 
 
 def _add_months(d: date, n: int) -> date:
@@ -560,7 +560,7 @@ def _run(b: _Books, check: Check, p: dict, start: date | None = None) -> list[di
                 out.append(_journal_item(b, check, e, cents, line.account_id, reason, line=line))
     elif n == "missing_receipt":
         limit = round((p["threshold"] or 0) * 100)
-        reason = f"Expense transaction over ${_num(p['threshold'])} is missing a receipt"
+        reason = f"Expense transaction over RM {_num(p['threshold'])} is missing a receipt"
         for t in txns:
             a = acc.get(t.category_account_id) if t.category_account_id else None
             if t.amount_cents < 0 and (a is None or a.type == "expense") and -t.amount_cents > limit and not b.documents.get(t.id):
@@ -745,7 +745,7 @@ def _unusual_spend(b: _Books, check: Check, p: dict, start: date) -> list[dict]:
                     f"{_month_label(all_months[i - 1])} to {_month_label(k)}.") if pct is not None else f"{a.name} spend was {_money(x)} in {_month_label(k)}."
             out.append(_category_item(
                 b, check, a, k, f"Significant {'increase' if up else 'decrease'} month over month", x, prior, text,
-                note=f"Unusual spend in {k}: ${x / 100:,.0f} {'above' if up else 'below'} the ${prior / 100:,.0f} prior month (z={abs(z):.1f}, n={len(history)} months of history)",
+                note=f"Unusual spend in {k}: RM {x / 100:,.0f} {'above' if up else 'below'} the RM {prior / 100:,.0f} prior month (z={abs(z):.1f}, n={len(history)} months of history)",
                 series=[spend.get(h, 0) / 100 for h in all_months[max(0, i - 11):i + 1]],
             ))
     return out
@@ -1026,7 +1026,7 @@ REVIEWS = {
     "low_confidence_category": "transactions with low-confidence category classifications",
     "missing_vendor": "expense transactions with no assigned vendor",
     "missing_customer": "income transactions with no assigned customer",
-    "missing_receipt": "missing receipts for expense transactions of **${t}** or more",
+    "missing_receipt": "missing receipts for expense transactions of **RM {t}** or more",
     "missing_bill": "AP credit transactions with no attached bill",
     "missing_department": "transactions with no assigned department",
     "missing_location": "transactions with no assigned location",
@@ -1091,9 +1091,9 @@ def summary_for(check: Check, p: dict) -> str:
     if only:
         extras.append("only for " + ", ".join(only))
     if p["min_amount"] is not None:
-        extras.append(f"over ${_num(p['min_amount'])}")
+        extras.append(f"over RM {_num(p['min_amount'])}")
     if p["max_amount"] is not None:
-        extras.append(f"under ${_num(p['max_amount'])}")
+        extras.append(f"under RM {_num(p['max_amount'])}")
     if p["months"] != DEFAULT_MONTHS:
         extras.append(f"looking back over the last {p['months']} months")
     base = _strip_md(check.description(p["threshold"]))
@@ -1105,8 +1105,8 @@ def kept_bullets(check: Check, p: dict) -> list[str]:
     if check.name == "missing_receipt":
         t = _num(p["threshold"])
         return [f"Looking back over the last **{p['months']} months**",
-                f"Flag expense transactions of **${t}** or more when no receipt is attached.",
-                f"Allow expense transactions of **${t}** or more when a receipt is attached."]
+                f"Flag expense transactions of **RM {t}** or more when no receipt is attached.",
+                f"Allow expense transactions of **RM {t}** or more when a receipt is attached."]
     return bullets_for(check, p)
 
 
@@ -1128,17 +1128,17 @@ def bullets_for(check: Check, p: dict) -> list[str]:
     if check.name == "missing_receipt" and p["threshold"] != check.threshold:
         # Kira' draft for "Only flag expense transactions over $500 with no attached receipt...".
         t = _num(p["threshold"])
-        out += [f"Flag expense transactions over **${t}** that do not have an attached receipt",
-                f"Do not flag expense transactions of **${t}** or less",
+        out += [f"Flag expense transactions over **RM {t}** that do not have an attached receipt",
+                f"Do not flag expense transactions of **RM {t}** or less",
                 "Do not flag expense transactions that already have an attached receipt"]
     else:
         out.append(check.description(p["threshold"]))
         if check.unit == "dollars" and p["threshold"] != check.threshold:
-            out.append(f"Do not flag expense transactions of **${_num(p['threshold'])}** or less")
+            out.append(f"Do not flag expense transactions of **RM {_num(p['threshold'])}** or less")
     if p["min_amount"] is not None:
-        out.append(f"Only flag amounts over **${_num(p['min_amount'])}**")
+        out.append(f"Only flag amounts over **RM {_num(p['min_amount'])}**")
     if p["max_amount"] is not None:
-        out.append(f"Only flag amounts under **${_num(p['max_amount'])}**")
+        out.append(f"Only flag amounts under **RM {_num(p['max_amount'])}**")
     return out
 
 

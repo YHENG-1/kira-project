@@ -513,7 +513,7 @@ def _preflight_approval(bill: Bill) -> list[tuple[int, int]]:
         raise BillRefused("The bill amount has to be more than zero.")
     if sum(c for _, c in items) != bill.amount_cents:
         raise BillRefused(
-            f"The items add up to ${sum(c for _, c in items) / 100:,.2f}, not the bill amount of ${bill.amount_cents / 100:,.2f}."
+            f"The items add up to RM {sum(c for _, c in items) / 100:,.2f}, not the bill amount of RM {bill.amount_cents / 100:,.2f}."
         )
     return items
 
