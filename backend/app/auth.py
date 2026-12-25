@@ -12,6 +12,7 @@ The session token lives in an HttpOnly cookie; only its hash is stored.
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 import time
 from datetime import datetime, timezone
